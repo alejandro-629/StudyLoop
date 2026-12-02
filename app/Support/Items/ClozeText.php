@@ -7,7 +7,7 @@ namespace App\Support\Items;
 /**
  * Cloze prompts mark each gap with double braces. A gap may list
  * alternative accepted answers separated by "|":
- * "The {{no-store|no store}} directive forbids caching."
+ * "The {{ETag|entity tag}} header carries a validator."
  */
 final class ClozeText
 {

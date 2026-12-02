@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Actions\Decks\CreateDeck;
 use App\Enums\OrganizationRole;
 use App\Models\CohortInvitation;
 use App\Models\Organization;
@@ -69,9 +70,28 @@ it('only offers navigation the role can open', function (string $who, bool $sees
     'admin of another organization' => ['outsider', false, 'Org admin'],
 ]);
 
-it('sends guests to sign in', function (): void {
-    ['organization' => $organization, 'cohort' => $cohort] = cohortWithStaff();
+it('enforces the role matrix on item and deck pages', function (string $who, int $bank, int $editor, int $decks, int $builder): void {
+    [$user, $staff] = actorFor($who);
+    $deck = app(CreateDeck::class)->handle($staff['instructor'], $staff['cohort'], 'Week 1');
 
+    $this->actingAs($user)->get(route('items.index', $staff['course']))->assertStatus($bank);
+    $this->actingAs($user)->get(route('items.create', $staff['course']))->assertStatus($editor);
+    $this->actingAs($user)->get(route('decks.index', $staff['cohort']))->assertStatus($decks);
+    $this->actingAs($user)->get(route('decks.show', [$staff['cohort'], $deck]))->assertStatus($builder);
+})->with([
+    'org admin' => ['admin', 200, 200, 200, 200],
+    'instructor' => ['instructor', 200, 200, 200, 200],
+    'teaching assistant' => ['ta', 200, 403, 200, 403],
+    'learner' => ['learner', 403, 403, 200, 403],
+    'admin of another organization' => ['outsider', 403, 403, 403, 403],
+]);
+
+it('sends guests to sign in', function (): void {
+    ['organization' => $organization, 'cohort' => $cohort, 'course' => $course] = cohortWithStaff();
+
+    $this->get(route('items.index', $course))->assertRedirect(route('login'));
+    $this->get(route('items.create', $course))->assertRedirect(route('login'));
+    $this->get(route('decks.index', $cohort))->assertRedirect(route('login'));
     $this->get(route('organizations.show', $organization))->assertRedirect(route('login'));
     $this->get(route('cohorts.invitations.index', $cohort))->assertRedirect(route('login'));
     $this->get(route('dashboard'))->assertRedirect(route('login'));

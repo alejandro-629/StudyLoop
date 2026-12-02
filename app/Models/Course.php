@@ -47,4 +47,12 @@ final class Course extends Model
     {
         return $this->hasMany(Material::class);
     }
+
+    /**
+     * @return HasMany<Item, $this>
+     */
+    public function items(): HasMany
+    {
+        return $this->hasMany(Item::class);
+    }
 }

@@ -20,12 +20,12 @@ Org admins do not need a cohort role to manage the organization's cohorts. Nothi
 | Invite an instructor | ✅ | 403 | 403 | 403 | 403 | → sign in |
 | Withdraw an invitation | ✅ | ✅ | 403 | 403 | 403 | → sign in |
 | Create or edit courses | ✅ | — | — | — | — | — |
-| Write and edit items (`CoursePolicy::manageItems`) | ✅ | ✅ (any cohort of the course) | — | — | — | — |
-| Read the item bank (`CoursePolicy::viewItems`) | ✅ | ✅ | ✅ | — | — | — |
-| Create, fill and publish decks (`CohortPolicy::manageDecks`) | ✅ | ✅ | — | — | — | — |
-| Study published deck versions (`PublishedDecks::forMember`) | only if enrolled | ✅ | ✅ | ✅ | — | — |
+| Item bank page (`/courses/{course}/items`, `CoursePolicy::viewItems`) | ✅ | ✅ (any cohort of the course) | ✅ read only | 403 | 403 | → sign in |
+| Item editor (`/courses/{course}/items/create`, `…/{item}/edit`, `CoursePolicy::manageItems`) | ✅ | ✅ (any cohort of the course) | 403 | 403 | 403 | → sign in |
+| Decks page (`/cohorts/{cohort}/decks`) | all decks + create | all decks + create | published versions only | published versions only | 403 | → sign in |
+| Create a deck, deck builder, publish (`/cohorts/{cohort}/decks/{deck}`, `CohortPolicy::manageDecks`) | ✅ | ✅ | 403 | 403 | 403 | → sign in |
 
-"—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
+"—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` (items and decks also in `tests/Feature/Items/ItemEditorTest.php` and `DeckBuilderTest.php`) and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
 
 ## Rules behind the matrix
 
@@ -33,8 +33,9 @@ Org admins do not need a cohort role to manage the organization's cohorts. Nothi
 2. **Instructors cannot create instructors.** `CohortRole::invitableByInstructors()` is TA and learner only; a hand-crafted `role=instructor` request from an instructor is refused by `CohortPolicy::invite`.
 3. **Invitations never change an existing role.** Accepting adds a membership and an enrollment only if they do not exist yet.
 4. **The current organization is a preference, not a permission.** The switcher stores an id in the session, but `CurrentOrganization` only honours it while the user is still a member; any other id is ignored (dashboard) or refused with 403 (switcher).
-5. **Unknown and forbidden look alike.** Switching to an organization that does not exist and to one you are not in both answer 403.
+5. **Unknown and forbidden look alike.** Switching to an organization that does not exist and to one you are not in both answer 403. An item or deck opened through another course's or cohort's URL answers 404 (scoped route bindings).
+6. **Learners see snapshots, not the bank.** The decks page shows learners and TAs the latest published deck versions without answer keys; Livewire actions in the editor and builder re-check the policy on every call.
 
 ## Planned rows
 
-These come with their modules and are listed in `docs/product/personas.md`: upload material and review suggestions (instructor), publish decks (instructor), resolve disputes (instructor, TA), review due items and open disputes (learner), cohort analytics in aggregate (admin, instructor, TA).
+These come with their modules and are listed in `docs/product/personas.md`: review suggestions (instructor), resolve disputes (instructor, TA), review due items and open disputes (learner), cohort analytics in aggregate (admin, instructor, TA).
