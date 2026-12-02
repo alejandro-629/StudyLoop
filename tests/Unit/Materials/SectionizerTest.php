@@ -113,3 +113,92 @@ it('is deterministic', function (): void {
     expect((new Sectionizer)->split(MaterialFormat::Markdown, [$text]))
         ->toEqual((new Sectionizer)->split(MaterialFormat::Markdown, [$text]));
 });
+
+describe('Unicode', function (): void {
+    it('never splits a grapheme cluster on a hard cut', function (): void {
+        // 8 letters, then two 3-code-point emoji ZWJ sequences: a plain
+        // 10-code-point cut would land inside the first emoji.
+        $coder = "👩\u{200D}💻";
+        $text = str_repeat('a', 8).$coder.$coder;
+
+        $parsed = (new Sectionizer(10))->split(MaterialFormat::Text, [$text]);
+
+        expect(sectionTexts($text, $parsed->sections))->toBe([str_repeat('a', 8), $coder.$coder]);
+    });
+
+    it('keeps combining marks with their base letter', function (): void {
+        // NFC has no precomposed form for "q" + U+0307, so it survives
+        // normalization as two code points.
+        $text = str_repeat('b', 9)."q\u{0307}".str_repeat('c', 5);
+
+        $parsed = (new Sectionizer(10))->split(MaterialFormat::Text, [$text]);
+
+        expect(sectionTexts($text, $parsed->sections))->toBe([str_repeat('b', 9), "q\u{0307}".str_repeat('c', 5)]);
+    });
+
+    it('still makes progress when one cluster is longer than the limit', function (): void {
+        $flags = str_repeat("🏴\u{E0067}\u{E0062}\u{E0073}\u{E0063}\u{E0074}\u{E007F}", 2);
+
+        $parsed = (new Sectionizer(4))->split(MaterialFormat::Text, [$flags]);
+
+        expect(implode('', sectionTexts($flags, $parsed->sections)))->toBe($flags)
+            ->and(count($parsed->sections))->toBeGreaterThan(1);
+    });
+
+    it('shortens long headings on a cluster boundary', function (): void {
+        $heading = str_repeat('h', 254)."👩\u{200D}💻 tail";
+
+        $parsed = (new Sectionizer)->split(MaterialFormat::Markdown, ["# {$heading}\nbody"]);
+
+        expect($parsed->sections[0]->heading)->toBe(str_repeat('h', 254));
+    });
+
+    it('reads headings and offsets in any script', function (): void {
+        $text = "# Biología celular\nLa célula 🧫 es la unidad.\n\n## 细胞膜\n膜控制物质进出。\n\n## الخلية\nنص عربي قصير.";
+
+        $parsed = (new Sectionizer)->split(MaterialFormat::Markdown, [$text]);
+
+        expect(array_map(fn (SectionDraft $s): ?string => $s->heading, $parsed->sections))->toBe(['Biología celular', '细胞膜', 'الخلية'])
+            ->and(sectionTexts($text, $parsed->sections))->toBe([
+                "# Biología celular\nLa célula 🧫 es la unidad.",
+                "## 细胞膜\n膜控制物质进出。",
+                "## الخلية\nنص عربي قصير.",
+            ])
+            ->and($parsed->sections[1]->start)->toBe(mb_strpos($text, '## 细胞膜', 0, 'UTF-8'));
+
+        foreach ($parsed->sections as $index => $section) {
+            expect($section->textHash)->toBe(TextHash::of(sectionTexts($text, $parsed->sections)[$index]));
+        }
+    });
+});
+
+describe('offset drift', function (): void {
+    it('keeps the hashes of unchanged sections when an earlier section is edited', function (): void {
+        $before = "# One\nshort\n\n# Two\nunchanged text\n\n# Three\nalso unchanged";
+        $after = "# One\na much longer first section with 🧪 in it\n\n# Two\nunchanged text\n\n# Three\nalso unchanged";
+
+        $old = (new Sectionizer)->split(MaterialFormat::Markdown, [$before])->sections;
+        $new = (new Sectionizer)->split(MaterialFormat::Markdown, [$after])->sections;
+
+        expect($new[0]->textHash)->not->toBe($old[0]->textHash)
+            ->and($new[1]->start)->toBeGreaterThan($old[1]->start)
+            ->and([$new[1]->textHash, $new[2]->textHash])->toBe([$old[1]->textHash, $old[2]->textHash])
+            ->and($new[1]->end - $new[1]->start)->toBe($old[1]->end - $old[1]->start);
+    });
+
+    it('covers every non-blank character exactly once with gaps of line breaks only', function (): void {
+        $text = "Preamble ✨\n\n# A\n".str_repeat('word ', 40)."\n\n## B\n```\n# not a heading\n```\n\n### C\nend";
+
+        $sections = (new Sectionizer(60))->split(MaterialFormat::Markdown, [$text])->sections;
+
+        $cursor = 0;
+        foreach ($sections as $section) {
+            $gap = mb_substr($text, $cursor, $section->start - $cursor, 'UTF-8');
+            expect(trim($gap, "\n "))->toBe('')
+                ->and($section->end)->toBeGreaterThan($section->start);
+            $cursor = $section->end;
+        }
+
+        expect($cursor)->toBe(mb_strlen($text, 'UTF-8'));
+    });
+});

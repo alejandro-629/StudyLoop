@@ -11,7 +11,7 @@ namespace Tests\Support;
 final class MinimalPdf
 {
     /**
-     * @param  list<list<string>>  $pages  lines of ASCII text per page; an empty list makes a blank page
+     * @param  list<list<string>>  $pages  lines of text per page as WinAnsiEncoding bytes (ASCII plus single bytes such as "\xE9" for é); an empty list makes a blank page
      */
     public static function withPages(array $pages): string
     {

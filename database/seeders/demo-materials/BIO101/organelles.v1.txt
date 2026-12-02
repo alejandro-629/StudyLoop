@@ -1,0 +1,8 @@
+Organelles at a glance
+
+Nucleus: holds the DNA and controls gene expression.
+Mitochondrion: produces most of the cell's ATP through cellular respiration.
+Ribosome: builds proteins from amino acids following the mRNA sequence.
+Rough endoplasmic reticulum: ribosome-studded membranes where secreted proteins are made.
+Golgi apparatus: modifies, sorts and packages proteins for transport.
+Lysosome: breaks down worn-out organelles and engulfed material.

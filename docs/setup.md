@@ -93,7 +93,7 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 
 ## Demo accounts
 
-The seeder creates two synthetic organizations and one account per role. All of them share the password from `DEMO_PASSWORD` in `.env`; if it is empty, the seeder generates one and prints it once. Re-running the seeder never changes an existing password.
+The seeder creates two synthetic organizations, one account per role plus an admin for the second organization, and parsed course material for four courses (see [materials/formats-and-normalization.md](materials/formats-and-normalization.md#demo-material)). All of them share the password from `DEMO_PASSWORD` in `.env`; if it is empty, the seeder generates one and prints it once. Re-running the seeder never changes an existing password.
 
 | Email | Organization | Role |
 |---|---|---|
@@ -102,8 +102,9 @@ The seeder creates two synthetic organizations and one account per role. All of 
 | `ta@studyloop.test` | Northwind Community College | Teaching assistant, same cohort |
 | `learner@studyloop.test` | Northwind Community College | Learner, same cohort |
 | `other.learner@studyloop.test` | Harbor Tech Academy | Learner, NET110 · Spring 2027 · Evening |
+| `harbor.admin@studyloop.test` | Harbor Tech Academy | Org admin (NET110 and SEC120 material) |
 
-Sign in at http://localhost/login. The admin sees all of Northwind's courses and cohorts under **Organization**; the admin and the instructor can send invitations from there or from **My cohorts → Invitations**. Course material lives under **Materials** (on each course in **Organization** and on staff cohort cards): the admin and the instructor upload Markdown, text or PDF files there, parsing runs on the queue (Horizon), and each version opens in a section viewer with offsets and hash checks. TAs can read material; learners cannot. People in more than one organization pick the current one in the header; the emails land in Mailpit (http://localhost:8025). Invitation links are signed, work once and expire after `STUDYLOOP_INVITATION_TTL_DAYS` days (default 7). All demo data is synthetic.
+Sign in at http://localhost/login. The admin sees all of Northwind's courses and cohorts under **Organization**; the admin and the instructor can send invitations from there or from **My cohorts → Invitations**. Course material lives under **Materials** (on each course in **Organization** and on staff cohort cards): the admin and the instructor upload Markdown, text or PDF files there, parsing runs on the queue (Horizon), and each version opens in a section viewer with offsets and hash checks. Supported formats, limits and the text normalization rules are in [materials/formats-and-normalization.md](materials/formats-and-normalization.md). TAs can read material; learners cannot. People in more than one organization pick the current one in the header; the emails land in Mailpit (http://localhost:8025). Invitation links are signed, work once and expire after `STUDYLOOP_INVITATION_TTL_DAYS` days (default 7). All demo data is synthetic.
 
 ## Troubleshooting
 

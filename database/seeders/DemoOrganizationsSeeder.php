@@ -16,8 +16,8 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Str;
 
 /**
- * Two synthetic organizations with one account per role, so cross-org
- * isolation can be tried by hand. Safe to re-run: everything is upserted
+ * Two synthetic organizations with one account per role (plus an admin
+ * for the second one), so cross-org isolation can be tried by hand. Safe to re-run: everything is upserted
  * by natural key and existing passwords are left alone.
  */
 final class DemoOrganizationsSeeder extends Seeder
@@ -43,6 +43,7 @@ final class DemoOrganizationsSeeder extends Seeder
             ['ta@studyloop.test', 'Tomas Assistant', $northwind, OrganizationRole::Member, [$sectionA, CohortRole::TeachingAssistant]],
             ['learner@studyloop.test', 'Lena Learner', $northwind, OrganizationRole::Member, [$sectionA, CohortRole::Learner]],
             ['other.learner@studyloop.test', 'Omar Other-Org', $harbor, OrganizationRole::Member, [$evening, CohortRole::Learner]],
+            ['harbor.admin@studyloop.test', 'Hana Harbor-Admin', $harbor, OrganizationRole::Admin, null],
         ] as [$email, $name, $organization, $orgRole, $enrollment]) {
             $user = User::query()->firstOrNew(['email' => $email]);
 
