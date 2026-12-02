@@ -5,10 +5,15 @@ declare(strict_types=1);
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\CohortInvitationController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DeckController;
 use App\Http\Controllers\HealthController;
 use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\ItemController;
+use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OrganizationController;
 use App\Livewire\Auth\Login;
+use App\Livewire\Decks\DeckBuilder;
+use App\Livewire\Items\ItemEditor;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -45,5 +50,30 @@ Route::middleware('auth')->group(function (): void {
             ->name('cohorts.invitations.store');
         Route::delete('/cohorts/{cohort}/invitations/{invitation}', [CohortInvitationController::class, 'destroy'])
             ->name('cohorts.invitations.destroy');
+
+        Route::get('/courses/{course}/materials', [MaterialController::class, 'index'])
+            ->name('materials.index');
+        Route::post('/courses/{course}/materials', [MaterialController::class, 'store'])
+            ->middleware('throttle:20,1')
+            ->name('materials.store');
+        Route::get('/courses/{course}/materials/{material}/versions/{version:version}', [MaterialController::class, 'show'])
+            ->name('materials.versions.show');
+        Route::get('/courses/{course}/materials/{material}/versions/{version:version}/sections', [MaterialController::class, 'sections'])
+            ->name('materials.versions.sections');
+
+        Route::get('/courses/{course}/items', [ItemController::class, 'index'])
+            ->name('items.index');
+        Route::get('/courses/{course}/items/create', ItemEditor::class)
+            ->name('items.create');
+        Route::get('/courses/{course}/items/{item}/edit', ItemEditor::class)
+            ->name('items.edit');
+
+        Route::get('/cohorts/{cohort}/decks', [DeckController::class, 'index'])
+            ->name('decks.index');
+        Route::post('/cohorts/{cohort}/decks', [DeckController::class, 'store'])
+            ->middleware('throttle:30,1')
+            ->name('decks.store');
+        Route::get('/cohorts/{cohort}/decks/{deck}', DeckBuilder::class)
+            ->name('decks.show');
     });
 });

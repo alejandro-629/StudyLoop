@@ -66,6 +66,14 @@ final class Cohort extends Model
     }
 
     /**
+     * @return HasMany<Deck, $this>
+     */
+    public function decks(): HasMany
+    {
+        return $this->hasMany(Deck::class);
+    }
+
+    /**
      * The owning organization's id, without lazy-loading the course.
      */
     public function organizationId(): int
