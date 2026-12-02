@@ -40,4 +40,22 @@ final class CohortPolicy
         return $user->cohortRole($cohort) === CohortRole::Instructor
             && in_array($role, CohortRole::invitableByInstructors(), true);
     }
+
+    /**
+     * Create decks, choose their items and publish them. Only for the
+     * cohort's instructors and org admins; TAs review but do not publish.
+     */
+    public function manageDecks(User $user, Cohort $cohort): bool
+    {
+        return $this->manageInvitations($user, $cohort);
+    }
+
+    /**
+     * See the latest published deck versions (what learners study).
+     */
+    public function viewPublishedDecks(User $user, Cohort $cohort): bool
+    {
+        return $user->cohortRole($cohort) !== null
+            || $user->isOrganizationAdmin($cohort->organizationId());
+    }
 }

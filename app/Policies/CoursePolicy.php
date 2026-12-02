@@ -12,7 +12,8 @@ use App\Models\User;
 /**
  * Course access. Course material is staff-only: org admins and the
  * course's instructors upload it, TAs may read it, learners never see the
- * raw material (only published items, later).
+ * raw material. The item bank follows the same rule: learners only see
+ * items through published deck versions.
  */
 final class CoursePolicy
 {
@@ -41,5 +42,15 @@ final class CoursePolicy
     {
         return $user->isOrganizationAdmin($course->organization_id)
             || $user->hasCourseRole($course, CohortRole::Instructor, CohortRole::TeachingAssistant);
+    }
+
+    public function manageItems(User $user, Course $course): bool
+    {
+        return $this->manageMaterials($user, $course);
+    }
+
+    public function viewItems(User $user, Course $course): bool
+    {
+        return $this->viewMaterials($user, $course);
     }
 }

@@ -20,6 +20,10 @@ Org admins do not need a cohort role to manage the organization's cohorts. Nothi
 | Invite an instructor | ✅ | 403 | 403 | 403 | 403 | → sign in |
 | Withdraw an invitation | ✅ | ✅ | 403 | 403 | 403 | → sign in |
 | Create or edit courses | ✅ | — | — | — | — | — |
+| Write and edit items (`CoursePolicy::manageItems`) | ✅ | ✅ (any cohort of the course) | — | — | — | — |
+| Read the item bank (`CoursePolicy::viewItems`) | ✅ | ✅ | ✅ | — | — | — |
+| Create, fill and publish decks (`CohortPolicy::manageDecks`) | ✅ | ✅ | — | — | — | — |
+| Study published deck versions (`PublishedDecks::forMember`) | only if enrolled | ✅ | ✅ | ✅ | — | — |
 
 "—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
 
