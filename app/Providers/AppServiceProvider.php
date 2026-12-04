@@ -12,12 +12,17 @@ use App\Support\Materials\TextNormalizer;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
+use StudyLoop\Scheduler\Scheduler;
+use StudyLoop\Scheduler\Sm2;
 
 final class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
         $this->app->scoped(CurrentOrganization::class);
+
+        // SM-2 is the only algorithm today; FSRS would be bound here.
+        $this->app->bind(Scheduler::class, Sm2::class);
 
         $this->app->bind(MaterialParser::class, fn (): MaterialParser => new MaterialParser(
             new TextNormalizer,

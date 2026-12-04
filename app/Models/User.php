@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Enums\CohortRole;
 use App\Enums\OrganizationRole;
 use Database\Factories\UserFactory;
+use DateTimeZone;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -25,6 +26,7 @@ final class User extends Authenticatable
     protected $fillable = [
         'name',
         'email',
+        'timezone',
         'password',
     ];
 
@@ -98,6 +100,19 @@ final class User extends Authenticatable
             ->whereIn('role', array_map(fn (CohortRole $role): string => $role->value, $roles))
             ->whereIn('cohort_id', Cohort::query()->select('id')->where('course_id', $course->id))
             ->exists();
+    }
+
+    /**
+     * The learner's timezone for study days. An unknown stored value
+     * falls back to UTC instead of failing a review.
+     */
+    public function timezone(): DateTimeZone
+    {
+        $zone = $this->getAttribute('timezone');
+
+        return is_string($zone) && in_array($zone, DateTimeZone::listIdentifiers(), true)
+            ? new DateTimeZone($zone)
+            : new DateTimeZone('UTC');
     }
 
     public function cohortRole(Cohort $cohort): ?CohortRole

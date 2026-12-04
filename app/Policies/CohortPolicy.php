@@ -58,4 +58,13 @@ final class CohortPolicy
         return $user->cohortRole($cohort) !== null
             || $user->isOrganizationAdmin($cohort->organizationId());
     }
+
+    /**
+     * Answer review cards. Only the cohort's learners have a schedule;
+     * staff preview decks on the decks page instead.
+     */
+    public function review(User $user, Cohort $cohort): bool
+    {
+        return $user->cohortRole($cohort) === CohortRole::Learner;
+    }
 }
