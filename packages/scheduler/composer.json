@@ -1,9 +1,9 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
     "name": "studyloop/scheduler",
-    "description": "Framework-free spaced-repetition scheduling for StudyLoop: grades, study days and (soon) SM-2.",
+    "description": "Framework-free spaced-repetition scheduling for StudyLoop: grades, study days and SM-2.",
     "type": "library",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "license": "proprietary",
     "require": {
         "php": "^8.3"
