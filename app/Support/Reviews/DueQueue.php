@@ -1,0 +1,83 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Support\Reviews;
+
+use App\Models\Cohort;
+use App\Models\DeckVersion;
+use App\Models\ItemReviewState;
+use App\Models\ReviewLog;
+use App\Models\User;
+use App\Support\Items\PublishedDecks;
+use StudyLoop\Scheduler\StudyDay;
+
+/**
+ * A learner's cards for a study day: every item of the cohort's latest
+ * published deck versions that is new or due on or before that day.
+ * Cards seen before come first (earliest due date first), then new cards
+ * in deck order. An item in two decks appears once, under the first deck
+ * by title. Only what {@see PublishedDecks} shows is ever queued.
+ */
+final class DueQueue
+{
+    /**
+     * @return list<DueCard>
+     */
+    public static function for(User $learner, Cohort $cohort, StudyDay $today): array
+    {
+        $versions = PublishedDecks::forMember($learner, $cohort)->load('deck')
+            ->sortBy(fn (DeckVersion $version): string => $version->deck->title)
+            ->values();
+
+        /** @var array<int, ItemReviewState> $states */
+        $states = ItemReviewState::query()
+            ->where('user_id', $learner->id)
+            ->where('cohort_id', $cohort->id)
+            ->get()
+            ->keyBy('item_id')
+            ->all();
+
+        $seen = [];
+        $due = [];
+        $new = [];
+
+        foreach ($versions as $version) {
+            foreach ($version->itemsForLearner() as $item) {
+                if (isset($seen[$item['item_id']])) {
+                    continue;
+                }
+                $seen[$item['item_id']] = true;
+
+                $state = $states[$item['item_id']] ?? null;
+                if ($state === null || $state->version === 0) {
+                    $new[] = new DueCard($version->id, $version->deck->title, $item, 0, null);
+
+                    continue;
+                }
+
+                $dueOn = $state->due_on?->format('Y-m-d');
+                if ($dueOn !== null && $dueOn <= $today->toString()) {
+                    $due[] = new DueCard($version->id, $version->deck->title, $item, $state->version, $dueOn);
+                }
+            }
+        }
+
+        // Stable: equal due dates keep deck order.
+        usort($due, fn (DueCard $a, DueCard $b): int => strcmp((string) $a->dueOn, (string) $b->dueOn));
+
+        return [...$due, ...$new];
+    }
+
+    /**
+     * Answers the learner gave on the study day in this cohort.
+     */
+    public static function reviewedOn(User $learner, Cohort $cohort, StudyDay $day): int
+    {
+        return ReviewLog::query()
+            ->where('user_id', $learner->id)
+            ->where('cohort_id', $cohort->id)
+            ->whereDate('study_day', $day->toString())
+            ->count();
+    }
+}

@@ -5,6 +5,13 @@
             <p class="text-stone-600">{{ $cohort->course->code }} · {{ $cohort->name }}</p>
         </div>
 
+        @can('review', $cohort)
+            @if ($versions->isNotEmpty())
+                <a href="{{ route('reviews.session', $cohort) }}"
+                   class="inline-block rounded bg-stone-900 px-5 py-3 font-medium text-white hover:bg-stone-700">{{ __('Start today’s review') }}</a>
+            @endif
+        @endcan
+
         @forelse ($versions as $version)
             <article class="space-y-3 rounded-lg border border-stone-200 bg-white p-4" aria-labelledby="deck-{{ $version->deck_id }}">
                 <div>

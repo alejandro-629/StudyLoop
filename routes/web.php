@@ -14,6 +14,7 @@ use App\Http\Controllers\OrganizationController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Decks\DeckBuilder;
 use App\Livewire\Items\ItemEditor;
+use App\Livewire\Reviews\ReviewSession;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
@@ -75,5 +76,8 @@ Route::middleware('auth')->group(function (): void {
             ->name('decks.store');
         Route::get('/cohorts/{cohort}/decks/{deck}', DeckBuilder::class)
             ->name('decks.show');
+
+        Route::get('/cohorts/{cohort}/review', ReviewSession::class)
+            ->name('reviews.session');
     });
 });

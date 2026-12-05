@@ -1,0 +1,247 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Livewire\Reviews;
+
+use App\Actions\Reviews\IdempotencyKeyReused;
+use App\Actions\Reviews\ItemNotReviewable;
+use App\Actions\Reviews\StaleReviewState;
+use App\Actions\Reviews\SubmitReview;
+use App\Enums\ItemType;
+use App\Enums\RecallRating;
+use App\Models\Cohort;
+use App\Models\User;
+use App\Support\Reviews\AnswerGrader;
+use App\Support\Reviews\CardSnapshot;
+use App\Support\Reviews\DueQueue;
+use App\Support\Reviews\InvalidReviewResponse;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Layout;
+use Livewire\Component;
+use StudyLoop\Scheduler\StudyDay;
+
+/**
+ * A learner's review session: one card at a time from the due queue.
+ *
+ * 1. "Check" grades the answer without storing anything.
+ * 2. A wrong answer is stored right away; a correct one asks how hard it
+ *    was to recall (hard / good / easy) and is stored with that rating.
+ *
+ * Each card gets one idempotency key when it is shown, so a double click
+ * or a retried request stores one review. The card's state version goes
+ * with the answer; if another tab answered the card first, this tab is
+ * told so and moves on. Leaving mid-card stores nothing, and the queue is
+ * rebuilt from the database, so a session resumes where it stopped.
+ */
+#[Layout('components.layouts.app')]
+final class ReviewSession extends Component
+{
+    public Cohort $cohort;
+
+    /** @var array{deckVersionId: int, deckTitle: string, item: array{item_id: int, item_version: int, type: string, prompt: string, choices: list<string>|null}, stateVersion: int, isNew: bool}|null */
+    public ?array $card = null;
+
+    public ?int $choice = null;
+
+    /** @var list<string> */
+    public array $blanks = [];
+
+    public string $text = '';
+
+    public string $idempotencyKey = '';
+
+    public int $shownAt = 0;
+
+    /** answering → rating (correct, waiting for a recall rating) → feedback */
+    public string $phase = 'answering';
+
+    /** @var array{correct: bool, expected: list<string>, dueOn: string|null}|null */
+    public ?array $feedback = null;
+
+    public ?string $notice = null;
+
+    public function mount(Cohort $cohort): void
+    {
+        Gate::authorize('review', $cohort);
+
+        $this->cohort = $cohort;
+        $this->loadNext();
+    }
+
+    public function check(AnswerGrader $grader, SubmitReview $submit): void
+    {
+        $this->authorizeReview();
+
+        if ($this->card === null || $this->phase !== 'answering') {
+            return;
+        }
+
+        try {
+            $graded = $grader->grade($this->snapshot(), $this->response());
+        } catch (InvalidReviewResponse $invalid) {
+            $this->addError('answer', $invalid->getMessage());
+
+            return;
+        } catch (ItemNotReviewable) {
+            $this->moveOn(__('This card is no longer available.'));
+
+            return;
+        }
+
+        if ($graded->correct) {
+            $this->phase = 'rating';
+            $this->feedback = ['correct' => true, 'expected' => $graded->expected, 'dueOn' => null];
+
+            return;
+        }
+
+        $this->store($submit, null);
+    }
+
+    public function rate(string $rating, SubmitReview $submit): void
+    {
+        $this->authorizeReview();
+
+        $recall = RecallRating::tryFrom($rating);
+        if ($this->card === null || $this->phase !== 'rating' || $recall === null) {
+            return;
+        }
+
+        $this->store($submit, $recall);
+    }
+
+    public function next(): void
+    {
+        $this->authorizeReview();
+
+        if ($this->phase === 'feedback') {
+            $this->loadNext();
+        }
+    }
+
+    public function render(): View
+    {
+        $today = $this->today();
+
+        return view('livewire.reviews.review-session', [
+            'remaining' => count(DueQueue::for($this->user(), $this->cohort, $today)),
+            'reviewedToday' => DueQueue::reviewedOn($this->user(), $this->cohort, $today),
+            'ratings' => RecallRating::cases(),
+            'type' => $this->card === null ? null : ItemType::from($this->card['item']['type']),
+        ])->title(__('Review'));
+    }
+
+    private function store(SubmitReview $submit, ?RecallRating $rating): void
+    {
+        if ($this->card === null) {
+            return;
+        }
+
+        try {
+            $outcome = $submit->handle(
+                $this->user(),
+                $this->cohort,
+                $this->card['deckVersionId'],
+                $this->card['item']['item_id'],
+                $this->card['stateVersion'],
+                $this->response(),
+                $rating,
+                $this->idempotencyKey,
+                max(0, (int) (microtime(true) * 1000) - $this->shownAt),
+            );
+        } catch (StaleReviewState) {
+            $this->moveOn(__('You already answered this card in another tab or window, so this answer was not counted.'));
+
+            return;
+        } catch (ItemNotReviewable) {
+            $this->moveOn(__('This card is no longer available.'));
+
+            return;
+        } catch (IdempotencyKeyReused|InvalidReviewResponse $refused) {
+            $this->addError('answer', $refused->getMessage());
+
+            return;
+        }
+
+        $this->phase = 'feedback';
+        $this->feedback = ['correct' => $outcome->correct(), 'expected' => $outcome->expected, 'dueOn' => $outcome->dueOn()];
+    }
+
+    private function loadNext(): void
+    {
+        $queue = DueQueue::for($this->user(), $this->cohort, $this->today());
+        $next = $queue[0] ?? null;
+
+        $this->resetErrorBag();
+        $this->phase = 'answering';
+        $this->feedback = null;
+        $this->choice = null;
+        $this->text = '';
+        $this->idempotencyKey = (string) Str::uuid();
+        $this->shownAt = (int) (microtime(true) * 1000);
+
+        $this->card = $next === null ? null : [
+            'deckVersionId' => $next->deckVersionId,
+            'deckTitle' => $next->deckTitle,
+            'item' => $next->item,
+            'stateVersion' => $next->stateVersion,
+            'isNew' => $next->isNew(),
+        ];
+        $this->notice = null;
+
+        // One input per gap; the count comes from the snapshot's key, not
+        // from the masked prompt text.
+        $gaps = $next !== null && $next->item['type'] === ItemType::Cloze->value
+            ? count(CardSnapshot::find($this->cohort, $next->deckVersionId, $next->item['item_id'])['answer']['blanks'] ?? [])
+            : 0;
+        $this->blanks = array_fill(0, $gaps, '');
+    }
+
+    private function moveOn(string $notice): void
+    {
+        $this->loadNext();
+        $this->notice = $notice;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function response(): array
+    {
+        return match (ItemType::tryFrom($this->card['item']['type'] ?? '')) {
+            ItemType::MultipleChoice => ['choice' => $this->choice],
+            ItemType::Cloze => ['blanks' => $this->blanks],
+            default => ['text' => $this->text],
+        };
+    }
+
+    /**
+     * @return array{item_id: int, item_version: int, type: string, prompt: string, choices: list<string>|null, answer: array<string, mixed>}
+     */
+    private function snapshot(): array
+    {
+        return CardSnapshot::find($this->cohort, (int) $this->card['deckVersionId'], (int) $this->card['item']['item_id']);
+    }
+
+    private function today(): StudyDay
+    {
+        return StudyDay::at(now(), $this->user()->timezone());
+    }
+
+    private function authorizeReview(): void
+    {
+        Gate::authorize('review', $this->cohort);
+    }
+
+    private function user(): User
+    {
+        /** @var User $user */
+        $user = Auth::user();
+
+        return $user;
+    }
+}

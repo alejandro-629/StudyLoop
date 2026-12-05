@@ -16,21 +16,22 @@ Every prompt is 1–2,000 characters after trimming. Text is stored in Unicode N
 
 ## Accepted-answer rules
 
-Answers are compared in a **normal form** (`App\Support\Items\AnswerNormalizer`):
+Answers are compared in a **normal form** (`App\Support\Items\AnswerNormalizer`, rules version 2):
 
-1. Unicode compatibility decomposition (NFKD), then accents and other combining marks are removed — `nó` → `no`, `ﬁ` → `fi`.
-2. Lower case.
-3. Every run of punctuation becomes one space — `no-store` → `no store`.
-4. Whitespace is collapsed and trimmed.
+1. Full Unicode case folding — `Straße` → `strasse`.
+2. Unicode compatibility decomposition (NFKD), then accents and other combining marks are removed — `nó` → `no`, `ﬁ` → `fi`.
+3. Invisible format characters (soft hyphen, zero-width space) are removed.
+4. Latin letters without a decomposition are spelled with base letters — `ø` → `o`, `ł` → `l`, `æ` → `ae`, `œ` → `oe`.
+5. Every run of punctuation becomes one space — `no-store` → `no store` — and whitespace is collapsed and trimmed.
 
 So `No-Store`, `no store` and `  nó  store. ` are the same answer. Consequences for authors:
 
-- Listing two accepted answers that only differ in case, accents or punctuation is refused ("This answer is the same as answer 1…") — one is enough.
+- Listing two accepted answers that only differ in case, accents or punctuation (or `ß`/`ss`, `ø`/`o`) is refused ("This answer is the same as answer 1…") — one is enough.
 - The same applies to multiple-choice options and to the alternatives inside one cloze gap: `{{no-store|no store}}` is refused because both alternatives normalize to `no store`.
 - An answer made only of punctuation or symbols (`?!`) says nothing after normalization and is refused.
 - Spelling variants, abbreviations and word order are **not** normalized: list `colour` and `color`, or `HTTP` and `Hypertext Transfer Protocol`, as separate answers.
 
-Grading (session 3) uses the same function, so whatever the editor accepts as distinct is exactly what a learner's answer is matched against.
+Grading uses the same function, so whatever the editor accepts as distinct is exactly what a learner's answer is matched against. The full grading rules, with worked examples, are in [Scheduling math](../learning-science/scheduling-math.md).
 
 ## Source passages
 

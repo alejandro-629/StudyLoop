@@ -15,7 +15,36 @@ it('folds case, accents, punctuation and whitespace', function (string $input, s
     ['¿Qué?', 'que'],
     ['?!', ''],
     ['北京', '北京'],
+    ['Straße', 'strasse'],
+    ['ΣΟΦΟΣ', 'σοφοσ'],
+    ['İzmir', 'izmir'],
+    ['Ørsted', 'orsted'],
+    ['Łódź', 'lodz'],
+    ['Œuvre', 'oeuvre'],
+    ['Þór', 'thor'],
+    ["co\u{00AD}operate", 'cooperate'],
+    ["E\u{200B}Tag", 'etag'],
+    ['３０４', '304'],
+    ['C++', 'c++'],
+    ['90°', '90°'],
+    ['e-mail', 'e mail'],
 ]);
+
+it('does not depend on the locale', function (): void {
+    $previous = setlocale(LC_CTYPE, '0');
+    setlocale(LC_CTYPE, 'tr_TR.UTF-8', 'C');
+
+    try {
+        expect(AnswerNormalizer::normalize('ISTANBUL'))->toBe('istanbul');
+    } finally {
+        setlocale(LC_CTYPE, (string) $previous);
+    }
+});
+
+it('stays deterministic on invalid UTF-8', function (): void {
+    expect(AnswerNormalizer::normalize("caf\xC3"))->toBe(AnswerNormalizer::normalize("caf\xC3"))
+        ->and(AnswerNormalizer::normalize("ok\xFF"))->toBe('ok');
+});
 
 it('treats equivalent answers as equal', function (): void {
     expect(AnswerNormalizer::equivalent('ETag', 'etag!'))->toBeTrue()

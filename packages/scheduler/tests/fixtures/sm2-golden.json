@@ -1,0 +1,743 @@
+{
+  "algorithm": "sm2",
+  "rules": [
+    "A new item starts with repetitions 0, interval 0 and ease 2.50.",
+    "Ease after every review: ease + 0.1 - (5 - grade) * (0.08 + (5 - grade) * 0.02), never below 1.30. Ease is kept in exact hundredths.",
+    "Grade below 3: repetitions become 0 and the interval 1 day.",
+    "Grade 3 or more: repetitions + 1; interval 1 day for the first, 6 for the second, then the previous interval times the new ease, rounded half up, at most 36500.",
+    "The study day of a review starts at 04:00 in the learner timezone; dueOn = study day + interval.",
+    "Review timing does not change the interval (classic SM-2)."
+  ],
+  "cases": [
+    {
+      "name": "perfect-streak",
+      "description": "Five perfect answers, each on its due day: 1, 6, then previous interval × ease.",
+      "timezone": "UTC",
+      "reviews": [
+        {
+          "at": "2026-11-02T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.60",
+            "dueOn": "2026-11-03"
+          }
+        },
+        {
+          "at": "2026-11-03T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-03",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.70",
+            "dueOn": "2026-11-09"
+          }
+        },
+        {
+          "at": "2026-11-09T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-09",
+            "repetitions": 3,
+            "intervalDays": 17,
+            "ease": "2.80",
+            "dueOn": "2026-11-26"
+          }
+        },
+        {
+          "at": "2026-11-26T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-26",
+            "repetitions": 4,
+            "intervalDays": 49,
+            "ease": "2.90",
+            "dueOn": "2027-01-14"
+          }
+        },
+        {
+          "at": "2027-01-14T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2027-01-14",
+            "repetitions": 5,
+            "intervalDays": 147,
+            "ease": "3.00",
+            "dueOn": "2027-06-10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "steady-good",
+      "description": "Grade 4 leaves the ease at 2.50; 6 × 2.5 = 15 and 15 × 2.5 = 37.5 rounds half up to 38.",
+      "timezone": "UTC",
+      "reviews": [
+        {
+          "at": "2026-11-02T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.50",
+            "dueOn": "2026-11-03"
+          }
+        },
+        {
+          "at": "2026-11-03T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-03",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.50",
+            "dueOn": "2026-11-09"
+          }
+        },
+        {
+          "at": "2026-11-09T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-09",
+            "repetitions": 3,
+            "intervalDays": 15,
+            "ease": "2.50",
+            "dueOn": "2026-11-24"
+          }
+        },
+        {
+          "at": "2026-11-24T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-24",
+            "repetitions": 4,
+            "intervalDays": 38,
+            "ease": "2.50",
+            "dueOn": "2027-01-01"
+          }
+        },
+        {
+          "at": "2027-01-01T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2027-01-01",
+            "repetitions": 5,
+            "intervalDays": 95,
+            "ease": "2.50",
+            "dueOn": "2027-04-06"
+          }
+        }
+      ]
+    },
+    {
+      "name": "hard-answers-reach-floor",
+      "description": "Grade 3 lowers the ease by 0.14 each time until the 1.30 floor; 185 × 1.30 = 240.5 rounds to 241.",
+      "timezone": "UTC",
+      "reviews": [
+        {
+          "at": "2026-11-02T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.36",
+            "dueOn": "2026-11-03"
+          }
+        },
+        {
+          "at": "2026-11-03T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-11-03",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.22",
+            "dueOn": "2026-11-09"
+          }
+        },
+        {
+          "at": "2026-11-09T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-11-09",
+            "repetitions": 3,
+            "intervalDays": 12,
+            "ease": "2.08",
+            "dueOn": "2026-11-21"
+          }
+        },
+        {
+          "at": "2026-11-21T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-11-21",
+            "repetitions": 4,
+            "intervalDays": 23,
+            "ease": "1.94",
+            "dueOn": "2026-12-14"
+          }
+        },
+        {
+          "at": "2026-12-14T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-12-14",
+            "repetitions": 5,
+            "intervalDays": 41,
+            "ease": "1.80",
+            "dueOn": "2027-01-24"
+          }
+        },
+        {
+          "at": "2027-01-24T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2027-01-24",
+            "repetitions": 6,
+            "intervalDays": 68,
+            "ease": "1.66",
+            "dueOn": "2027-04-02"
+          }
+        },
+        {
+          "at": "2027-04-02T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2027-04-02",
+            "repetitions": 7,
+            "intervalDays": 103,
+            "ease": "1.52",
+            "dueOn": "2027-07-14"
+          }
+        },
+        {
+          "at": "2027-07-14T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2027-07-14",
+            "repetitions": 8,
+            "intervalDays": 142,
+            "ease": "1.38",
+            "dueOn": "2027-12-03"
+          }
+        },
+        {
+          "at": "2027-12-03T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2027-12-03",
+            "repetitions": 9,
+            "intervalDays": 185,
+            "ease": "1.30",
+            "dueOn": "2028-06-05"
+          }
+        },
+        {
+          "at": "2028-06-05T10:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2028-06-05",
+            "repetitions": 10,
+            "intervalDays": 241,
+            "ease": "1.30",
+            "dueOn": "2029-02-01"
+          }
+        }
+      ]
+    },
+    {
+      "name": "lapse-after-streak",
+      "description": "A miss resets repetitions and the interval to 1 day but keeps the lowered ease.",
+      "timezone": "America/Bogota",
+      "reviews": [
+        {
+          "at": "2026-11-02T15:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.60",
+            "dueOn": "2026-11-03"
+          }
+        },
+        {
+          "at": "2026-11-03T15:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-03",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.70",
+            "dueOn": "2026-11-09"
+          }
+        },
+        {
+          "at": "2026-11-09T15:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-09",
+            "repetitions": 3,
+            "intervalDays": 16,
+            "ease": "2.70",
+            "dueOn": "2026-11-25"
+          }
+        },
+        {
+          "at": "2026-11-25T15:00:00Z",
+          "grade": 1,
+          "expect": {
+            "studyDay": "2026-11-25",
+            "repetitions": 0,
+            "intervalDays": 1,
+            "ease": "2.16",
+            "dueOn": "2026-11-26"
+          }
+        },
+        {
+          "at": "2026-11-26T15:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-26",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.16",
+            "dueOn": "2026-11-27"
+          }
+        },
+        {
+          "at": "2026-11-27T15:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-27",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.16",
+            "dueOn": "2026-12-03"
+          }
+        },
+        {
+          "at": "2026-12-03T15:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-12-03",
+            "repetitions": 3,
+            "intervalDays": 12,
+            "ease": "2.02",
+            "dueOn": "2026-12-15"
+          }
+        }
+      ]
+    },
+    {
+      "name": "blackouts",
+      "description": "Grades 0 and 2 are misses; the ease falls to the 1.30 floor and stays there.",
+      "timezone": "Europe/Madrid",
+      "reviews": [
+        {
+          "at": "2026-11-02T09:00:00Z",
+          "grade": 0,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 0,
+            "intervalDays": 1,
+            "ease": "1.70",
+            "dueOn": "2026-11-03"
+          }
+        },
+        {
+          "at": "2026-11-03T09:00:00Z",
+          "grade": 0,
+          "expect": {
+            "studyDay": "2026-11-03",
+            "repetitions": 0,
+            "intervalDays": 1,
+            "ease": "1.30",
+            "dueOn": "2026-11-04"
+          }
+        },
+        {
+          "at": "2026-11-04T09:00:00Z",
+          "grade": 2,
+          "expect": {
+            "studyDay": "2026-11-04",
+            "repetitions": 0,
+            "intervalDays": 1,
+            "ease": "1.30",
+            "dueOn": "2026-11-05"
+          }
+        },
+        {
+          "at": "2026-11-05T09:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-11-05",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "1.30",
+            "dueOn": "2026-11-06"
+          }
+        },
+        {
+          "at": "2026-11-06T09:00:00Z",
+          "grade": 3,
+          "expect": {
+            "studyDay": "2026-11-06",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "1.30",
+            "dueOn": "2026-11-12"
+          }
+        },
+        {
+          "at": "2026-11-12T09:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-12",
+            "repetitions": 3,
+            "intervalDays": 8,
+            "ease": "1.40",
+            "dueOn": "2026-11-20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "bogota-late-night",
+      "description": "Reviews between midnight and 04:00 count toward the previous study day.",
+      "timezone": "America/Bogota",
+      "reviews": [
+        {
+          "at": "2026-11-21T06:30:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-20",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.50",
+            "dueOn": "2026-11-21"
+          }
+        },
+        {
+          "at": "2026-11-22T03:30:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-21",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.50",
+            "dueOn": "2026-11-27"
+          }
+        },
+        {
+          "at": "2026-11-28T08:59:59Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-27",
+            "repetitions": 3,
+            "intervalDays": 16,
+            "ease": "2.60",
+            "dueOn": "2026-12-13"
+          }
+        },
+        {
+          "at": "2026-12-14T09:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-12-14",
+            "repetitions": 4,
+            "intervalDays": 43,
+            "ease": "2.70",
+            "dueOn": "2027-01-26"
+          }
+        }
+      ]
+    },
+    {
+      "name": "tokyo-new-year",
+      "description": "Asia/Tokyo is ahead of UTC: the study day follows local time across the year change.",
+      "timezone": "Asia/Tokyo",
+      "reviews": [
+        {
+          "at": "2026-12-30T18:30:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-12-30",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.60",
+            "dueOn": "2026-12-31"
+          }
+        },
+        {
+          "at": "2026-12-31T19:30:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2027-01-01",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.70",
+            "dueOn": "2027-01-07"
+          }
+        },
+        {
+          "at": "2027-01-07T03:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2027-01-07",
+            "repetitions": 3,
+            "intervalDays": 16,
+            "ease": "2.70",
+            "dueOn": "2027-01-23"
+          }
+        }
+      ]
+    },
+    {
+      "name": "madrid-spring-forward",
+      "description": "The 2027 spring clock change in Madrid: 03:30 CEST is still the previous study day, 04:00 CEST is the new one.",
+      "timezone": "Europe/Madrid",
+      "reviews": [
+        {
+          "at": "2027-03-27T09:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2027-03-27",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.50",
+            "dueOn": "2027-03-28"
+          }
+        },
+        {
+          "at": "2027-03-28T01:30:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2027-03-27",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.50",
+            "dueOn": "2027-04-02"
+          }
+        },
+        {
+          "at": "2027-03-28T02:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2027-03-28",
+            "repetitions": 3,
+            "intervalDays": 15,
+            "ease": "2.50",
+            "dueOn": "2027-04-12"
+          }
+        },
+        {
+          "at": "2027-10-31T02:30:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2027-10-30",
+            "repetitions": 4,
+            "intervalDays": 39,
+            "ease": "2.60",
+            "dueOn": "2027-12-08"
+          }
+        }
+      ]
+    },
+    {
+      "name": "off-schedule",
+      "description": "SM-2 ignores review timing: early, same-day and very late reviews use the stored interval, not the elapsed days.",
+      "timezone": "UTC",
+      "reviews": [
+        {
+          "at": "2026-11-02T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.60",
+            "dueOn": "2026-11-03"
+          }
+        },
+        {
+          "at": "2026-11-02T18:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.70",
+            "dueOn": "2026-11-08"
+          }
+        },
+        {
+          "at": "2026-11-04T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2026-11-04",
+            "repetitions": 3,
+            "intervalDays": 16,
+            "ease": "2.70",
+            "dueOn": "2026-11-20"
+          }
+        },
+        {
+          "at": "2027-06-01T10:00:00Z",
+          "grade": 4,
+          "expect": {
+            "studyDay": "2027-06-01",
+            "repetitions": 4,
+            "intervalDays": 43,
+            "ease": "2.70",
+            "dueOn": "2027-07-14"
+          }
+        }
+      ]
+    },
+    {
+      "name": "interval-cap",
+      "description": "Intervals stop growing at 36,500 days.",
+      "timezone": "UTC",
+      "reviews": [
+        {
+          "at": "2026-11-01T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-01",
+            "repetitions": 1,
+            "intervalDays": 1,
+            "ease": "2.60",
+            "dueOn": "2026-11-02"
+          }
+        },
+        {
+          "at": "2026-11-02T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-02",
+            "repetitions": 2,
+            "intervalDays": 6,
+            "ease": "2.70",
+            "dueOn": "2026-11-08"
+          }
+        },
+        {
+          "at": "2026-11-03T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-03",
+            "repetitions": 3,
+            "intervalDays": 17,
+            "ease": "2.80",
+            "dueOn": "2026-11-20"
+          }
+        },
+        {
+          "at": "2026-11-04T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-04",
+            "repetitions": 4,
+            "intervalDays": 49,
+            "ease": "2.90",
+            "dueOn": "2026-12-23"
+          }
+        },
+        {
+          "at": "2026-11-05T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-05",
+            "repetitions": 5,
+            "intervalDays": 147,
+            "ease": "3.00",
+            "dueOn": "2027-04-01"
+          }
+        },
+        {
+          "at": "2026-11-06T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-06",
+            "repetitions": 6,
+            "intervalDays": 456,
+            "ease": "3.10",
+            "dueOn": "2028-02-05"
+          }
+        },
+        {
+          "at": "2026-11-07T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-07",
+            "repetitions": 7,
+            "intervalDays": 1459,
+            "ease": "3.20",
+            "dueOn": "2030-11-05"
+          }
+        },
+        {
+          "at": "2026-11-08T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-08",
+            "repetitions": 8,
+            "intervalDays": 4815,
+            "ease": "3.30",
+            "dueOn": "2040-01-14"
+          }
+        },
+        {
+          "at": "2026-11-09T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-09",
+            "repetitions": 9,
+            "intervalDays": 16371,
+            "ease": "3.40",
+            "dueOn": "2071-09-05"
+          }
+        },
+        {
+          "at": "2026-11-10T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-10",
+            "repetitions": 10,
+            "intervalDays": 36500,
+            "ease": "3.50",
+            "dueOn": "2126-10-17"
+          }
+        },
+        {
+          "at": "2026-11-11T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-11",
+            "repetitions": 11,
+            "intervalDays": 36500,
+            "ease": "3.60",
+            "dueOn": "2126-10-18"
+          }
+        },
+        {
+          "at": "2026-11-12T10:00:00Z",
+          "grade": 5,
+          "expect": {
+            "studyDay": "2026-11-12",
+            "repetitions": 12,
+            "intervalDays": 36500,
+            "ease": "3.70",
+            "dueOn": "2126-10-19"
+          }
+        }
+      ]
+    }
+  ]
+}

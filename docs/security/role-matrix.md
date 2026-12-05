@@ -24,8 +24,9 @@ Org admins do not need a cohort role to manage the organization's cohorts. Nothi
 | Item editor (`/courses/{course}/items/create`, `…/{item}/edit`, `CoursePolicy::manageItems`) | ✅ | ✅ (any cohort of the course) | 403 | 403 | 403 | → sign in |
 | Decks page (`/cohorts/{cohort}/decks`) | all decks + create | all decks + create | published versions only | published versions only | 403 | → sign in |
 | Create a deck, deck builder, publish (`/cohorts/{cohort}/decks/{deck}`, `CohortPolicy::manageDecks`) | ✅ | ✅ | 403 | 403 | 403 | → sign in |
+| Review session (`/cohorts/{cohort}/review`, `CohortPolicy::review`) | 403 | 403 | 403 | ✅ own cards only | 403 | → sign in |
 
-"—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` (items and decks also in `tests/Feature/Items/ItemEditorTest.php` and `DeckBuilderTest.php`) and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
+"—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` (items and decks also in `tests/Feature/Items/ItemEditorTest.php` and `DeckBuilderTest.php`, review sessions in `tests/Feature/Reviews/ReviewSessionTest.php`) and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
 
 ## Rules behind the matrix
 
@@ -35,6 +36,7 @@ Org admins do not need a cohort role to manage the organization's cohorts. Nothi
 4. **The current organization is a preference, not a permission.** The switcher stores an id in the session, but `CurrentOrganization` only honours it while the user is still a member; any other id is ignored (dashboard) or refused with 403 (switcher).
 5. **Unknown and forbidden look alike.** Switching to an organization that does not exist and to one you are not in both answer 403. An item or deck opened through another course's or cohort's URL answers 404 (scoped route bindings).
 6. **Learners see snapshots, not the bank.** The decks page shows learners and TAs the latest published deck versions without answer keys; Livewire actions in the editor and builder re-check the policy on every call.
+7. **Only learners have a schedule.** Review sessions are for the cohort's learners; staff (including org admins) get 403 and preview content on the decks page. Answers are graded server-side against the published snapshot the learner was shown, answer keys never reach the browser before an answer is checked, and every query is scoped to the signed-in learner and the cohort.
 
 ## Planned rows
 

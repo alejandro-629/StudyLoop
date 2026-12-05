@@ -86,9 +86,12 @@ final class DeckBuilder extends Component
         $this->authorizeManage();
 
         $from = array_search($itemId, $this->itemIds, true);
-        $to = $from === false ? null : $from + ($offset < 0 ? -1 : 1);
+        if ($from === false) {
+            return;
+        }
 
-        if ($from === false || $to === null || $to < 0 || $to >= count($this->itemIds)) {
+        $to = $from + ($offset < 0 ? -1 : 1);
+        if ($to < 0 || $to >= count($this->itemIds)) {
             return;
         }
 

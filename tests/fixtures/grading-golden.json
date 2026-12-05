@@ -1,0 +1,708 @@
+{
+  "gradingRules": 2,
+  "rules": [
+    "Text answers are compared after: full case folding; NFKD with combining marks removed; invisible format characters removed; ø ł đ ð ħ ı ŧ æ œ þ spelled o l d d h i t ae oe th; punctuation runs replaced by one space; whitespace collapsed and trimmed.",
+    "Short answer: correct when the normalized answer equals a normalized accepted answer.",
+    "Cloze: correct when every gap equals one of its alternatives; all gaps empty is no answer.",
+    "Multiple choice: correct when the choice is the key index.",
+    "Correct: grade from the recall rating (hard 3, good 4 by default, easy 5). Wrong: grade 1. No answer: grade 0."
+  ],
+  "cases": [
+    {
+      "name": "case-and-accents",
+      "description": "Case and accents are ignored.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "café"
+          ]
+        }
+      },
+      "response": {
+        "text": "CAFE"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "CAFE"
+        }
+      }
+    },
+    {
+      "name": "sharp-s",
+      "description": "Full case folding: ß matches ss.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "Straße"
+          ]
+        }
+      },
+      "response": {
+        "text": "strasse"
+      },
+      "rating": "easy",
+      "expect": {
+        "correct": true,
+        "grade": 5,
+        "response": {
+          "text": "strasse"
+        }
+      }
+    },
+    {
+      "name": "spanish-accents-punctuation",
+      "description": "Spanish accents and trailing punctuation are ignored.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "corazón"
+          ]
+        }
+      },
+      "response": {
+        "text": "Corazon!"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "Corazon!"
+        }
+      }
+    },
+    {
+      "name": "turkish-dotted-capital",
+      "description": "İ folds to i.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "İzmir"
+          ]
+        }
+      },
+      "response": {
+        "text": "izmir"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "izmir"
+        }
+      }
+    },
+    {
+      "name": "nordic-o-slash",
+      "description": "ø has no decomposition and is spelled o.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "Ørsted"
+          ]
+        }
+      },
+      "response": {
+        "text": "orsted"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "orsted"
+        }
+      }
+    },
+    {
+      "name": "polish-l-stroke",
+      "description": "ł is spelled l; the hard rating gives grade 3.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "Łódź"
+          ]
+        }
+      },
+      "response": {
+        "text": "Lodz"
+      },
+      "rating": "hard",
+      "expect": {
+        "correct": true,
+        "grade": 3,
+        "response": {
+          "text": "Lodz"
+        }
+      }
+    },
+    {
+      "name": "ligature-oe",
+      "description": "œ is spelled oe.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "œuvre"
+          ]
+        }
+      },
+      "response": {
+        "text": "oeuvre"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "oeuvre"
+        }
+      }
+    },
+    {
+      "name": "soft-hyphen",
+      "description": "Invisible soft hyphens are dropped.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "cooperate"
+          ]
+        }
+      },
+      "response": {
+        "text": "co­operate"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "co­operate"
+        }
+      }
+    },
+    {
+      "name": "zero-width-space",
+      "description": "Zero-width spaces are dropped.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "ETag"
+          ]
+        }
+      },
+      "response": {
+        "text": "E​Tag"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "E​Tag"
+        }
+      }
+    },
+    {
+      "name": "fullwidth-digits",
+      "description": "Full-width digits are ordinary digits.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "304"
+          ]
+        }
+      },
+      "response": {
+        "text": "３０４"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "３０４"
+        }
+      }
+    },
+    {
+      "name": "greek-final-sigma",
+      "description": "Final sigma folds like sigma; accents on Greek are ignored.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "σοφός"
+          ]
+        }
+      },
+      "response": {
+        "text": "ΣΟΦΟΣ"
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "ΣΟΦΟΣ"
+        }
+      }
+    },
+    {
+      "name": "leading-trailing-space",
+      "description": "Surrounding whitespace is trimmed before storing.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "304 Not Modified"
+          ]
+        }
+      },
+      "response": {
+        "text": "  304   not modified. "
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "text": "304   not modified."
+        }
+      }
+    },
+    {
+      "name": "spelling-variant",
+      "description": "Spelling variants are not normalized.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "colour"
+          ]
+        }
+      },
+      "response": {
+        "text": "color"
+      },
+      "rating": "easy",
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "text": "color"
+        }
+      }
+    },
+    {
+      "name": "word-order",
+      "description": "Word order matters.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "Not Modified"
+          ]
+        }
+      },
+      "response": {
+        "text": "Modified Not"
+      },
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "text": "Modified Not"
+        }
+      }
+    },
+    {
+      "name": "hyphen-is-a-space",
+      "description": "A hyphen becomes a space, so e-mail and email differ.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "e-mail"
+          ]
+        }
+      },
+      "response": {
+        "text": "email"
+      },
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "text": "email"
+        }
+      }
+    },
+    {
+      "name": "symbols-kept",
+      "description": "Symbols are kept: C++ is not C.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "C++"
+          ]
+        }
+      },
+      "response": {
+        "text": "C"
+      },
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "text": "C"
+        }
+      }
+    },
+    {
+      "name": "only-punctuation",
+      "description": "An answer of only punctuation is wrong, not blank.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "yes"
+          ]
+        }
+      },
+      "response": {
+        "text": "?!"
+      },
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "text": "?!"
+        }
+      }
+    },
+    {
+      "name": "blank",
+      "description": "Whitespace only counts as no answer.",
+      "item": {
+        "type": "short_answer",
+        "prompt": "Answer?",
+        "choices": null,
+        "answer": {
+          "accepted": [
+            "yes"
+          ]
+        }
+      },
+      "response": {
+        "text": "   "
+      },
+      "rating": "easy",
+      "expect": {
+        "correct": false,
+        "grade": 0,
+        "response": {
+          "text": ""
+        }
+      }
+    },
+    {
+      "name": "cloze-alternatives",
+      "description": "Each gap matches any of its alternatives.",
+      "item": {
+        "type": "cloze",
+        "prompt": "An {{ETag|entity tag}} lets a cache {{revalidate}}.",
+        "choices": null,
+        "answer": {
+          "blanks": [
+            [
+              "ETag",
+              "entity tag"
+            ],
+            [
+              "revalidate"
+            ]
+          ]
+        }
+      },
+      "response": {
+        "blanks": [
+          "Entity-Tag",
+          " REVALIDATE"
+        ]
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "blanks": [
+            "Entity-Tag",
+            "REVALIDATE"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cloze-one-gap-wrong",
+      "description": "One wrong gap makes the whole item wrong.",
+      "item": {
+        "type": "cloze",
+        "prompt": "An {{ETag|entity tag}} lets a cache {{revalidate}}.",
+        "choices": null,
+        "answer": {
+          "blanks": [
+            [
+              "ETag",
+              "entity tag"
+            ],
+            [
+              "revalidate"
+            ]
+          ]
+        }
+      },
+      "response": {
+        "blanks": [
+          "ETag",
+          "refresh"
+        ]
+      },
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "blanks": [
+            "ETag",
+            "refresh"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cloze-partly-blank",
+      "description": "A partly filled cloze is wrong, not blank.",
+      "item": {
+        "type": "cloze",
+        "prompt": "An {{ETag|entity tag}} lets a cache {{revalidate}}.",
+        "choices": null,
+        "answer": {
+          "blanks": [
+            [
+              "ETag",
+              "entity tag"
+            ],
+            [
+              "revalidate"
+            ]
+          ]
+        }
+      },
+      "response": {
+        "blanks": [
+          "ETag",
+          ""
+        ]
+      },
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "blanks": [
+            "ETag",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "cloze-all-blank",
+      "description": "Every gap empty counts as no answer.",
+      "item": {
+        "type": "cloze",
+        "prompt": "An {{ETag|entity tag}} lets a cache {{revalidate}}.",
+        "choices": null,
+        "answer": {
+          "blanks": [
+            [
+              "ETag",
+              "entity tag"
+            ],
+            [
+              "revalidate"
+            ]
+          ]
+        }
+      },
+      "response": {
+        "blanks": [
+          "",
+          " "
+        ]
+      },
+      "expect": {
+        "correct": false,
+        "grade": 0,
+        "response": {
+          "blanks": [
+            "",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "cloze-spanish",
+      "description": "Accents and case inside gaps are ignored.",
+      "item": {
+        "type": "cloze",
+        "prompt": "El {{corazón}} bombea {{sangre}}.",
+        "choices": null,
+        "answer": {
+          "blanks": [
+            [
+              "corazón"
+            ],
+            [
+              "sangre"
+            ]
+          ]
+        }
+      },
+      "response": {
+        "blanks": [
+          "corazon",
+          "Sangre."
+        ]
+      },
+      "rating": "easy",
+      "expect": {
+        "correct": true,
+        "grade": 5,
+        "response": {
+          "blanks": [
+            "corazon",
+            "Sangre."
+          ]
+        }
+      }
+    },
+    {
+      "name": "choice-correct",
+      "description": "The key index is correct.",
+      "item": {
+        "type": "multiple_choice",
+        "prompt": "Which directive forbids storing a response?",
+        "choices": [
+          "no-cache",
+          "no-store",
+          "private"
+        ],
+        "answer": {
+          "correct_index": 1
+        }
+      },
+      "response": {
+        "choice": 1
+      },
+      "expect": {
+        "correct": true,
+        "grade": 4,
+        "response": {
+          "choice": 1
+        }
+      }
+    },
+    {
+      "name": "choice-as-string",
+      "description": "A numeric string is read as the index.",
+      "item": {
+        "type": "multiple_choice",
+        "prompt": "Which directive forbids storing a response?",
+        "choices": [
+          "no-cache",
+          "no-store",
+          "private"
+        ],
+        "answer": {
+          "correct_index": 1
+        }
+      },
+      "response": {
+        "choice": "1"
+      },
+      "rating": "hard",
+      "expect": {
+        "correct": true,
+        "grade": 3,
+        "response": {
+          "choice": 1
+        }
+      }
+    },
+    {
+      "name": "choice-wrong",
+      "description": "A wrong choice is grade 1 whatever the rating.",
+      "item": {
+        "type": "multiple_choice",
+        "prompt": "Which directive forbids storing a response?",
+        "choices": [
+          "no-cache",
+          "no-store",
+          "private"
+        ],
+        "answer": {
+          "correct_index": 1
+        }
+      },
+      "response": {
+        "choice": 0
+      },
+      "rating": "easy",
+      "expect": {
+        "correct": false,
+        "grade": 1,
+        "response": {
+          "choice": 0
+        }
+      }
+    }
+  ]
+}

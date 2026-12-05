@@ -29,6 +29,9 @@
                             @can('viewPublishedDecks', $cohort)
                                 <a href="{{ route('decks.index', $cohort) }}" class="text-sm font-medium hover:underline">{{ __('Decks') }}</a>
                             @endcan
+                            @can('review', $cohort)
+                                <a href="{{ route('reviews.session', $cohort) }}" class="text-sm font-medium hover:underline">{{ __('Review') }}</a>
+                            @endcan
                             @can('manageInvitations', $cohort)
                                 <a href="{{ route('cohorts.invitations.index', $cohort) }}" class="text-sm font-medium hover:underline">{{ __('Invitations') }}</a>
                             @endcan
