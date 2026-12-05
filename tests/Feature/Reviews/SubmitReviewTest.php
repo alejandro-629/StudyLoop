@@ -12,6 +12,7 @@ use App\Enums\RecallRating;
 use App\Models\Cohort;
 use App\Models\ItemReviewState;
 use App\Models\ReviewLog;
+use App\Support\Reviews\AnswerGrader;
 use App\Support\Reviews\ImmutableReviewLog;
 use App\Support\Reviews\InvalidReviewResponse;
 use App\Support\Reviews\ReviewLogReplayer;
@@ -46,6 +47,7 @@ it('stores the first answer with its log and schedules the card for tomorrow', f
         ->idempotency_key->toBe($key)
         ->state_version->toBe(0)
         ->grade->toBe(4)
+        ->grading_rules->toBe(AnswerGrader::RULES_VERSION)
         ->item_version->toBe($mc->version)
         ->response->toBe(['choice' => 1])
         ->timezone->toBe('UTC')

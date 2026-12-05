@@ -14,7 +14,7 @@ StudyLoop builds on well-established ideas, but a portfolio demo cannot show tha
 
 - The scheduler is deterministic: the same review history always produces the same due dates.
 - A learner's day starts at 04:00 in their own timezone, so a session after midnight counts toward the day the learner thinks of as "today".
-- Grading is deterministic. Short answers are compared against instructor-provided accepted answers after normalizing case, whitespace, punctuation and diacritics; anything else becomes a self-check.
+- Grading is deterministic. Short answers are compared against instructor-provided accepted answers after normalizing case, whitespace, punctuation and diacritics; anything else becomes a self-check. The exact rules and the SM-2 arithmetic are in [Scheduling math](scheduling-math.md).
 - No streaks or loss-framed reminders; the session summary is neutral.
 
 ## What we will not claim

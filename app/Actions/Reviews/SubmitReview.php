@@ -114,6 +114,7 @@ final class SubmitReview
                 'request_sha256' => $fingerprint,
                 'correct' => $graded->correct,
                 'grade' => $graded->grade->value,
+                'grading_rules' => AnswerGrader::RULES_VERSION,
                 'algorithm' => $this->scheduler->algorithm(),
                 'answered_at' => $answeredAt,
                 'timezone' => $timezone->getName(),

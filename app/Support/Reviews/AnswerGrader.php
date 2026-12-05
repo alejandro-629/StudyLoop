@@ -22,10 +22,17 @@ use StudyLoop\Scheduler\Grade;
  * Text is compared with {@see AnswerNormalizer}. A correct answer gets
  * the learner's recall rating (default "good" → 4); a wrong one gets 1,
  * or 0 when nothing at all was answered.
+ *
+ * Grading is deterministic: it reads only the snapshot and the response
+ * (no clock, locale or database), so the same pair always gets the same
+ * result. `tests/fixtures/grading-golden.json` pins that behaviour.
  */
 final class AnswerGrader
 {
     public const MAX_TEXT = 200;
+
+    /** Stored on every review log as `grading_rules`. */
+    public const RULES_VERSION = AnswerNormalizer::RULES_VERSION;
 
     /**
      * @param  array{type: string, choices: list<string>|null, answer: array<string, mixed>, prompt: string}  $item

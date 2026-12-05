@@ -29,6 +29,7 @@ use StudyLoop\Scheduler\StudyDay;
  * @property string $request_sha256
  * @property bool $correct
  * @property int $grade
+ * @property int $grading_rules
  * @property string $algorithm
  * @property Carbon $answered_at
  * @property string $timezone
@@ -55,6 +56,7 @@ final class ReviewLog extends Model
         'request_sha256',
         'correct',
         'grade',
+        'grading_rules',
         'algorithm',
         'answered_at',
         'timezone',
@@ -85,6 +87,7 @@ final class ReviewLog extends Model
             'response' => 'array',
             'correct' => 'boolean',
             'grade' => 'integer',
+            'grading_rules' => 'integer',
             'answered_at' => 'immutable_datetime',
             'study_day' => 'date',
             'due_on' => 'date',
