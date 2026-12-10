@@ -93,6 +93,12 @@ final class PublishDeck
             return 'retired';
         }
 
+        // AI items held for review only reach learners after an
+        // instructor accepts them in the review workbench.
+        if ($item->status === ItemStatus::InReview) {
+            return 'awaiting_review';
+        }
+
         if ($item->answer === []) {
             return 'incomplete';
         }

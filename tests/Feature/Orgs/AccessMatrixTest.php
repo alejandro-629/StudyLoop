@@ -76,6 +76,8 @@ it('enforces the role matrix on item and deck pages', function (string $who, int
 
     $this->actingAs($user)->get(route('items.index', $staff['course']))->assertStatus($bank);
     $this->actingAs($user)->get(route('items.create', $staff['course']))->assertStatus($editor);
+    // The AI draft workbench follows the item bank; deciding needs the editor's permission.
+    $this->actingAs($user)->get(route('drafts.index', $staff['course']))->assertStatus($bank);
     $this->actingAs($user)->get(route('decks.index', $staff['cohort']))->assertStatus($decks);
     $this->actingAs($user)->get(route('decks.show', [$staff['cohort'], $deck]))->assertStatus($builder);
 })->with([
@@ -91,6 +93,7 @@ it('sends guests to sign in', function (): void {
 
     $this->get(route('items.index', $course))->assertRedirect(route('login'));
     $this->get(route('items.create', $course))->assertRedirect(route('login'));
+    $this->get(route('drafts.index', $course))->assertRedirect(route('login'));
     $this->get(route('decks.index', $cohort))->assertRedirect(route('login'));
     $this->get(route('organizations.show', $organization))->assertRedirect(route('login'));
     $this->get(route('cohorts.invitations.index', $cohort))->assertRedirect(route('login'));

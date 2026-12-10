@@ -89,6 +89,10 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `STUDYLOOP_MATERIALS_MAX_TEXT_CHARACTERS` | `500000` | Longest normalized text a version may have; longer files fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_PDF_PAGES` | `300` | PDFs with more pages fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_SECTION_CHARACTERS` | `6000` | Longer sections are split at paragraph breaks; applies to versions parsed afterwards. |
+| `AI_PROVIDER` | `mock` | Item drafting model: `mock` writes deterministic drafts locally (no network); `hosted` calls the Laravel AI SDK provider below. See `docs/ai/item-drafts.md`. |
+| `AI_HOSTED_PROVIDER` | `openai` | Laravel AI SDK provider name used when `AI_PROVIDER=hosted` (its API key goes in the SDK's own variable, e.g. `OPENAI_API_KEY`). |
+| `AI_HOSTED_MODEL` | empty | Model for hosted drafting; empty uses the provider's default. |
+| `AI_TIMEOUT_SECONDS` | `60` | Request timeout for one drafting call; failures are retried by the queue (3 attempts, 10 s and 60 s backoff). |
 | `DEMO_PASSWORD` | empty | Password for the seeded demo accounts; generated and printed when empty. |
 
 ## Demo accounts

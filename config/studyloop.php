@@ -32,4 +32,23 @@ return [
         'max_section_characters' => (int) env('STUDYLOOP_MATERIALS_MAX_SECTION_CHARACTERS', 6000),
     ],
 
+    /*
+    | AI item drafting. The model only ever sees one section of course
+    | material; drafts are validated and wait for an instructor decision.
+    | `provider` is `mock` (deterministic drafts, no network) or `hosted`
+    | (the Laravel AI SDK provider named by `hosted_provider`, see
+    | config/ai.php). The prompt version names a file in resources/prompts.
+    */
+    'ai' => [
+        'provider' => env('AI_PROVIDER', 'mock'),
+        'hosted_provider' => env('AI_HOSTED_PROVIDER', 'openai'),
+        'hosted_model' => env('AI_HOSTED_MODEL'),
+        'timeout_seconds' => (int) env('AI_TIMEOUT_SECONDS', 60),
+        'item_draft_prompt' => 'item-drafts.v1',
+        'max_drafts_per_request' => 10,
+        // Prompts at least this similar (Jaccard over normalized words) to
+        // an existing item or draft of the course are refused.
+        'near_duplicate_threshold' => 0.8,
+    ],
+
 ];

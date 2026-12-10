@@ -23,17 +23,18 @@ final class CreateItem
 
     /**
      * @param  array<string, mixed>  $input  prompt, choices, correct_choice, accepted_answers, source{section_id,start,end}
+     * @param  ItemStatus|null  $status  defaults to `in_review` for AI items, `draft` otherwise
      *
      * @throws ValidationException
      */
-    public function handle(User $author, Course $course, ItemType $type, array $input, ItemOrigin $origin = ItemOrigin::Manual): Item
+    public function handle(User $author, Course $course, ItemType $type, array $input, ItemOrigin $origin = ItemOrigin::Manual, ?ItemStatus $status = null): Item
     {
         $content = $this->validator->validate($course, $type, $origin, $input);
 
         return Item::query()->create([
             ...$content,
             'course_id' => $course->id,
-            'status' => $origin === ItemOrigin::Ai ? ItemStatus::InReview : ItemStatus::Draft,
+            'status' => $status ?? ($origin === ItemOrigin::Ai ? ItemStatus::InReview : ItemStatus::Draft),
             'origin' => $origin,
             'version' => 1,
             'created_by' => $author->id,

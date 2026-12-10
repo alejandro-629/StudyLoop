@@ -1,0 +1,77 @@
+# AI item drafts
+
+An instructor picks one section of parsed course material and asks for a mix of item types. A model proposes items; StudyLoop validates every proposal and keeps it apart from the item bank until an instructor accepts it. Accepted drafts become **draft** items, which still have to be published in a deck before any learner sees them. AI never grades, schedules or publishes.
+
+```
+workbench "Draft items" → RequestItemDrafts (ai_draft_runs: queued)
+  → DraftItemsForSection job (queue, 3 tries, backoff 10 s / 60 s)
+      section hash re-checked → ItemDrafter (mock | Laravel AI SDK agent)
+      → DraftValidator per proposal → ai_item_drafts (pending | invalid)
+  → review workbench: accept (as is or edited) → items (origin ai, status draft)
+                      reject with reason code
+```
+
+## What the model sees
+
+`App\Ai\Agents\ItemDraftAgent` sends the versioned instructions in `resources/prompts/item-drafts.v1.md` and one user message with the requested types, the maximum count, the section heading and the section text. Nothing else: no learner names, emails, answers or review history. Each run stores `prompt_version` and the SHA-256 of the instructions sent (`prompt_sha256`), plus the provider and the model that answered.
+
+## Structured output
+
+The agent asks for this schema (Laravel AI SDK structured output). The answer is still treated as untrusted input.
+
+| Field | Type | Meaning |
+|---|---|---|
+| `items` | array | The proposals, in order. |
+| `items[].type` | `multiple_choice` \| `cloze` \| `short_answer` | Must be one of the requested types. |
+| `items[].prompt` | string | The question; cloze gaps as `{{answer\|alternative}}`. |
+| `items[].choices` | string[] | Multiple choice only (2–6, distinct). |
+| `items[].correct_choice` | integer \| null | Zero-based index of the one correct choice (multiple choice only). |
+| `items[].accepted_answers` | string[] | Short answer only (1–10, distinct). |
+| `items[].quote` | string | The supporting passage, copied exactly from the section. |
+| `items[].quote_start` | integer | Position of the quote's first character in the section text, in Unicode code points. |
+
+An answer without a list under `items` fails the whole run as `invalid_output`; nothing is kept.
+
+## Validation rules
+
+Each proposal is checked by `App\Support\Drafts\DraftValidator`. A proposal that breaks any rule is stored with status `invalid` and the list of broken rules (`problems`), so it can be audited but never accepted. The job logs only the rule codes.
+
+| Rule code | Refused when |
+|---|---|
+| `malformed` | a field is missing or has the wrong type |
+| `too_many` | the proposal is beyond the requested count |
+| `type_not_requested` | its type was not requested |
+| `span_out_of_range` | the quote is empty, runs past the end of the section, or is longer than an item may cite |
+| `span_mismatch` | the section text at `quote_start` is not exactly the quote |
+| `prompt` | the prompt is empty, too long, or (cloze) has invalid gaps |
+| `choices` | fewer than 2 or more than 6 choices, an empty choice, or two choices that are equal once case, accents and punctuation are ignored |
+| `answer_key` | `correct_choice` does not point at one of the choices |
+| `accepted_answers` | short-answer answers are missing, empty or repeated |
+| `near_duplicate` | the prompt's normalized word set is at least 80 % similar (Jaccard) to a non-retired item of the course, a pending or accepted draft, or an earlier draft of the same run |
+
+Content rules are the same ones manual items follow (`ItemContentValidator`), including re-reading the cited span against the section hash. Offsets stored on the draft are absolute (into the material version's normalized text), like items.
+
+## Runs
+
+| Status | Meaning |
+|---|---|
+| `queued` / `running` | waiting for or inside the job; asking again for the same section returns this run |
+| `completed` | proposals stored; `valid_count` pending, `invalid_count` refused |
+| `failed` | `model_unavailable` (provider errors on all 3 attempts), `invalid_output`, or `section_changed` (the section no longer matches its hash, so it was not sent) |
+
+Drafts are inserted in the same transaction that completes the run, and only while the run is still queued or running, so a retried or duplicated job never stores them twice.
+
+## Review workbench
+
+`/courses/{course}/drafts` (org admins and the course's instructors decide; TAs read only). The left side shows the section with the cited passage highlighted; the right side shows the proposal in an editable form.
+
+- **Accept** creates an item with origin `ai` and status `draft`, citing the draft's span. Edits to the prompt, choices, answer key or accepted answers are allowed and recorded (`edited`); the passage cannot be changed. If the passage no longer reads the drafted text, accepting is refused.
+- **Reject** needs a reason code — `factually_wrong`, `ambiguous`, `trivial`, `off_syllabus` — and takes an optional note (≤ 500 characters).
+- A draft is decided once; a second decision (another tab, another reviewer) is refused.
+- Keys: `J`/`K` next and previous draft, `A` accept, `R` jump to the reject reason.
+
+AI items still marked `in_review` cannot be published in a deck (`awaiting_review`).
+
+## Providers
+
+`AI_PROVIDER=mock` (default) drafts locally with `MockDraftWriter`: it gaps the longest word of each sentence, so drafts are plain but always grounded and repeatable. `AI_PROVIDER=hosted` calls the Laravel AI SDK provider named by `AI_HOSTED_PROVIDER` (`AI_HOSTED_MODEL`, `AI_TIMEOUT_SECONDS`). Tests use the SDK fakes (`ItemDraftAgent::fake()`).
