@@ -89,10 +89,14 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `STUDYLOOP_MATERIALS_MAX_TEXT_CHARACTERS` | `500000` | Longest normalized text a version may have; longer files fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_PDF_PAGES` | `300` | PDFs with more pages fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_SECTION_CHARACTERS` | `6000` | Longer sections are split at paragraph breaks; applies to versions parsed afterwards. |
-| `AI_PROVIDER` | `mock` | Item drafting model: `mock` writes deterministic drafts locally (no network); `hosted` calls the Laravel AI SDK provider below. See `docs/ai/item-drafts.md`. |
+| `AI_PROVIDER` | `mock` | Item drafting model: `mock` writes deterministic drafts locally (no network); `hosted` and `local` call the Laravel AI SDK providers below. See `docs/ai/item-drafts.md`. |
 | `AI_HOSTED_PROVIDER` | `openai` | Laravel AI SDK provider name used when `AI_PROVIDER=hosted` (its API key goes in the SDK's own variable, e.g. `OPENAI_API_KEY`). |
 | `AI_HOSTED_MODEL` | empty | Model for hosted drafting; empty uses the provider's default. |
-| `AI_TIMEOUT_SECONDS` | `60` | Request timeout for one drafting call; failures are retried by the queue (3 attempts, 10 s and 60 s backoff). |
+| `AI_TIMEOUT_SECONDS` | `60` | Request timeout for one hosted drafting call; failures are retried by the queue (3 attempts, 10 s and 60 s backoff). |
+| `AI_LOCAL_PROVIDER` | `ollama` | Laravel AI SDK provider used when `AI_PROVIDER=local` (Ollama's address goes in `OLLAMA_URL`, default `http://localhost:11434`). |
+| `AI_LOCAL_MODEL` | empty | Model for local drafting, e.g. one you pulled into Ollama; empty uses the provider's default. |
+| `AI_LOCAL_TIMEOUT_SECONDS` | `180` | Request timeout for one local drafting call. |
+| `AI_MONTHLY_TOKEN_BUDGET` | `200000` | Tokens each organization may spend on drafting per calendar month (UTC); `0` turns drafting off. |
 | `DEMO_PASSWORD` | empty | Password for the seeded demo accounts; generated and printed when empty. |
 
 ## Demo accounts

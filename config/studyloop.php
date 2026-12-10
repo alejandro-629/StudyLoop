@@ -35,15 +35,31 @@ return [
     /*
     | AI item drafting. The model only ever sees one section of course
     | material; drafts are validated and wait for an instructor decision.
-    | `provider` is `mock` (deterministic drafts, no network) or `hosted`
-    | (the Laravel AI SDK provider named by `hosted_provider`, see
-    | config/ai.php). The prompt version names a file in resources/prompts.
+    | `provider` is `mock` (deterministic drafts, no network), `hosted`
+    | (a cloud provider) or `local` (a model server on your own machine,
+    | Ollama by default). `hosted` and `local` name a Laravel AI SDK
+    | provider (see config/ai.php for its key and URL), a model and a
+    | request timeout. The prompt version names a file in resources/prompts.
     */
     'ai' => [
         'provider' => env('AI_PROVIDER', 'mock'),
-        'hosted_provider' => env('AI_HOSTED_PROVIDER', 'openai'),
-        'hosted_model' => env('AI_HOSTED_MODEL'),
-        'timeout_seconds' => (int) env('AI_TIMEOUT_SECONDS', 60),
+        'providers' => [
+            'hosted' => [
+                'sdk_provider' => env('AI_HOSTED_PROVIDER', 'openai'),
+                'model' => env('AI_HOSTED_MODEL'),
+                'timeout_seconds' => (int) env('AI_TIMEOUT_SECONDS', 60),
+            ],
+            'local' => [
+                'sdk_provider' => env('AI_LOCAL_PROVIDER', 'ollama'),
+                'model' => env('AI_LOCAL_MODEL'),
+                'timeout_seconds' => (int) env('AI_LOCAL_TIMEOUT_SECONDS', 180),
+            ],
+        ],
+        // Tokens (input + output) each organization may spend per calendar
+        // month (UTC). Drafting stops once the month's recorded usage
+        // reaches it; 0 turns drafting off. Manual authoring is never
+        // limited.
+        'monthly_token_budget' => (int) env('AI_MONTHLY_TOKEN_BUDGET', 200000),
         'item_draft_prompt' => 'item-drafts.v1',
         'max_drafts_per_request' => 10,
         // Prompts at least this similar (Jaccard over normalized words) to

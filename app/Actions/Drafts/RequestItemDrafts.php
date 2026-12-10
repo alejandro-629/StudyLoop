@@ -15,6 +15,7 @@ use App\Models\Course;
 use App\Models\MaterialVersion;
 use App\Models\SourceSection;
 use App\Models\User;
+use App\Support\Ai\TokenBudget;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
@@ -22,10 +23,13 @@ use RuntimeException;
  * Queues item drafting for one section of a course's parsed material.
  * Callers authorize (`CoursePolicy::manageItems`) first. While a run for
  * the same section and prompt version is queued or running, asking again
- * returns that run instead of queueing another.
+ * returns that run instead of queueing another. Once the organization's
+ * monthly token budget is used up, nothing new is queued.
  */
 final class RequestItemDrafts
 {
+    public function __construct(private readonly TokenBudget $budget) {}
+
     /**
      * @param  list<ItemType>  $types
      *
@@ -71,6 +75,12 @@ final class RequestItemDrafts
 
         if ($active !== null) {
             return $active;
+        }
+
+        if ($this->budget->exhausted($course->organization_id)) {
+            throw ValidationException::withMessages(['budget' => __('This organization has used its AI token budget for the month. Write items by hand until it resets on :date.', [
+                'date' => $this->budget->period()[1]->toDateString(),
+            ])]);
         }
 
         $run = AiDraftRun::query()->create([

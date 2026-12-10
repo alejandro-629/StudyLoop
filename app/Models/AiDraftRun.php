@@ -103,6 +103,14 @@ final class AiDraftRun extends Model
     }
 
     /**
+     * @return HasMany<AiUsageRecord, $this>
+     */
+    public function usageRecords(): HasMany
+    {
+        return $this->hasMany(AiUsageRecord::class, 'run_id');
+    }
+
+    /**
      * @return HasMany<AiItemDraft, $this>
      */
     public function drafts(): HasMany

@@ -4,17 +4,21 @@ declare(strict_types=1);
 
 namespace App\Jobs;
 
+use App\Ai\ItemDrafts\DraftUsage;
 use App\Ai\ItemDrafts\InvalidDraftOutput;
 use App\Ai\ItemDrafts\ItemDrafter;
+use App\Enums\AiCallOutcome;
 use App\Enums\DraftFailureReason;
 use App\Enums\DraftProblem;
 use App\Enums\DraftRunStatus;
 use App\Enums\DraftStatus;
 use App\Models\AiDraftRun;
 use App\Models\AiItemDraft;
+use App\Models\AiUsageRecord;
 use App\Models\Course;
 use App\Models\MaterialVersion;
 use App\Models\SourceSection;
+use App\Support\Ai\TokenBudget;
 use App\Support\Drafts\DraftValidator;
 use App\Support\Drafts\NearDuplicates;
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -30,6 +34,9 @@ use Throwable;
  *
  * Provider errors are retried with backoff; after the last attempt the
  * run fails as `model_unavailable` and instructors write items by hand.
+ * No call starts once the organization's monthly token budget is used up
+ * (`budget_exhausted`). Every call is recorded in `ai_usage_records`
+ * with its tokens, latency, model and prompt version, answered or not.
  * Drafts are inserted in the same transaction that completes the run and
  * only while the run is still active, so a retried or duplicated job
  * never stores them twice.
@@ -49,7 +56,7 @@ final class DraftItemsForSection implements ShouldQueue
 
     public function __construct(public readonly int $runId) {}
 
-    public function handle(ItemDrafter $drafter, DraftValidator $validator): void
+    public function handle(ItemDrafter $drafter, DraftValidator $validator, TokenBudget $budget): void
     {
         $run = AiDraftRun::query()->find($this->runId);
 
@@ -74,18 +81,32 @@ final class DraftItemsForSection implements ShouldQueue
             return;
         }
 
+        if ($budget->exhausted($course->organization_id)) {
+            $this->finishFailed($run, DraftFailureReason::BudgetExhausted);
+
+            return;
+        }
+
         $sectionText = $section->verifiedText($version->normalized_text);
         $types = $run->types();
+        $startedAt = hrtime(true);
 
         try {
             // Outside any transaction: the call may take a while and may throw
             // for a retry.
             $response = $drafter->draft($run->provider, $section->heading, $sectionText, $types, $run->requested_count);
-        } catch (InvalidDraftOutput) {
+        } catch (InvalidDraftOutput $invalid) {
+            $this->recordUsage($run, $course, $startedAt, AiCallOutcome::InvalidOutput, $invalid->model, $invalid->usage);
             $this->finishFailed($run, DraftFailureReason::InvalidOutput);
 
             return;
+        } catch (Throwable $error) {
+            $this->recordUsage($run, $course, $startedAt, AiCallOutcome::Error, null, new DraftUsage, $error::class);
+
+            throw $error;
         }
+
+        $this->recordUsage($run, $course, $startedAt, AiCallOutcome::Answered, $response->model, $response->usage);
 
         DB::transaction(function () use ($run, $course, $section, $sectionText, $types, $response, $validator): void {
             $locked = AiDraftRun::query()->whereKey($run->id)->lockForUpdate()->first();
@@ -156,6 +177,38 @@ final class DraftItemsForSection implements ShouldQueue
         }
 
         Log::warning('ai_draft.run_failed', ['run' => $this->runId, 'exception' => $exception === null ? null : $exception::class]);
+    }
+
+    private function recordUsage(
+        AiDraftRun $run,
+        Course $course,
+        int|float $startedAt,
+        AiCallOutcome $outcome,
+        ?string $model,
+        DraftUsage $usage,
+        ?string $errorClass = null,
+    ): void {
+        $settings = $run->provider === 'mock' ? null : ItemDrafter::settings($run->provider);
+        $model ??= $settings['model'] ?? null;
+
+        AiUsageRecord::query()->create([
+            'organization_id' => $course->organization_id,
+            'course_id' => $course->id,
+            'run_id' => $run->id,
+            'purpose' => AiUsageRecord::PURPOSE_ITEM_DRAFTS,
+            'attempt' => $run->attempts,
+            'provider' => $run->provider,
+            'sdk_provider' => $settings['sdk_provider'] ?? null,
+            'model' => $model === null ? null : mb_substr($model, 0, 120),
+            'prompt_version' => $run->prompt_version,
+            'prompt_sha256' => $run->prompt_sha256,
+            'outcome' => $outcome,
+            'error_class' => $errorClass === null ? null : mb_substr($errorClass, 0, 160),
+            'input_tokens' => max(0, $usage->inputTokens),
+            'output_tokens' => max(0, $usage->outputTokens),
+            'tokens_estimated' => $usage->estimated,
+            'latency_ms' => (int) round((hrtime(true) - $startedAt) / 1_000_000),
+        ]);
     }
 
     private function finishFailed(AiDraftRun $run, DraftFailureReason $reason): void

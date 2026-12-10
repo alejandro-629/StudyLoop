@@ -57,7 +57,7 @@ Content rules are the same ones manual items follow (`ItemContentValidator`), in
 |---|---|
 | `queued` / `running` | waiting for or inside the job; asking again for the same section returns this run |
 | `completed` | proposals stored; `valid_count` pending, `invalid_count` refused |
-| `failed` | `model_unavailable` (provider errors on all 3 attempts), `invalid_output`, or `section_changed` (the section no longer matches its hash, so it was not sent) |
+| `failed` | `model_unavailable` (provider errors on all 3 attempts), `invalid_output`, `section_changed` (the section no longer matches its hash, so it was not sent), or `budget_exhausted` (the organization's monthly token budget ran out before the call) |
 
 Drafts are inserted in the same transaction that completes the run, and only while the run is still queued or running, so a retried or duplicated job never stores them twice.
 
@@ -74,4 +74,29 @@ AI items still marked `in_review` cannot be published in a deck (`awaiting_revie
 
 ## Providers
 
-`AI_PROVIDER=mock` (default) drafts locally with `MockDraftWriter`: it gaps the longest word of each sentence, so drafts are plain but always grounded and repeatable. `AI_PROVIDER=hosted` calls the Laravel AI SDK provider named by `AI_HOSTED_PROVIDER` (`AI_HOSTED_MODEL`, `AI_TIMEOUT_SECONDS`). Tests use the SDK fakes (`ItemDraftAgent::fake()`).
+| `AI_PROVIDER` | What answers | Settings |
+|---|---|---|
+| `mock` (default) | `MockDraftWriter`, in process: it gaps the longest word of each sentence, so drafts are plain but always grounded and repeatable. No network. | none |
+| `hosted` | a cloud model through the Laravel AI SDK | `AI_HOSTED_PROVIDER` (SDK provider, default `openai`; its key goes in the SDK's own variable such as `OPENAI_API_KEY`), `AI_HOSTED_MODEL` (empty = the provider's default), `AI_TIMEOUT_SECONDS` (60) |
+| `local` | a model server you run yourself, through the same SDK agent | `AI_LOCAL_PROVIDER` (default `ollama`, URL in `OLLAMA_URL`), `AI_LOCAL_MODEL`, `AI_LOCAL_TIMEOUT_SECONDS` (180 — local models are often slower) |
+
+The provider is stored on the run when it is requested, so a run keeps its provider if the setting changes while it waits in the queue. Whatever the provider, the request, schema, validation and review are the same. Tests use the SDK fakes (`ItemDraftAgent::fake()`).
+
+## Token budget
+
+Each organization may spend `AI_MONTHLY_TOKEN_BUDGET` tokens (input + output, default 200,000) per calendar month in UTC; `0` turns drafting off. Usage is the sum of the organization's usage records since the first of the month.
+
+- While the month's usage is at or above the budget, a new request is refused on the form ("used its AI token budget for the month", with the reset date) and nothing is queued.
+- The job checks again right before calling the model; a run queued before the budget ran out fails as `budget_exhausted` without a call.
+- A call that is already in flight finishes and is recorded, so usage can end above the budget by the calls running at that moment.
+- Manual item authoring is never limited.
+
+The workbench shows the month's usage under the request form.
+
+## Usage records
+
+Every model call — answered, malformed or failed — writes one row to `ai_usage_records`: organization, course, run, attempt, provider (`mock`/`hosted`/`local`), SDK provider, model, prompt version and SHA-256, outcome (`answered`, `invalid_output`, `error`), exception class for errors (never the message, which may echo the request), input and output tokens, whether they are estimated, and latency in milliseconds. Rows are append-only and stay when the run or course is deleted, so the month's total does not drop.
+
+Providers report tokens; the mock writer has no tokenizer, so its tokens are estimated at four characters per token and marked `tokens_estimated`. Failed calls record 0 tokens (the provider did not report any). The workbench's recent requests list shows each run's tokens and model time across its attempts.
+
+No course text, learner data or model output is stored in usage records; drafts keep the model's output, and the run keeps the prompt version.

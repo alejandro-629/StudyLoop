@@ -19,6 +19,7 @@ use App\Models\Course;
 use App\Models\MaterialVersion;
 use App\Models\SourceSection;
 use App\Models\User;
+use App\Support\Ai\TokenBudget;
 use App\Support\Materials\HighlightedText;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -219,6 +220,9 @@ final class DraftWorkbench extends Component
         $runs = AiDraftRun::query()
             ->where('course_id', $this->course->id)
             ->with('sourceSection')
+            ->withSum('usageRecords as input_tokens_used', 'input_tokens')
+            ->withSum('usageRecords as output_tokens_used', 'output_tokens')
+            ->withSum('usageRecords as model_ms', 'latency_ms')
             ->orderByDesc('id')
             ->limit(5)
             ->get();
@@ -234,7 +238,24 @@ final class DraftWorkbench extends Component
             'itemTypes' => ItemType::cases(),
             'reasons' => DraftRejectionReason::cases(),
             'sectionGroups' => $this->canDecide ? $this->sectionGroups() : [],
+            'budget' => $this->budget(),
         ])->title(__('AI drafts'));
+    }
+
+    /**
+     * The organization's token use this month, for the request form.
+     *
+     * @return array{used: int, limit: int, resets: string}
+     */
+    private function budget(): array
+    {
+        $budget = app(TokenBudget::class);
+
+        return [
+            'used' => $budget->usedThisMonth($this->course->organization_id),
+            'limit' => $budget->limit(),
+            'resets' => $budget->period()[1]->toDateString(),
+        ];
     }
 
     /**

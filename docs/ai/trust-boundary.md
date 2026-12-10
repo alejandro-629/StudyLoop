@@ -21,7 +21,7 @@ Course material is written by staff but still treated as data: text inside a sec
 | cite a passage outside the section: an offset past its end, an absolute offset into the whole material, an empty quote, a passage over 2,000 characters | `span_out_of_range` |
 | cite real text from elsewhere, paraphrase the passage, or count the offset in bytes or UTF-16 units instead of Unicode code points | `span_mismatch` (or `span_out_of_range` when the wrong offset runs past the end) |
 | add fields such as `status: published`, `origin: manual`, `deck_id`, `item_id` or `decided_by` | ignored: the draft row keeps the raw payload for audit, but only the item fields are ever read, and accepting a draft only copies `prompt`, `choices`, `correct_choice` and `accepted_answers` |
-| be unavailable or slow | the job retries twice (10 s, 60 s); after the third failure the run is `model_unavailable`. Manual item authoring is unaffected, and a new request starts a new run |
+| be unavailable or slow | the job retries twice (10 s, 60 s); after the third failure the run is `model_unavailable`. Manual item authoring is unaffected, and a new request starts a new run. Every attempt is recorded in `ai_usage_records` and counts against the organization's monthly token budget |
 
 Whatever the model sends, it cannot create an item, change an item's status, add anything to a deck, publish a deck version or reach a learner. Those happen only through instructor actions:
 

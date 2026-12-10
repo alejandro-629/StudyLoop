@@ -60,6 +60,14 @@
                 @error('count') <p class="text-red-700">{{ $message }}</p> @enderror
             </div>
             <button type="submit" class="rounded bg-stone-900 px-4 py-2 font-medium text-white hover:bg-stone-700">{{ __('Draft items') }}</button>
+            <p class="w-full text-xs text-stone-600" data-test="token-budget">
+                {{ __('AI tokens used this month: :used of :limit (resets :date, UTC).', [
+                    'used' => number_format($budget['used']),
+                    'limit' => number_format($budget['limit']),
+                    'date' => $budget['resets'],
+                ]) }}
+            </p>
+            @error('budget') <p role="alert" class="w-full text-red-700">{{ $message }}</p> @enderror
         </form>
     @endif
 
@@ -77,7 +85,12 @@
                         @elseif ($run->failure_reason !== null)
                             · <span class="text-red-800">{{ $run->failure_reason->label() }}</span>
                         @endif
-                        <span class="font-mono text-xs text-stone-500">· {{ $run->model ?? $run->provider }} · {{ $run->prompt_version }}</span>
+                        <span class="font-mono text-xs text-stone-500">· {{ $run->model ?? $run->provider }} · {{ $run->prompt_version }}
+                            @if ($run->model_ms !== null)
+                                · {{ trans_choice(':count token|:count tokens', (int) $run->input_tokens_used + (int) $run->output_tokens_used) }}
+                                · {{ __(':seconds s', ['seconds' => number_format(((int) $run->model_ms) / 1000, 1)]) }}
+                            @endif
+                        </span>
                     </li>
                 @endforeach
             </ul>
