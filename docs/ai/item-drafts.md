@@ -1,6 +1,6 @@
 # AI item drafts
 
-An instructor picks one section of parsed course material and asks for a mix of item types. A model proposes items; StudyLoop validates every proposal and keeps it apart from the item bank until an instructor accepts it. Accepted drafts become **draft** items, which still have to be published in a deck before any learner sees them. AI never grades, schedules or publishes.
+An instructor picks one section of parsed course material and asks for a mix of item types. A model proposes items; StudyLoop validates every proposal and keeps it apart from the item bank until an instructor accepts it. Accepted drafts become **draft** items, which still have to be published in a deck before any learner sees them. AI never grades, schedules or publishes. What the model may and may not influence, and the reviewers' reason codes, are in [trust-boundary.md](trust-boundary.md).
 
 ```
 workbench "Draft items" → RequestItemDrafts (ai_draft_runs: queued)
