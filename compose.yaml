@@ -23,7 +23,30 @@ services:
     networks:
       - sail
     depends_on:
-      mysql:
+      reverb:
+    build:
+      context: ./vendor/laravel/sail/runtimes/8.4
+      dockerfile: Dockerfile
+      args:
+        WWWGROUP: '${WWWGROUP}'
+    image: sail-8.4/studyloop
+    # WebSocket server for the draft workbench; learners never need it.
+    command: ['php', '/var/www/html/artisan', 'reverb:start', '--host=0.0.0.0', '--port=8080']
+    restart: unless-stopped
+    ports:
+      - '${FORWARD_REVERB_PORT:-8080}:8080'
+    environment:
+      WWWUSER: '${WWWUSER}'
+      LARAVEL_SAIL: 1
+    volumes:
+      - '.:/var/www/html'
+    networks:
+      - sail
+    depends_on:
+      laravel.test:
+        condition: service_started
+
+  mysql:
         condition: service_healthy
       redis:
         condition: service_healthy

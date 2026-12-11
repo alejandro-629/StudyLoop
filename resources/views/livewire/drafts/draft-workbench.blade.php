@@ -1,6 +1,6 @@
 <section aria-labelledby="drafts-heading" class="space-y-6"
          @if ($polling) wire:poll.5s @endif
-         x-data
+         x-data="draftLive({ channel: @js($liveChannel), me: @js(auth()->id()) })"
          x-on:keydown.window="
             if ($event.metaKey || $event.ctrlKey || $event.altKey || ['INPUT', 'TEXTAREA', 'SELECT'].includes($event.target.tagName)) return;
             if ($event.key === 'j') { $event.preventDefault(); $wire.selectNext(1); }
@@ -18,6 +18,11 @@
         </p>
         <p class="mt-1 text-sm text-stone-600">
             {{ __('Drafts are proposals written by a model from one section of your material. They never reach learners unless you accept them and publish a deck.') }}
+        </p>
+        <p class="mt-2 text-sm text-stone-600" data-test="live-status" x-cloak x-show="live" role="status">
+            <span class="mr-1 inline-block size-2 rounded-full bg-emerald-600" aria-hidden="true"></span>
+            <span x-show="reviewers.length === 0">{{ __('Live: no one else is reviewing this course right now.') }}</span>
+            <span x-show="reviewers.length > 0">{{ __('Live: also reviewing') }} <span x-text="reviewers.map((reviewer) => reviewer.name).join(', ')"></span></span>
         </p>
     </div>
 
@@ -196,6 +201,12 @@
                             </fieldset>
                         @endif
                         @error('source') <p class="text-red-700">{{ $message }}</p> @enderror
+
+                        <p x-cloak x-show="viewing({{ $selected->id }}).length > 0" role="status" data-test="co-reviewer"
+                           class="rounded border border-amber-200 bg-amber-50 px-3 py-1 text-amber-950">
+                            <span x-text="viewing({{ $selected->id }}).map((reviewer) => reviewer.name).join(', ')"></span>
+                            {{ __('also has this draft open. Only the first decision counts.') }}
+                        </p>
 
                         @if ($editable)
                             <div class="flex flex-wrap items-end gap-3 border-t border-stone-100 pt-3">

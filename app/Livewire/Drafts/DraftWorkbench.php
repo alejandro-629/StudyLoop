@@ -20,6 +20,7 @@ use App\Models\MaterialVersion;
 use App\Models\SourceSection;
 use App\Models\User;
 use App\Support\Ai\TokenBudget;
+use App\Support\Drafts\DraftChannel;
 use App\Support\Materials\HighlightedText;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
@@ -38,6 +39,12 @@ use Livewire\Component;
  * read the item bank (TAs) see everything but cannot request or decide.
  * Every action re-checks the policy and loads the draft scoped to the
  * course, so a tampered id behaves like a missing one.
+ *
+ * With Reverb running, the page joins the course's presence channel
+ * ({@see DraftChannel}): new and finished runs reload the list, a draft
+ * decided by a co-reviewer is announced, and the reviewers who have the
+ * workbench open are listed. Without it the page polls while a run is
+ * active, as before.
  */
 #[Layout('components.layouts.app')]
 final class DraftWorkbench extends Component
@@ -199,6 +206,25 @@ final class DraftWorkbench extends Component
         $this->select(null);
     }
 
+    /**
+     * Called by the live channel when a draft was accepted or rejected.
+     * Only reads: the draft is loaded scoped to the course, and the list
+     * is rendered again either way.
+     */
+    public function draftDecided(int $draftId): void
+    {
+        $draft = $this->draft($draftId);
+
+        if ($draft === null || $draft->status === DraftStatus::Pending || $draft->id !== $this->selectedId) {
+            return;
+        }
+
+        if ($draft->decided_by !== Auth::id()) {
+            $this->select(null);
+            $this->notice = __('Another reviewer just decided the draft you were looking at.');
+        }
+    }
+
     public function addChoice(): void
     {
         if (count($this->choices) < 6) {
@@ -239,6 +265,7 @@ final class DraftWorkbench extends Component
             'reasons' => DraftRejectionReason::cases(),
             'sectionGroups' => $this->canDecide ? $this->sectionGroups() : [],
             'budget' => $this->budget(),
+            'liveChannel' => DraftChannel::name($this->course->id),
         ])->title(__('AI drafts'));
     }
 

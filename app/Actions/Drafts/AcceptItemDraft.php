@@ -14,6 +14,7 @@ use App\Models\Item;
 use App\Models\MaterialVersion;
 use App\Models\SourceSection;
 use App\Models\User;
+use App\Support\Drafts\LiveDraftUpdates;
 use App\Support\Items\ItemContentValidator;
 use App\Support\Materials\TextHash;
 use Illuminate\Support\Facades\DB;
@@ -34,6 +35,7 @@ final class AcceptItemDraft
     public function __construct(
         private readonly CreateItem $create,
         private readonly ItemContentValidator $validator,
+        private readonly LiveDraftUpdates $live,
     ) {}
 
     /**
@@ -45,7 +47,7 @@ final class AcceptItemDraft
      */
     public function handle(User $reviewer, AiItemDraft $draft, ?array $edits = null): Item
     {
-        return DB::transaction(function () use ($reviewer, $draft, $edits): Item {
+        $item = DB::transaction(function () use ($reviewer, $draft, $edits): Item {
             $locked = AiItemDraft::query()->whereKey($draft->id)->lockForUpdate()->first();
 
             if ($locked === null || $locked->status !== DraftStatus::Pending || $locked->type === null) {
@@ -77,6 +79,10 @@ final class AcceptItemDraft
 
             return $item;
         });
+
+        $this->live->decided($draft->refresh());
+
+        return $item;
     }
 
     public static function sourceIntact(AiItemDraft $draft): bool

@@ -72,6 +72,23 @@ Drafts are inserted in the same transaction that completes the run, and only whi
 
 AI items still marked `in_review` cannot be published in a deck (`awaiting_review`).
 
+## Live updates and co-reviewers
+
+With Reverb running (`BROADCAST_CONNECTION=reverb`, Compose service `reverb`), the workbench joins the presence channel `presence-course.{course}.drafts`:
+
+| Event | Sent when | Payload | The workbench |
+|---|---|---|---|
+| `draft.run-updated` | a run is queued, starts, completes or fails | `runId`, `status`, `failureReason`, `validCount`, `invalidCount` | reloads the list and the recent requests |
+| `draft.decided` | a draft is accepted or rejected | `draftId`, `status`, `decidedBy` (user id) | if it was the draft you had open and someone else decided it, says so and moves to the next one |
+| whisper `viewing` | a reviewer opens a draft (client to client) | the reviewer's id and the draft id | shows "… also has this draft open" on that draft |
+
+The page lists the other reviewers who have the workbench open ("Live: also reviewing …").
+
+- **Who may join:** exactly who may open the workbench (`CoursePolicy::viewItems`) — org admins and the course's instructors and TAs, from their cohort roles; members share their id, name and whether they can decide. Learners, other organizations and unknown courses get 403 from `/broadcasting/auth`. Drafts belong to a course, not a cohort, so the channel is per course; a cohort role in any cohort of the course counts, as for the workbench itself.
+- **What is sent:** ids, statuses, counts and user ids only. No material, draft text or rejection notes go over the socket.
+- **Not trusted:** whispers come from other browsers and are only a hint. Decisions are still taken under a row lock on the server and a second decision is refused.
+- **Optional:** events are sent after the database work has committed. If Reverb is down, the failure is logged (`realtime.broadcast_failed`, class names only) and the job or decision carries on. Without a Reverb key in the browser (`VITE_REVERB_APP_KEY`), the page polls every 5 s while a run is queued or running, as before. Learner review sessions never use WebSockets.
+
 ## Providers
 
 | `AI_PROVIDER` | What answers | Settings |

@@ -8,6 +8,7 @@ use App\Enums\DraftRejectionReason;
 use App\Enums\DraftStatus;
 use App\Models\AiItemDraft;
 use App\Models\User;
+use App\Support\Drafts\LiveDraftUpdates;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -18,6 +19,8 @@ use Illuminate\Validation\ValidationException;
 final class RejectItemDraft
 {
     public const MAX_NOTE = 500;
+
+    public function __construct(private readonly LiveDraftUpdates $live) {}
 
     /**
      * @throws DraftAlreadyDecided
@@ -30,7 +33,7 @@ final class RejectItemDraft
             throw ValidationException::withMessages(['note' => __('The note may have at most :max characters.', ['max' => self::MAX_NOTE])]);
         }
 
-        return DB::transaction(function () use ($reviewer, $draft, $reason, $note): AiItemDraft {
+        $rejected = DB::transaction(function () use ($reviewer, $draft, $reason, $note): AiItemDraft {
             $locked = AiItemDraft::query()->whereKey($draft->id)->lockForUpdate()->first();
 
             if ($locked === null || $locked->status !== DraftStatus::Pending) {
@@ -47,5 +50,9 @@ final class RejectItemDraft
 
             return $locked;
         });
+
+        $this->live->decided($rejected);
+
+        return $rejected;
     }
 }

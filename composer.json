@@ -18,6 +18,7 @@
         "laravel/ai": "^1.6",
         "laravel/framework": "^12.0",
         "laravel/horizon": "^5.30",
+        "laravel/reverb": "^1.6",
         "laravel/tinker": "^2.10",
         "livewire/livewire": "^3.6",
         "smalot/pdfparser": "^2.13",

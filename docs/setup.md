@@ -24,6 +24,7 @@ The script is safe to re-run. It:
 | `horizon` | Queue worker supervised by Horizon | dashboard at http://localhost/horizon (local env only) |
 | `mysql` | MySQL 8, `utf8mb4`; also creates a `testing` database | 3306 |
 | `redis` | Cache, sessions and queues | 6379 |
+| `reverb` | WebSocket server for live updates in the AI draft workbench | 8080 |
 | `mailpit` | Catches outgoing mail | SMTP 1025, UI http://localhost:8025 |
 
 ## Everyday commands
@@ -83,6 +84,12 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `MAIL_HOST` / `MAIL_PORT` | `mailpit` / `1025` | Mail is caught by Mailpit, never delivered. |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_*_PORT` | `80`, `5173`, … | Host ports; change them if something else uses the default. |
 | `WWWUSER` / `WWWGROUP` | `1000` | Set by the setup script to your `id -u` / `id -g`. |
+| `BROADCAST_CONNECTION` | `reverb` | `null` turns live updates off (pages fall back to polling). Tests use `null`. |
+| `REVERB_APP_ID` / `REVERB_APP_KEY` / `REVERB_APP_SECRET` | `studyloop-local…` | Local-only Reverb credentials; set real secrets anywhere else. |
+| `REVERB_HOST` / `REVERB_PORT` / `REVERB_SCHEME` | `reverb` / `8080` / `http` | Where the app sends broadcasts (inside the Compose network). |
+| `REVERB_SERVER_HOST` / `REVERB_SERVER_PORT` | `0.0.0.0` / `8080` | Where `artisan reverb:start` listens. |
+| `VITE_REVERB_APP_KEY` / `VITE_REVERB_HOST` / `VITE_REVERB_PORT` / `VITE_REVERB_SCHEME` | key / `localhost` / `8080` / `http` | What the browser connects to; rebuild assets after changing them. An empty key disables live updates in the browser. |
+| `FORWARD_REVERB_PORT` | `8080` | Host port for Reverb; keep `VITE_REVERB_PORT` equal to it. |
 | `STUDYLOOP_INVITATION_TTL_DAYS` | `7` | Lifetime of a cohort invitation link. |
 | `STUDYLOOP_MATERIALS_DISK` | `local` | Filesystem disk for uploaded material (stored as `materials/<course>/<sha256>.<ext>`). |
 | `STUDYLOOP_MATERIALS_MAX_UPLOAD_KB` | `10240` | Largest accepted upload. PHP's `upload_max_filesize`/`post_max_size` must allow it too. |

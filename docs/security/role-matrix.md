@@ -24,11 +24,12 @@ Org admins do not need a cohort role to manage the organization's cohorts. Nothi
 | Item editor (`/courses/{course}/items/create`, `…/{item}/edit`, `CoursePolicy::manageItems`) | ✅ | ✅ (any cohort of the course) | 403 | 403 | 403 | → sign in |
 | AI draft workbench (`/courses/{course}/drafts`, `CoursePolicy::viewItems`) | ✅ | ✅ (any cohort of the course) | ✅ read only | 403 | 403 | → sign in |
 | Request AI drafts, accept or reject a draft (`CoursePolicy::manageItems`) | ✅ | ✅ (any cohort of the course) | 403 | 403 | 403 | → sign in |
+| Join the live draft channel (`presence-course.{course}.drafts`, `routes/channels.php`, `CoursePolicy::viewItems`) | ✅ | ✅ (any cohort of the course) | ✅ | 403 | 403 | 403 |
 | Decks page (`/cohorts/{cohort}/decks`) | all decks + create | all decks + create | published versions only | published versions only | 403 | → sign in |
 | Create a deck, deck builder, publish (`/cohorts/{cohort}/decks/{deck}`, `CohortPolicy::manageDecks`) | ✅ | ✅ | 403 | 403 | 403 | → sign in |
 | Review session (`/cohorts/{cohort}/review`, `CohortPolicy::review`) | 403 | 403 | 403 | ✅ own cards only | 403 | → sign in |
 
-"—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` (items and decks also in `tests/Feature/Items/ItemEditorTest.php` and `DeckBuilderTest.php`, review sessions in `tests/Feature/Reviews/ReviewSessionTest.php`, AI drafts in `tests/Feature/Drafts/DraftWorkbenchTest.php`) and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
+"—" means there is no screen for it yet; the policy method already says no. Policies live in `app/Policies`; the matrix is checked over HTTP in `tests/Feature/Orgs/AccessMatrixTest.php` (items and decks also in `tests/Feature/Items/ItemEditorTest.php` and `DeckBuilderTest.php`, review sessions in `tests/Feature/Reviews/ReviewSessionTest.php`, AI drafts in `tests/Feature/Drafts/DraftWorkbenchTest.php`, the live draft channel in `tests/Feature/Drafts/LiveDraftUpdatesTest.php`) and at policy level in `tests/Feature/Orgs/RolePoliciesTest.php`.
 
 ## Rules behind the matrix
 

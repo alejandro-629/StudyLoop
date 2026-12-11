@@ -20,6 +20,7 @@ use App\Models\MaterialVersion;
 use App\Models\SourceSection;
 use App\Support\Ai\TokenBudget;
 use App\Support\Drafts\DraftValidator;
+use App\Support\Drafts\LiveDraftUpdates;
 use App\Support\Drafts\NearDuplicates;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -39,7 +40,8 @@ use Throwable;
  * with its tokens, latency, model and prompt version, answered or not.
  * Drafts are inserted in the same transaction that completes the run and
  * only while the run is still active, so a retried or duplicated job
- * never stores them twice.
+ * never stores them twice. Each status change is pushed to the course's
+ * workbench channel once it is committed ({@see LiveDraftUpdates}).
  */
 final class DraftItemsForSection implements ShouldQueue
 {
@@ -69,6 +71,7 @@ final class DraftItemsForSection implements ShouldQueue
             'attempts' => $run->attempts + 1,
             'started_at' => $run->started_at ?? now(),
         ])->save();
+        $this->live()->runUpdated($run);
 
         $section = SourceSection::query()->find($run->source_section_id);
         $version = $section === null ? null : MaterialVersion::query()->find($section->material_version_id);
@@ -163,6 +166,11 @@ final class DraftItemsForSection implements ShouldQueue
                 'finished_at' => now(),
             ])->save();
         });
+
+        $run->refresh();
+        if ($run->status === DraftRunStatus::Completed) {
+            $this->live()->runUpdated($run);
+        }
     }
 
     /**
@@ -218,5 +226,11 @@ final class DraftItemsForSection implements ShouldQueue
             'failure_reason' => $reason,
             'finished_at' => now(),
         ])->save();
+        $this->live()->runUpdated($run);
+    }
+
+    private function live(): LiveDraftUpdates
+    {
+        return app(LiveDraftUpdates::class);
     }
 }

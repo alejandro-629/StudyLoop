@@ -16,6 +16,7 @@ use App\Models\MaterialVersion;
 use App\Models\SourceSection;
 use App\Models\User;
 use App\Support\Ai\TokenBudget;
+use App\Support\Drafts\LiveDraftUpdates;
 use Illuminate\Validation\ValidationException;
 use RuntimeException;
 
@@ -28,7 +29,10 @@ use RuntimeException;
  */
 final class RequestItemDrafts
 {
-    public function __construct(private readonly TokenBudget $budget) {}
+    public function __construct(
+        private readonly TokenBudget $budget,
+        private readonly LiveDraftUpdates $live,
+    ) {}
 
     /**
      * @param  list<ItemType>  $types
@@ -96,6 +100,7 @@ final class RequestItemDrafts
             'prompt_sha256' => $prompt->sha256,
         ]);
 
+        $this->live->runUpdated($run);
         DraftItemsForSection::dispatch($run->id)->afterCommit();
 
         return $run;
