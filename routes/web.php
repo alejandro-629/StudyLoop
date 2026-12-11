@@ -13,6 +13,7 @@ use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OrganizationController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Decks\DeckBuilder;
+use App\Livewire\Drafts\DraftWorkbench;
 use App\Livewire\Items\ItemEditor;
 use App\Livewire\Reviews\ReviewSession;
 use Illuminate\Support\Facades\Route;
@@ -68,6 +69,9 @@ Route::middleware('auth')->group(function (): void {
             ->name('items.create');
         Route::get('/courses/{course}/items/{item}/edit', ItemEditor::class)
             ->name('items.edit');
+
+        Route::get('/courses/{course}/drafts', DraftWorkbench::class)
+            ->name('drafts.index');
 
         Route::get('/cohorts/{cohort}/decks', [DeckController::class, 'index'])
             ->name('decks.index');

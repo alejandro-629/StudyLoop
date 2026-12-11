@@ -5,9 +5,12 @@
                 <h1 id="items-heading" class="text-2xl font-semibold tracking-tight">{{ __('Item bank') }}</h1>
                 <p class="text-stone-600">{{ $course->code }} · {{ $course->title }}</p>
             </div>
-            @can('manageItems', $course)
-                <a href="{{ route('items.create', $course) }}" class="rounded bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700">{{ __('New item') }}</a>
-            @endcan
+            <div class="flex items-center gap-3">
+                <a href="{{ route('drafts.index', $course) }}" class="text-sm font-medium hover:underline">{{ __('AI drafts') }}</a>
+                @can('manageItems', $course)
+                    <a href="{{ route('items.create', $course) }}" class="rounded bg-stone-900 px-4 py-2 text-sm font-medium text-white hover:bg-stone-700">{{ __('New item') }}</a>
+                @endcan
+            </div>
         </div>
 
         <form method="GET" action="{{ route('items.index', $course) }}" class="flex flex-wrap items-end gap-4 text-sm">

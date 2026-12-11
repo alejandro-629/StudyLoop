@@ -32,4 +32,39 @@ return [
         'max_section_characters' => (int) env('STUDYLOOP_MATERIALS_MAX_SECTION_CHARACTERS', 6000),
     ],
 
+    /*
+    | AI item drafting. The model only ever sees one section of course
+    | material; drafts are validated and wait for an instructor decision.
+    | `provider` is `mock` (deterministic drafts, no network), `hosted`
+    | (a cloud provider) or `local` (a model server on your own machine,
+    | Ollama by default). `hosted` and `local` name a Laravel AI SDK
+    | provider (see config/ai.php for its key and URL), a model and a
+    | request timeout. The prompt version names a file in resources/prompts.
+    */
+    'ai' => [
+        'provider' => env('AI_PROVIDER', 'mock'),
+        'providers' => [
+            'hosted' => [
+                'sdk_provider' => env('AI_HOSTED_PROVIDER', 'openai'),
+                'model' => env('AI_HOSTED_MODEL'),
+                'timeout_seconds' => (int) env('AI_TIMEOUT_SECONDS', 60),
+            ],
+            'local' => [
+                'sdk_provider' => env('AI_LOCAL_PROVIDER', 'ollama'),
+                'model' => env('AI_LOCAL_MODEL'),
+                'timeout_seconds' => (int) env('AI_LOCAL_TIMEOUT_SECONDS', 180),
+            ],
+        ],
+        // Tokens (input + output) each organization may spend per calendar
+        // month (UTC). Drafting stops once the month's recorded usage
+        // reaches it; 0 turns drafting off. Manual authoring is never
+        // limited.
+        'monthly_token_budget' => (int) env('AI_MONTHLY_TOKEN_BUDGET', 200000),
+        'item_draft_prompt' => 'item-drafts.v1',
+        'max_drafts_per_request' => 10,
+        // Prompts at least this similar (Jaccard over normalized words) to
+        // an existing item or draft of the course are refused.
+        'near_duplicate_threshold' => 0.8,
+    ],
+
 ];

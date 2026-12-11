@@ -24,6 +24,7 @@ The script is safe to re-run. It:
 | `horizon` | Queue worker supervised by Horizon | dashboard at http://localhost/horizon (local env only) |
 | `mysql` | MySQL 8, `utf8mb4`; also creates a `testing` database | 3306 |
 | `redis` | Cache, sessions and queues | 6379 |
+| `reverb` | WebSocket server for live updates in the AI draft workbench | 8080 |
 | `mailpit` | Catches outgoing mail | SMTP 1025, UI http://localhost:8025 |
 
 ## Everyday commands
@@ -83,12 +84,26 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `MAIL_HOST` / `MAIL_PORT` | `mailpit` / `1025` | Mail is caught by Mailpit, never delivered. |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_*_PORT` | `80`, `5173`, … | Host ports; change them if something else uses the default. |
 | `WWWUSER` / `WWWGROUP` | `1000` | Set by the setup script to your `id -u` / `id -g`. |
+| `BROADCAST_CONNECTION` | `reverb` | `null` turns live updates off (pages fall back to polling). Tests use `null`. |
+| `REVERB_APP_ID` / `REVERB_APP_KEY` / `REVERB_APP_SECRET` | `studyloop-local…` | Local-only Reverb credentials; set real secrets anywhere else. |
+| `REVERB_HOST` / `REVERB_PORT` / `REVERB_SCHEME` | `reverb` / `8080` / `http` | Where the app sends broadcasts (inside the Compose network). |
+| `REVERB_SERVER_HOST` / `REVERB_SERVER_PORT` | `0.0.0.0` / `8080` | Where `artisan reverb:start` listens. |
+| `VITE_REVERB_APP_KEY` / `VITE_REVERB_HOST` / `VITE_REVERB_PORT` / `VITE_REVERB_SCHEME` | key / `localhost` / `8080` / `http` | What the browser connects to; rebuild assets after changing them. An empty key disables live updates in the browser. |
+| `FORWARD_REVERB_PORT` | `8080` | Host port for Reverb; keep `VITE_REVERB_PORT` equal to it. |
 | `STUDYLOOP_INVITATION_TTL_DAYS` | `7` | Lifetime of a cohort invitation link. |
 | `STUDYLOOP_MATERIALS_DISK` | `local` | Filesystem disk for uploaded material (stored as `materials/<course>/<sha256>.<ext>`). |
 | `STUDYLOOP_MATERIALS_MAX_UPLOAD_KB` | `10240` | Largest accepted upload. PHP's `upload_max_filesize`/`post_max_size` must allow it too. |
 | `STUDYLOOP_MATERIALS_MAX_TEXT_CHARACTERS` | `500000` | Longest normalized text a version may have; longer files fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_PDF_PAGES` | `300` | PDFs with more pages fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_SECTION_CHARACTERS` | `6000` | Longer sections are split at paragraph breaks; applies to versions parsed afterwards. |
+| `AI_PROVIDER` | `mock` | Item drafting model: `mock` writes deterministic drafts locally (no network); `hosted` and `local` call the Laravel AI SDK providers below. See `docs/ai/item-drafts.md`. |
+| `AI_HOSTED_PROVIDER` | `openai` | Laravel AI SDK provider name used when `AI_PROVIDER=hosted` (its API key goes in the SDK's own variable, e.g. `OPENAI_API_KEY`). |
+| `AI_HOSTED_MODEL` | empty | Model for hosted drafting; empty uses the provider's default. |
+| `AI_TIMEOUT_SECONDS` | `60` | Request timeout for one hosted drafting call; failures are retried by the queue (3 attempts, 10 s and 60 s backoff). |
+| `AI_LOCAL_PROVIDER` | `ollama` | Laravel AI SDK provider used when `AI_PROVIDER=local` (Ollama's address goes in `OLLAMA_URL`, default `http://localhost:11434`). |
+| `AI_LOCAL_MODEL` | empty | Model for local drafting, e.g. one you pulled into Ollama; empty uses the provider's default. |
+| `AI_LOCAL_TIMEOUT_SECONDS` | `180` | Request timeout for one local drafting call. |
+| `AI_MONTHLY_TOKEN_BUDGET` | `200000` | Tokens each organization may spend on drafting per calendar month (UTC); `0` turns drafting off. |
 | `DEMO_PASSWORD` | empty | Password for the seeded demo accounts; generated and printed when empty. |
 
 ## Demo accounts

@@ -46,6 +46,7 @@
                                 <p class="font-medium text-red-700" data-problem="{{ $problems[$item->id] }}">
                                     {{ match ($problems[$item->id]) {
                                         'retired' => __('Retired — remove it from the deck.'),
+                                        'awaiting_review' => __('It is an AI draft still waiting for an instructor decision.'),
                                         'source_changed' => __('Its source passage changed — edit the item to cite the current text.'),
                                         default => __('Its answer key is incomplete — edit the item.'),
                                     } }}

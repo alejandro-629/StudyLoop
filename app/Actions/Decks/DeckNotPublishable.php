@@ -8,7 +8,8 @@ use RuntimeException;
 
 /**
  * The deck cannot be published as it stands. `problems` maps item ids
- * to a reason code (`retired`, `source_changed`, `incomplete`); an empty
+ * to a reason code (`retired`, `awaiting_review`, `source_changed`,
+ * `incomplete`); an empty
  * deck has no items and no problems.
  */
 final class DeckNotPublishable extends RuntimeException

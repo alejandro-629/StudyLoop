@@ -97,7 +97,7 @@ studyloop/
 | Week 1 | **Laravel bootstrap, orgs & cohorts** — Add product charter, ADR 0001 and Laravel app with Docker services, add scheduler package, setup guide and CI workflow, add organizations, cohorts, role policies and invitations, add org switcher and role-aware navigation with access tests | ✅ Done |
 | Week 2 | **Course material, item bank & decks** — Add versioned materials with parsing and source sections, add items with source spans and immutable deck versions, add item editor and deck builder | ✅ Done |
 | Week 3 | **Review sessions & SM-2 scheduler** — Implement SM-2 with golden fixtures, add idempotent review submission and learner session, add deterministic grading and document scheduling math | ✅ Done |
-| Week 4 | **Suggested items & live review** — Add item draft agent with span validation and review workbench, add provider config, token budgets and usage records, add live draft updates and co-reviewer presence | Planned |
+| Week 4 | **Suggested items & live review** — Add item draft agent with span validation and review workbench, add provider config, token budgets and usage records, add live draft updates and co-reviewer presence | ✅ Done |
 | Week 5 | **Staging, explanations & disputes** — Split Horizon queues, add structured logging and job status, provision staging and add deploy runbook, add quoted explanations with a why panel, add dispute flow and TA queue | Planned |
 | Week 6 | **Analytics, hardening & release** — Add item difficulty, discrimination and FSRS behind a flag, cover reconciliation, suppression and due-queue load, add rate limits, CSP and dependency scanning, rehearse restore and tag release candidate, deploy public demo with monitoring | Planned |
 

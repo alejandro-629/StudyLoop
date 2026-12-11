@@ -31,6 +31,7 @@ Scope: sign-in, the organization switcher, cohort membership and invitation link
 | T10 | Password guessing | Sign-in is limited to 5 attempts per email and IP; the error never says which field was wrong | `LoginTest` |
 | T11 | Session fixation | The session id is regenerated on sign-in and invalidated on sign-out | not yet covered by a test |
 | T12 | Hidden links mistaken for protection | Navigation is built from the same policies, and the matrix test asserts both the hidden link and the 403 | `AccessMatrixTest` |
+| T13 | Listening to another course's draft activity over WebSockets (learner, other organization, guessed course id) | `/broadcasting/auth` admits a presence channel only through `CoursePolicy::viewItems`; messages carry ids and statuses, never material or draft text | `LiveDraftUpdatesTest` |
 
 ## Accepted risks and open items
 

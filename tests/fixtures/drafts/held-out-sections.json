@@ -1,0 +1,720 @@
+{
+  "version": 1,
+  "description": "Held-out synthetic sections with labelled items: `acceptable` items an instructor would accept as written; `unacceptable` items pass every automatic rule but a reviewer rejects them with the given reason code. Quotes are copied exactly from the section text.",
+  "sections": [
+    {
+      "id": "bio-01",
+      "course": "BIO101",
+      "heading": "Cell membrane",
+      "text": "The cell membrane is a phospholipid bilayer. Its hydrophobic core blocks most charged particles, so ions cross through channel proteins.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What lets ions cross the cell membrane?",
+          "choices": [
+            "Channel proteins",
+            "The hydrophobic core",
+            "Ribosomes"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "so ions cross through channel proteins."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "cloze",
+          "prompt": "The cell {{membrane}} is a phospholipid bilayer.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "The cell membrane is a phospholipid bilayer.",
+          "reason": "trivial"
+        }
+      ]
+    },
+    {
+      "id": "bio-02",
+      "course": "BIO101",
+      "heading": "Mitochondria",
+      "text": "Mitochondria produce most of the cell's ATP through oxidative phosphorylation. They carry their own circular DNA, inherited from the mother.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Through which process do mitochondria produce most of the cell's ATP?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "oxidative phosphorylation"
+          ],
+          "quote": "Mitochondria produce most of the cell's ATP through oxidative phosphorylation."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "bio-03",
+      "course": "BIO101",
+      "heading": "Osmosis",
+      "text": "Osmosis is the movement of water across a semipermeable membrane toward the side with the higher solute concentration.",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "In osmosis, water moves toward the side with the {{higher|greater}} solute concentration.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "toward the side with the higher solute concentration."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "In osmosis, where does water move?",
+          "choices": [
+            "Toward the lower solute concentration",
+            "Toward the higher solute concentration"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "toward the side with the higher solute concentration.",
+          "reason": "factually_wrong"
+        }
+      ]
+    },
+    {
+      "id": "bio-04",
+      "course": "BIO101",
+      "heading": "Enzymes",
+      "text": "Enzymes lower the activation energy of a reaction without being consumed. Each enzyme works best within a narrow range of temperature and pH.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What do enzymes lower?",
+          "choices": [
+            "The activation energy of a reaction",
+            "The temperature of the cell",
+            "The amount of product"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "Enzymes lower the activation energy of a reaction without being consumed."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "bio-05",
+      "course": "BIO101",
+      "heading": "DNA replication",
+      "text": "DNA replication is semiconservative: each new double helix keeps one original strand and gains one newly built strand.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "What is the name for replication in which each new helix keeps one original strand?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "semiconservative",
+            "semi-conservative"
+          ],
+          "quote": "DNA replication is semiconservative"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "bio-06",
+      "course": "BIO101",
+      "heading": "Photosynthesis",
+      "text": "Photosynthesis in plants takes place in chloroplasts. The light reactions split water and release oxygen as a by-product.",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "The light reactions of photosynthesis split water and release {{oxygen}} as a by-product.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "The light reactions split water and release oxygen as a by-product."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Which pigment gives autumn leaves their red colour?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "anthocyanin"
+          ],
+          "quote": "Photosynthesis in plants takes place in chloroplasts.",
+          "reason": "off_syllabus"
+        }
+      ]
+    },
+    {
+      "id": "bio-07",
+      "course": "BIO101",
+      "heading": "Mitosis",
+      "text": "Mitosis produces two daughter cells that are genetically identical to the parent cell. It is used for growth and tissue repair.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How do the daughter cells of mitosis compare with the parent cell?",
+          "choices": [
+            "Genetically identical",
+            "Half the chromosomes",
+            "Always larger"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "Mitosis produces two daughter cells that are genetically identical to the parent cell."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "bio-08",
+      "course": "BIO101",
+      "heading": "Homeostasis",
+      "text": "Homeostasis keeps internal conditions stable. Negative feedback loops reverse a change, such as sweating when body temperature rises.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Which kind of feedback loop reverses a change in the body?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "negative feedback",
+            "negative"
+          ],
+          "quote": "Negative feedback loops reverse a change"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "spa-01",
+      "course": "SPA201",
+      "heading": "Ser y estar",
+      "text": "Usamos «ser» para rasgos permanentes y «estar» para estados y ubicaciones: «Madrid está en España».",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "¿Qué verbo se usa para ubicaciones?",
+          "choices": [
+            "estar",
+            "ser",
+            "haber"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "«estar» para estados y ubicaciones"
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "¿Qué verbo completa «La fiesta ___ en mi casa»?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "está"
+          ],
+          "quote": "Usamos «ser» para rasgos permanentes",
+          "reason": "ambiguous"
+        }
+      ]
+    },
+    {
+      "id": "spa-02",
+      "course": "SPA201",
+      "heading": "Pretérito e imperfecto",
+      "text": "El pretérito narra acciones terminadas; el imperfecto describe hábitos y el fondo de una escena en el pasado.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "¿Qué tiempo describe hábitos en el pasado?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "el imperfecto",
+            "imperfecto"
+          ],
+          "quote": "el imperfecto describe hábitos y el fondo de una escena en el pasado."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "spa-03",
+      "course": "SPA201",
+      "heading": "Subjuntivo tras deseos",
+      "text": "Después de verbos de deseo como «querer que» o «esperar que» se usa el subjuntivo: «Espero que vengas».",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "Después de «esperar que» se usa el {{subjuntivo}}.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "se usa el subjuntivo"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "spa-04",
+      "course": "SPA201",
+      "heading": "Por y para",
+      "text": "«Para» indica finalidad o destino; «por» indica causa, medio o intercambio: «Gracias por la ayuda».",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "¿Qué preposición indica finalidad?",
+          "choices": [
+            "para",
+            "por",
+            "con"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "«Para» indica finalidad o destino"
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "cloze",
+          "prompt": "«{{Gracias}} por la ayuda».",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "«Gracias por la ayuda»",
+          "reason": "trivial"
+        }
+      ]
+    },
+    {
+      "id": "spa-05",
+      "course": "SPA201",
+      "heading": "Acentuación",
+      "text": "Las palabras agudas llevan tilde cuando terminan en vocal, «n» o «s», como «canción» y «café».",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "¿Cómo se llaman las palabras que llevan tilde si terminan en vocal, «n» o «s»?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "agudas",
+            "palabras agudas"
+          ],
+          "quote": "Las palabras agudas llevan tilde cuando terminan en vocal, «n» o «s»"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "spa-06",
+      "course": "SPA201",
+      "heading": "Pronombres de objeto",
+      "text": "Cuando «le» o «les» van delante de «lo», «la», «los» o «las», se convierten en «se»: «Se lo di».",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "Delante de «lo», el pronombre «le» se convierte en {{se}}.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "se convierten en «se»"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "spa-07",
+      "course": "SPA201",
+      "heading": "Gustar",
+      "text": "Con «gustar» el sujeto es lo que gusta: «Me gustan los libros» concuerda con «los libros», no con la persona.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "En «Me gustan los libros», ¿con qué concuerda el verbo?",
+          "choices": [
+            "los libros",
+            "me",
+            "la persona que habla"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "«Me gustan los libros» concuerda con «los libros»"
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "¿Con qué concuerda «gustar» en «Me gustan los libros»?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "con la persona"
+          ],
+          "quote": "concuerda con «los libros», no con la persona.",
+          "reason": "factually_wrong"
+        }
+      ]
+    },
+    {
+      "id": "net-01",
+      "course": "NET110",
+      "heading": "TCP handshake",
+      "text": "TCP opens a connection with a three-way handshake: SYN, SYN-ACK and ACK. Only then does data flow in both directions.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "How many messages does the TCP handshake use?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "three",
+            "3"
+          ],
+          "quote": "TCP opens a connection with a three-way handshake"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "net-02",
+      "course": "NET110",
+      "heading": "DNS resolution",
+      "text": "A recursive resolver asks root, TLD and authoritative servers in turn, then caches the answer for its TTL.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "How long does a resolver cache a DNS answer?",
+          "choices": [
+            "For its TTL",
+            "Until reboot",
+            "For one hour"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "then caches the answer for its TTL."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Which server does the resolver ask?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "root"
+          ],
+          "quote": "A recursive resolver asks root, TLD and authoritative servers in turn",
+          "reason": "ambiguous"
+        }
+      ]
+    },
+    {
+      "id": "net-03",
+      "course": "NET110",
+      "heading": "Subnet masks",
+      "text": "A /24 subnet mask leaves 8 host bits, so the subnet has 256 addresses, of which 254 can be given to hosts.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "How many host addresses does a /24 subnet provide?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "254"
+          ],
+          "quote": "of which 254 can be given to hosts."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "net-04",
+      "course": "NET110",
+      "heading": "UDP",
+      "text": "UDP sends datagrams without a handshake or retransmission, which suits voice calls where late data is useless.",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "UDP sends datagrams without a {{handshake}} or retransmission.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "UDP sends datagrams without a handshake or retransmission"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "net-05",
+      "course": "NET110",
+      "heading": "HTTP status codes",
+      "text": "A 404 status means the server found no resource at the URL; a 503 means the service is temporarily unavailable.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does a 503 status mean?",
+          "choices": [
+            "The service is temporarily unavailable",
+            "No resource at the URL",
+            "The request was redirected"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "a 503 means the service is temporarily unavailable."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Which company first proposed the HTTP 418 status?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "none"
+          ],
+          "quote": "A 404 status means the server found no resource at the URL",
+          "reason": "off_syllabus"
+        }
+      ]
+    },
+    {
+      "id": "net-06",
+      "course": "NET110",
+      "heading": "ARP",
+      "text": "ARP maps an IPv4 address to a MAC address on the local network by broadcasting a request and caching the reply.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Which protocol maps an IPv4 address to a MAC address on the local network?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "ARP",
+            "Address Resolution Protocol"
+          ],
+          "quote": "ARP maps an IPv4 address to a MAC address on the local network"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "net-07",
+      "course": "NET110",
+      "heading": "NAT",
+      "text": "NAT lets many private hosts share one public IPv4 address by rewriting source ports on outgoing packets.",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "NAT rewrites source {{ports}} on outgoing packets.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "by rewriting source ports on outgoing packets."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "net-08",
+      "course": "NET110",
+      "heading": "Latency and bandwidth",
+      "text": "Bandwidth is how much data a link carries per second; latency is how long one bit takes to cross it.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What does latency measure?",
+          "choices": [
+            "How long one bit takes to cross a link",
+            "How much data a link carries per second",
+            "How many hosts share a link"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "latency is how long one bit takes to cross it."
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "sec-01",
+      "course": "SEC120",
+      "heading": "Password hashing",
+      "text": "Store passwords with a slow, salted hash such as Argon2id. The salt makes identical passwords hash differently.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What makes identical passwords hash differently?",
+          "choices": [
+            "The salt",
+            "The hash length",
+            "Argon2id's speed"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "The salt makes identical passwords hash differently."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "cloze",
+          "prompt": "Store passwords with a slow, salted {{hash}}.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "Store passwords with a slow, salted hash",
+          "reason": "trivial"
+        }
+      ]
+    },
+    {
+      "id": "sec-02",
+      "course": "SEC120",
+      "heading": "Least privilege",
+      "text": "Least privilege gives each account only the permissions its task needs, which limits the damage of a stolen credential.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Which principle gives each account only the permissions its task needs?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "least privilege",
+            "principle of least privilege"
+          ],
+          "quote": "Least privilege gives each account only the permissions its task needs"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "sec-03",
+      "course": "SEC120",
+      "heading": "SQL injection",
+      "text": "Parameterized queries keep user input as data, so it can never change the structure of the SQL statement.",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "{{Parameterized|Parametrised}} queries keep user input as data.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "Parameterized queries keep user input as data"
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What stops SQL injection?",
+          "choices": [
+            "Escaping quotes by hand is always enough",
+            "Parameterized queries"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "Parameterized queries keep user input as data",
+          "reason": "factually_wrong"
+        }
+      ]
+    },
+    {
+      "id": "sec-04",
+      "course": "SEC120",
+      "heading": "Cross-site scripting",
+      "text": "Escaping output for its context stops cross-site scripting: HTML text, attributes and URLs each need different escaping.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "What stops cross-site scripting?",
+          "choices": [
+            "Escaping output for its context",
+            "Longer passwords",
+            "Rate limiting"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "Escaping output for its context stops cross-site scripting"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "sec-05",
+      "course": "SEC120",
+      "heading": "Multi-factor authentication",
+      "text": "Multi-factor authentication combines something you know with something you have or are, such as a code from a hardware key.",
+      "acceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "Besides something you know, what does MFA add? Name one factor kind.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "something you have",
+            "something you are"
+          ],
+          "quote": "combines something you know with something you have or are"
+        }
+      ],
+      "unacceptable": []
+    },
+    {
+      "id": "sec-06",
+      "course": "SEC120",
+      "heading": "TLS",
+      "text": "TLS encrypts traffic in transit and lets the client check the server's certificate against a trusted authority.",
+      "acceptable": [
+        {
+          "type": "cloze",
+          "prompt": "TLS lets the client check the server's {{certificate}} against a trusted authority.",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [],
+          "quote": "lets the client check the server's certificate against a trusted authority."
+        }
+      ],
+      "unacceptable": [
+        {
+          "type": "short_answer",
+          "prompt": "What does TLS check?",
+          "choices": [],
+          "correct_choice": null,
+          "accepted_answers": [
+            "certificate"
+          ],
+          "quote": "TLS encrypts traffic in transit",
+          "reason": "ambiguous"
+        }
+      ]
+    },
+    {
+      "id": "sec-07",
+      "course": "SEC120",
+      "heading": "Phishing",
+      "text": "Phishing messages create urgency so readers act before checking the sender. Reporting them helps the security team block the domain.",
+      "acceptable": [
+        {
+          "type": "multiple_choice",
+          "prompt": "Why do phishing messages create urgency?",
+          "choices": [
+            "So readers act before checking the sender",
+            "To pass spam filters",
+            "To look official"
+          ],
+          "correct_choice": 0,
+          "accepted_answers": [],
+          "quote": "Phishing messages create urgency so readers act before checking the sender."
+        }
+      ],
+      "unacceptable": []
+    }
+  ]
+}
