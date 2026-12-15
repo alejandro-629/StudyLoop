@@ -13,6 +13,7 @@ use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OrganizationController;
 use App\Livewire\Auth\Login;
 use App\Livewire\Decks\DeckBuilder;
+use App\Livewire\Disputes\DisputeQueue;
 use App\Livewire\Drafts\DraftWorkbench;
 use App\Livewire\Items\ItemEditor;
 use App\Livewire\Jobs\CourseJobs;
@@ -87,5 +88,8 @@ Route::middleware('auth')->group(function (): void {
 
         Route::get('/cohorts/{cohort}/review', ReviewSession::class)
             ->name('reviews.session');
+
+        Route::get('/cohorts/{cohort}/disputes', DisputeQueue::class)
+            ->name('disputes.index');
     });
 });

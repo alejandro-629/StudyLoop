@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Support\Reviews;
 
+use App\Enums\ItemStatus;
 use App\Models\Cohort;
 use App\Models\DeckVersion;
+use App\Models\Item;
 use App\Models\ItemReviewState;
 use App\Models\ReviewLog;
 use App\Models\User;
@@ -38,7 +40,13 @@ final class DueQueue
             ->keyBy('item_id')
             ->all();
 
-        $seen = [];
+        // A card retired after publishing (e.g. by an upheld dispute)
+        // leaves the queue at once, without waiting for a new deck version.
+        $itemIds = $versions->flatMap(fn (DeckVersion $version): array => array_column($version->items, 'item_id'))->unique()->values()->all();
+        $seen = $itemIds === [] ? [] : array_fill_keys(
+            Item::query()->whereIn('id', $itemIds)->where('status', ItemStatus::Retired->value)->pluck('id')->all(),
+            true,
+        );
         $due = [];
         $new = [];
 

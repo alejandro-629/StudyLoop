@@ -118,6 +118,8 @@
                         @if ($explanation !== null)
                             @include('livewire.reviews.why-panel', ['explanation' => $explanation['row'], 'source' => $explanation['source']])
                         @endif
+
+                        @include('livewire.reviews.dispute-panel')
                     @endif
                 @endif
             </div>
