@@ -80,7 +80,11 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `DB_HOST` / `DB_PORT` | `mysql` / `3306` | Use `127.0.0.1` when running PHP on the host. |
 | `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | `studyloop` / `sail` / `password` | Local-only credentials. |
 | `REDIS_HOST` / `REDIS_PORT` | `redis` / `6379` | Used by cache, sessions and queues. |
-| `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` | `redis` | Horizon processes the `redis` queue. |
+| `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` | `redis` | Horizon runs one supervisor per queue; see [operations/queues-and-logging.md](operations/queues-and-logging.md). |
+| `REDIS_QUEUE_RETRY_AFTER` | `300` | Seconds before an unfinished job is handed to another worker; keep it above every job and supervisor timeout. |
+| `STUDYLOOP_QUEUE_PARSING` / `STUDYLOOP_QUEUE_AI` / `STUDYLOOP_QUEUE_ANALYTICS` | `parsing` / `ai` / `analytics` | Queue names (Horizon reads the same variables). |
+| `STUDYLOOP_QUEUE_STALE_AFTER_MINUTES` | `10` | Jobs waiting or running longer are flagged on a course's **Background jobs** page. |
+| `LOG_CHANNEL` | `stack` | `json` writes one redacted JSON object per line to stderr (staging, production). Every channel redacts secrets, course content and e-mail addresses. |
 | `MAIL_HOST` / `MAIL_PORT` | `mailpit` / `1025` | Mail is caught by Mailpit, never delivered. |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_*_PORT` | `80`, `5173`, … | Host ports; change them if something else uses the default. |
 | `WWWUSER` / `WWWGROUP` | `1000` | Set by the setup script to your `id -u` / `id -g`. |
@@ -125,4 +129,4 @@ Sign in at http://localhost/login. The admin sees all of Northwind's courses and
 
 - **Port 80 or 3306 already in use:** set `APP_PORT` / `FORWARD_DB_PORT` in `.env` and run `./vendor/bin/sail up -d` again.
 - **Permission errors in `storage/`:** check that `WWWUSER`/`WWWGROUP` in `.env` match `id -u` / `id -g`, then rebuild with `./vendor/bin/sail build --no-cache`.
-- **`/health` returns 503:** the response says which dependency failed (`database` or `cache`); details are in `storage/logs/laravel.log`.
+- **`/health` returns 503:** the response says which dependency failed (`database` or `cache`); details are in `storage/logs/laravel.log`; every response carries an `X-Request-Id` header and the log lines of that request (and of the jobs it queued) carry the same `request_id`.

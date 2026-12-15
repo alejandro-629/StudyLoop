@@ -10,13 +10,20 @@ use App\Support\Materials\PdfTextExtractor;
 use App\Support\Materials\Sectionizer;
 use App\Support\Materials\TextNormalizer;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Queue\Events\JobFailed;
+use Illuminate\Queue\Events\JobProcessed;
+use Illuminate\Queue\Events\JobProcessing;
+use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use StudyLoop\Scheduler\Scheduler;
 use StudyLoop\Scheduler\Sm2;
 
 final class AppServiceProvider extends ServiceProvider
 {
+    public const QUEUE_JOB_CONTEXT = 'queue_job';
+
     public function register(): void
     {
         $this->app->scoped(CurrentOrganization::class);
@@ -41,5 +48,27 @@ final class AppServiceProvider extends ServiceProvider
         Model::shouldBeStrict(! $this->app->isProduction());
 
         DB::prohibitDestructiveCommands($this->app->isProduction());
+
+        $this->addQueueJobToLogContext();
+    }
+
+    /**
+     * Log lines written while a job runs name the job, its queue and the
+     * attempt. The request ID comes along on its own: Laravel restores the
+     * dispatching request's context before this listener runs.
+     */
+    private function addQueueJobToLogContext(): void
+    {
+        Event::listen(JobProcessing::class, function (JobProcessing $event): void {
+            Context::add(self::QUEUE_JOB_CONTEXT, [
+                'name' => $event->job->resolveName(),
+                'queue' => $event->job->getQueue(),
+                'attempt' => $event->job->attempts(),
+            ]);
+        });
+
+        $forget = fn () => Context::forget(self::QUEUE_JOB_CONTEXT);
+        Event::listen(JobProcessed::class, $forget);
+        Event::listen(JobFailed::class, $forget);
     }
 }

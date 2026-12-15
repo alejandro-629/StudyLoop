@@ -2,7 +2,10 @@
     <section aria-labelledby="materials-heading" class="space-y-8">
         <div>
             <h1 id="materials-heading" class="text-2xl font-semibold tracking-tight">{{ __('Materials') }}</h1>
-            <p class="text-stone-600">{{ $course->code }} · {{ $course->title }}</p>
+            <p class="text-stone-600">
+                {{ $course->code }} · {{ $course->title }} ·
+                <a href="{{ route('jobs.index', $course) }}" class="font-medium hover:underline">{{ __('Background jobs') }}</a>
+            </p>
         </div>
 
         @can('manageMaterials', $course)

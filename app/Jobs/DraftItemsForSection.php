@@ -49,14 +49,22 @@ final class DraftItemsForSection implements ShouldQueue
 
     public int $tries = 3;
 
-    public int $timeout = 120;
+    /**
+     * Longer than the slowest provider timeout (`local`, 180 s by default)
+     * and below Horizon's `ai` supervisor timeout and the queue's
+     * `retry_after` (docs/operations/queues-and-logging.md).
+     */
+    public int $timeout = 240;
 
     /**
      * @var list<int>
      */
     public array $backoff = [10, 60];
 
-    public function __construct(public readonly int $runId) {}
+    public function __construct(public readonly int $runId)
+    {
+        $this->onQueue((string) config('studyloop.queues.ai'));
+    }
 
     public function handle(ItemDrafter $drafter, DraftValidator $validator, TokenBudget $budget): void
     {

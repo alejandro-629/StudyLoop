@@ -14,7 +14,8 @@
         <h1 id="drafts-heading" class="text-2xl font-semibold tracking-tight">{{ __('AI drafts') }}</h1>
         <p class="text-stone-600">
             {{ $course->code }} · {{ $course->title }} ·
-            <a href="{{ route('items.index', $course) }}" class="font-medium hover:underline">{{ __('Item bank') }}</a>
+            <a href="{{ route('items.index', $course) }}" class="font-medium hover:underline">{{ __('Item bank') }}</a> ·
+            <a href="{{ route('jobs.index', $course) }}" class="font-medium hover:underline">{{ __('Background jobs') }}</a>
         </p>
         <p class="mt-1 text-sm text-stone-600">
             {{ __('Drafts are proposals written by a model from one section of your material. They never reach learners unless you accept them and publish a deck.') }}

@@ -22,6 +22,19 @@ return [
     | extraction (normalized text length, PDF page count). Changing
     | max_section_characters only affects versions parsed afterwards.
     */
+    /*
+    | Queue names. Horizon runs one supervisor per queue (config/horizon.php)
+    | so a slow model call never holds up material parsing. Jobs older than
+    | `stale_after_minutes` that are still waiting or running are flagged on
+    | the course's job status page.
+    */
+    'queues' => [
+        'parsing' => env('STUDYLOOP_QUEUE_PARSING', 'parsing'),
+        'ai' => env('STUDYLOOP_QUEUE_AI', 'ai'),
+        'analytics' => env('STUDYLOOP_QUEUE_ANALYTICS', 'analytics'),
+        'stale_after_minutes' => (int) env('STUDYLOOP_QUEUE_STALE_AFTER_MINUTES', 10),
+    ],
+
     'materials' => [
         'disk' => env('STUDYLOOP_MATERIALS_DISK', 'local'),
         'max_upload_kb' => (int) env('STUDYLOOP_MATERIALS_MAX_UPLOAD_KB', 10240),
