@@ -102,8 +102,22 @@
                         <p class="text-sm text-stone-600" data-due-on="{{ $feedback['dueOn'] }}">
                             {{ __('Next review: :date', ['date' => \Illuminate\Support\Carbon::parse($feedback['dueOn'])->isoFormat('dddd, D MMMM YYYY')]) }}
                         </p>
-                        <button type="button" wire:click="next" autofocus
-                                class="rounded bg-stone-900 px-5 py-3 font-medium text-white hover:bg-stone-700">{{ __('Next card') }}</button>
+                        <div class="flex flex-wrap gap-3">
+                            <button type="button" wire:click="next" autofocus
+                                    class="rounded bg-stone-900 px-5 py-3 font-medium text-white hover:bg-stone-700">{{ __('Next card') }}</button>
+                            @if ($explanation === null)
+                                <button type="button" wire:click="why" wire:loading.attr="disabled" data-why
+                                        class="rounded border border-stone-300 bg-white px-5 py-3 font-medium hover:bg-stone-100 disabled:opacity-50">{{ __('Why?') }}</button>
+                            @endif
+                        </div>
+
+                        @error('why')
+                            <p role="alert" class="text-sm text-red-700">{{ $message }}</p>
+                        @enderror
+
+                        @if ($explanation !== null)
+                            @include('livewire.reviews.why-panel', ['explanation' => $explanation['row'], 'source' => $explanation['source']])
+                        @endif
                     @endif
                 @endif
             </div>

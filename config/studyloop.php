@@ -85,6 +85,17 @@ return [
         // Prompts at least this similar (Jaccard over normalized words) to
         // an existing item or draft of the course are refused.
         'near_duplicate_threshold' => 0.8,
+
+        // "Why?" explanations in review sessions: written from the item's
+        // linked span only, cached per item version and prompt version.
+        // A quote shorter than `min_quote_characters` (or the whole span,
+        // when it is shorter) is refused. After an outage or an exhausted
+        // budget a learner's request queues it again, at most once per
+        // `explanation_retry_after_minutes`.
+        'explanation_prompt' => 'item-explanations.v1',
+        'max_explanation_characters' => 600,
+        'min_quote_characters' => 12,
+        'explanation_retry_after_minutes' => 10,
     ],
 
 ];

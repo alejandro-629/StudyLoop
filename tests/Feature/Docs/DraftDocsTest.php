@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 use App\Enums\DraftProblem;
 use App\Enums\DraftRejectionReason;
+use App\Enums\ExplanationFailureReason;
+use App\Enums\ExplanationProblem;
+use App\Enums\ExplanationStatus;
 
 function draftDocText(string $path): string
 {
@@ -43,4 +46,20 @@ it('documents every draft validation rule', function (): void {
         DraftProblem::AcceptedAnswers,
         DraftProblem::NearDuplicate,
     ]))->and(count($rows[1]))->toBe(count(DraftProblem::cases()));
+});
+
+it('documents every explanation rule and failure reason', function (): void {
+    $doc = draftDocText('ai/explanations.md');
+
+    preg_match('/## Schema and checks(.*?)\n## /s', $doc, $section);
+    preg_match_all('/^\| `([a-z_]+)` \|/m', $section[1] ?? '', $rows);
+
+    expect($rows[1])->toBe(array_map(fn (ExplanationProblem $problem): string => $problem->value, ExplanationProblem::cases()));
+
+    foreach (ExplanationFailureReason::cases() as $reason) {
+        expect($doc)->toContain('`'.$reason->value.'`');
+    }
+    foreach (ExplanationStatus::cases() as $status) {
+        expect($doc)->toContain('| `'.$status->value.'` |');
+    }
 });

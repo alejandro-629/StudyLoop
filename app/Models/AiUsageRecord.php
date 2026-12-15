@@ -18,6 +18,7 @@ use LogicException;
  * @property int $organization_id
  * @property int|null $course_id
  * @property int|null $run_id
+ * @property int|null $explanation_id
  * @property string $purpose
  * @property int $attempt
  * @property string $provider
@@ -37,6 +38,8 @@ final class AiUsageRecord extends Model
 {
     public const PURPOSE_ITEM_DRAFTS = 'item_drafts';
 
+    public const PURPOSE_ITEM_EXPLANATIONS = 'item_explanations';
+
     public const UPDATED_AT = null;
 
     /**
@@ -46,6 +49,7 @@ final class AiUsageRecord extends Model
         'organization_id',
         'course_id',
         'run_id',
+        'explanation_id',
         'purpose',
         'attempt',
         'provider',
