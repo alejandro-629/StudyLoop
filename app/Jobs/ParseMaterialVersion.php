@@ -35,7 +35,10 @@ final class ParseMaterialVersion implements ShouldQueue
      */
     public array $backoff = [10, 60];
 
-    public function __construct(public readonly int $materialVersionId) {}
+    public function __construct(public readonly int $materialVersionId)
+    {
+        $this->onQueue((string) config('studyloop.queues.parsing'));
+    }
 
     public function handle(MaterialParser $parser): void
     {

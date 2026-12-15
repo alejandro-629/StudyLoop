@@ -17,7 +17,7 @@ use App\Models\DeckVersion;
 final class CardSnapshot
 {
     /**
-     * @return array{item_id: int, item_version: int, type: string, prompt: string, choices: list<string>|null, answer: array<string, mixed>}
+     * @return array{item_id: int, item_version: int, type: string, prompt: string, choices: list<string>|null, answer: array<string, mixed>, source?: array{section_id: int, start: int, end: int, hash: string}|null}
      *
      * @throws ItemNotReviewable
      */

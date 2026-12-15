@@ -16,12 +16,32 @@ return [
     'demo_password' => env('DEMO_PASSWORD'),
 
     /*
+    | Load balancers whose X-Forwarded-* headers are trusted: a comma-separated
+    | list of addresses/CIDR ranges, or `*` when the platform gives no fixed
+    | range (App Platform). Empty trusts nobody, which is right locally.
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
     | Course material uploads. Files are stored content-addressed on the
     | given disk; parsing runs on the queue. Limits apply before anything is
     | stored (size, extension and detected MIME type) and again after
     | extraction (normalized text length, PDF page count). Changing
     | max_section_characters only affects versions parsed afterwards.
     */
+    /*
+    | Queue names. Horizon runs one supervisor per queue (config/horizon.php)
+    | so a slow model call never holds up material parsing. Jobs older than
+    | `stale_after_minutes` that are still waiting or running are flagged on
+    | the course's job status page.
+    */
+    'queues' => [
+        'parsing' => env('STUDYLOOP_QUEUE_PARSING', 'parsing'),
+        'ai' => env('STUDYLOOP_QUEUE_AI', 'ai'),
+        'analytics' => env('STUDYLOOP_QUEUE_ANALYTICS', 'analytics'),
+        'stale_after_minutes' => (int) env('STUDYLOOP_QUEUE_STALE_AFTER_MINUTES', 10),
+    ],
+
     'materials' => [
         'disk' => env('STUDYLOOP_MATERIALS_DISK', 'local'),
         'max_upload_kb' => (int) env('STUDYLOOP_MATERIALS_MAX_UPLOAD_KB', 10240),
@@ -65,6 +85,17 @@ return [
         // Prompts at least this similar (Jaccard over normalized words) to
         // an existing item or draft of the course are refused.
         'near_duplicate_threshold' => 0.8,
+
+        // "Why?" explanations in review sessions: written from the item's
+        // linked span only, cached per item version and prompt version.
+        // A quote shorter than `min_quote_characters` (or the whole span,
+        // when it is shorter) is refused. After an outage or an exhausted
+        // budget a learner's request queues it again, at most once per
+        // `explanation_retry_after_minutes`.
+        'explanation_prompt' => 'item-explanations.v1',
+        'max_explanation_characters' => 600,
+        'min_quote_characters' => 12,
+        'explanation_retry_after_minutes' => 10,
     ],
 
 ];

@@ -80,7 +80,12 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `DB_HOST` / `DB_PORT` | `mysql` / `3306` | Use `127.0.0.1` when running PHP on the host. |
 | `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | `studyloop` / `sail` / `password` | Local-only credentials. |
 | `REDIS_HOST` / `REDIS_PORT` | `redis` / `6379` | Used by cache, sessions and queues. |
-| `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` | `redis` | Horizon processes the `redis` queue. |
+| `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` | `redis` | Horizon runs one supervisor per queue; see [operations/queues-and-logging.md](operations/queues-and-logging.md). |
+| `REDIS_QUEUE_RETRY_AFTER` | `300` | Seconds before an unfinished job is handed to another worker; keep it above every job and supervisor timeout. |
+| `STUDYLOOP_QUEUE_PARSING` / `STUDYLOOP_QUEUE_AI` / `STUDYLOOP_QUEUE_ANALYTICS` | `parsing` / `ai` / `analytics` | Queue names (Horizon reads the same variables). |
+| `STUDYLOOP_QUEUE_STALE_AFTER_MINUTES` | `10` | Jobs waiting or running longer are flagged on a course's **Background jobs** page. |
+| `TRUSTED_PROXIES` | empty | Set behind a TLS-terminating load balancer (`*` on App Platform) so generated URLs and Secure cookies use https. Leave empty locally. |
+| `LOG_CHANNEL` | `stack` | `json` writes one redacted JSON object per line to stderr (staging, production). Every channel redacts secrets, course content and e-mail addresses. |
 | `MAIL_HOST` / `MAIL_PORT` | `mailpit` / `1025` | Mail is caught by Mailpit, never delivered. |
 | `APP_PORT`, `VITE_PORT`, `FORWARD_*_PORT` | `80`, `5173`, … | Host ports; change them if something else uses the default. |
 | `WWWUSER` / `WWWGROUP` | `1000` | Set by the setup script to your `id -u` / `id -g`. |
@@ -96,7 +101,7 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `STUDYLOOP_MATERIALS_MAX_TEXT_CHARACTERS` | `500000` | Longest normalized text a version may have; longer files fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_PDF_PAGES` | `300` | PDFs with more pages fail parsing. |
 | `STUDYLOOP_MATERIALS_MAX_SECTION_CHARACTERS` | `6000` | Longer sections are split at paragraph breaks; applies to versions parsed afterwards. |
-| `AI_PROVIDER` | `mock` | Item drafting model: `mock` writes deterministic drafts locally (no network); `hosted` and `local` call the Laravel AI SDK providers below. See `docs/ai/item-drafts.md`. |
+| `AI_PROVIDER` | `mock` | Item drafting and "Why?" explanation model: `mock` writes deterministic drafts and explanations locally (no network); `hosted` and `local` call the Laravel AI SDK providers below. See `docs/ai/item-drafts.md` and `docs/ai/explanations.md`. |
 | `AI_HOSTED_PROVIDER` | `openai` | Laravel AI SDK provider name used when `AI_PROVIDER=hosted` (its API key goes in the SDK's own variable, e.g. `OPENAI_API_KEY`). |
 | `AI_HOSTED_MODEL` | empty | Model for hosted drafting; empty uses the provider's default. |
 | `AI_TIMEOUT_SECONDS` | `60` | Request timeout for one hosted drafting call; failures are retried by the queue (3 attempts, 10 s and 60 s backoff). |
@@ -125,4 +130,4 @@ Sign in at http://localhost/login. The admin sees all of Northwind's courses and
 
 - **Port 80 or 3306 already in use:** set `APP_PORT` / `FORWARD_DB_PORT` in `.env` and run `./vendor/bin/sail up -d` again.
 - **Permission errors in `storage/`:** check that `WWWUSER`/`WWWGROUP` in `.env` match `id -u` / `id -g`, then rebuild with `./vendor/bin/sail build --no-cache`.
-- **`/health` returns 503:** the response says which dependency failed (`database` or `cache`); details are in `storage/logs/laravel.log`.
+- **`/health` returns 503:** the response says which dependency failed (`database` or `cache`); details are in `storage/logs/laravel.log`; every response carries an `X-Request-Id` header and the log lines of that request (and of the jobs it queued) carry the same `request_id`.

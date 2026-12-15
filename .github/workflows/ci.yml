@@ -184,3 +184,34 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  staging-config:
+    name: Staging infrastructure (Terraform)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: infra/staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.4
+
+      - name: Format
+        run: terraform fmt -check -recursive
+
+      # No backend and no cloud credentials: tests run on mocked providers.
+      - name: Init
+        run: terraform init -backend=false -input=false
+
+      - name: Validate
+        run: terraform validate
+
+      - name: Test
+        run: terraform test
+
+      - name: Entry point syntax
+        working-directory: .
+        run: sh -n infra/docker/app/entrypoint.sh

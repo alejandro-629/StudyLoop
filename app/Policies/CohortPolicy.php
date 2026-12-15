@@ -67,4 +67,22 @@ final class CohortPolicy
     {
         return $user->cohortRole($cohort) === CohortRole::Learner;
     }
+
+    /**
+     * Dispute a card. Only learners have cards to dispute.
+     */
+    public function dispute(User $user, Cohort $cohort): bool
+    {
+        return $this->review($user, $cohort);
+    }
+
+    /**
+     * Work the cohort's dispute queue and decide disputes: its TAs and
+     * instructors, and org admins.
+     */
+    public function resolveDisputes(User $user, Cohort $cohort): bool
+    {
+        return $user->isOrganizationAdmin($cohort->organizationId())
+            || in_array($user->cohortRole($cohort), [CohortRole::Instructor, CohortRole::TeachingAssistant], true);
+    }
 }

@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Support\Deployment\DeploymentCheck;
 use App\Support\Reviews\ReviewLogReplayer;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
@@ -33,3 +34,30 @@ Artisan::command('reviews:verify {--user= : Only this user id}', function (Revie
 
     return 0;
 })->purpose('Check that stored review states equal a replay of the review logs');
+
+// Runs before migrations on every staging/production deploy. Lists refused
+// settings by code and config key (never their values); exits 1 when there
+// are any in staging/production or with --strict, otherwise only warns.
+Artisan::command('deploy:check {--strict : Fail in any environment}', function (DeploymentCheck $check): int {
+    $issues = $check->issues();
+    $strict = $check->isStrict() || (bool) $this->option('strict');
+
+    foreach ($issues as $issue) {
+        $line = sprintf('%s (%s)', $issue->code, $issue->key);
+        $strict ? $this->error($line) : $this->warn($line);
+    }
+
+    if ($issues === []) {
+        $this->info('Deployment configuration passed every check.');
+
+        return 0;
+    }
+
+    if (! $strict) {
+        $this->line(sprintf('%d issue(s); not enforced in the "%s" environment.', count($issues), app()->environment()));
+
+        return 0;
+    }
+
+    return 1;
+})->purpose('Refuse unsafe staging/production configuration before migrating');

@@ -2,7 +2,7 @@
 
 **Instructor-approved practice with spaced repetition.** StudyLoop turns an instructor's own course material into practice items that the instructor reviews and approves, then schedules reviews for each learner with a deterministic spaced-repetition algorithm.
 
-> **Status:** early development, following a 6-week roadmap (see below). The Laravel skeleton, local Docker stack, health check, organizations, courses and cohorts with role policies, invitation-only sign-up and role-aware navigation are in place, as are versioned course material with source sections, an item bank with an item editor, decks published as immutable versions, and learner review sessions with deterministic grading and an SM-2 scheduler ([scheduling math](docs/learning-science/scheduling-math.md)); suggested items, explanations and analytics are not built yet. The project uses only synthetic course material and is intended for adult learners (18+).
+> **Status:** early development, following a 6-week roadmap (see below). The Laravel skeleton, local Docker stack, health check, organizations, courses and cohorts with role policies, invitation-only sign-up and role-aware navigation are in place, as are versioned course material with source sections, an item bank with an item editor, decks published as immutable versions, and learner review sessions with deterministic grading and an SM-2 scheduler ([scheduling math](docs/learning-science/scheduling-math.md)). AI item drafts with an instructor review workbench, "Why?" explanations quoted from the course material and learner disputes with a TA queue ([dispute flow](docs/disputes/dispute-flow.md)) are in place too; item analytics are not built yet. The project uses only synthetic course material and is intended for adult learners (18+).
 
 ## The problem
 
@@ -98,7 +98,7 @@ studyloop/
 | Week 2 | **Course material, item bank & decks** — Add versioned materials with parsing and source sections, add items with source spans and immutable deck versions, add item editor and deck builder | ✅ Done |
 | Week 3 | **Review sessions & SM-2 scheduler** — Implement SM-2 with golden fixtures, add idempotent review submission and learner session, add deterministic grading and document scheduling math | ✅ Done |
 | Week 4 | **Suggested items & live review** — Add item draft agent with span validation and review workbench, add provider config, token budgets and usage records, add live draft updates and co-reviewer presence | ✅ Done |
-| Week 5 | **Staging, explanations & disputes** — Split Horizon queues, add structured logging and job status, provision staging and add deploy runbook, add quoted explanations with a why panel, add dispute flow and TA queue | Planned |
+| Week 5 | **Staging, explanations & disputes** — Split Horizon queues, add structured logging and job status, provision staging and add deploy runbook, add quoted explanations with a why panel, add dispute flow and TA queue | ✅ Done |
 | Week 6 | **Analytics, hardening & release** — Add item difficulty, discrimination and FSRS behind a flag, cover reconciliation, suppression and due-queue load, add rate limits, CSP and dependency scanning, rehearse restore and tag release candidate, deploy public demo with monitoring | Planned |
 
 ## Getting started
@@ -111,4 +111,4 @@ scripts/setup.sh
 
 This creates `.env`, installs dependencies, starts the app, Horizon, MySQL, Redis and Mailpit, runs migrations and builds assets, then checks `GET /health`. The app is served on http://localhost and Mailpit on http://localhost:8025.
 
-Quality checks (also run in CI): `composer lint` (Pint), `composer analyse` (Larastan) and `composer test` (Pest). See [docs/setup.md](docs/setup.md) for environment variables, everyday commands and troubleshooting. Demo accounts will be added together with sign-in and cohorts.
+Quality checks (also run in CI): `composer lint` (Pint), `composer analyse` (Larastan) and `composer test` (Pest). See [docs/setup.md](docs/setup.md) for environment variables, everyday commands and troubleshooting, and [docs/operations/staging.md](docs/operations/staging.md) for the staging environment (Terraform, deploy, rollback and seed reset). Demo accounts will be added together with sign-in and cohorts.
