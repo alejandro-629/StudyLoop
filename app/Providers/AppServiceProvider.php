@@ -10,6 +10,7 @@ use App\Support\Materials\PdfTextExtractor;
 use App\Support\Materials\Sectionizer;
 use App\Support\Materials\TextNormalizer;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
@@ -50,6 +51,24 @@ final class AppServiceProvider extends ServiceProvider
         DB::prohibitDestructiveCommands($this->app->isProduction());
 
         $this->addQueueJobToLogContext();
+        $this->trustLoadBalancer();
+    }
+
+    /**
+     * Behind a TLS-terminating load balancer (staging, production) generated
+     * URLs, redirects and Secure cookies must follow X-Forwarded-Proto.
+     */
+    private function trustLoadBalancer(): void
+    {
+        $setting = config('studyloop.trusted_proxies');
+
+        if (! is_string($setting) || trim($setting) === '') {
+            return;
+        }
+
+        TrustProxies::at(trim($setting) === '*'
+            ? '*'
+            : array_values(array_filter(array_map(trim(...), explode(',', $setting)), fn (string $proxy): bool => $proxy !== '')));
     }
 
     /**

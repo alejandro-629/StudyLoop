@@ -111,4 +111,4 @@ scripts/setup.sh
 
 This creates `.env`, installs dependencies, starts the app, Horizon, MySQL, Redis and Mailpit, runs migrations and builds assets, then checks `GET /health`. The app is served on http://localhost and Mailpit on http://localhost:8025.
 
-Quality checks (also run in CI): `composer lint` (Pint), `composer analyse` (Larastan) and `composer test` (Pest). See [docs/setup.md](docs/setup.md) for environment variables, everyday commands and troubleshooting. Demo accounts will be added together with sign-in and cohorts.
+Quality checks (also run in CI): `composer lint` (Pint), `composer analyse` (Larastan) and `composer test` (Pest). See [docs/setup.md](docs/setup.md) for environment variables, everyday commands and troubleshooting, and [docs/operations/staging.md](docs/operations/staging.md) for the staging environment (Terraform, deploy, rollback and seed reset). Demo accounts will be added together with sign-in and cohorts.

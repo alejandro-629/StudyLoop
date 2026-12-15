@@ -16,6 +16,13 @@ return [
     'demo_password' => env('DEMO_PASSWORD'),
 
     /*
+    | Load balancers whose X-Forwarded-* headers are trusted: a comma-separated
+    | list of addresses/CIDR ranges, or `*` when the platform gives no fixed
+    | range (App Platform). Empty trusts nobody, which is right locally.
+    */
+    'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
     | Course material uploads. Files are stored content-addressed on the
     | given disk; parsing runs on the queue. Limits apply before anything is
     | stored (size, extension and detected MIME type) and again after
