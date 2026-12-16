@@ -85,4 +85,14 @@ final class CohortPolicy
         return $user->isOrganizationAdmin($cohort->organizationId())
             || in_array($user->cohortRole($cohort), [CohortRole::Instructor, CohortRole::TeachingAssistant], true);
     }
+
+    /**
+     * The cohort analytics dashboard: aggregate item statistics only, with
+     * small groups suppressed. The cohort's TAs and instructors, and org
+     * admins; never learners.
+     */
+    public function viewAnalytics(User $user, Cohort $cohort): bool
+    {
+        return $this->resolveDisputes($user, $cohort);
+    }
 }

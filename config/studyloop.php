@@ -42,6 +42,16 @@ return [
         'stale_after_minutes' => (int) env('STUDYLOOP_QUEUE_STALE_AFTER_MINUTES', 10),
     ],
 
+    /*
+    | Cohort analytics. Item statistics are rebuilt nightly at `rollup_at`
+    | (UTC) on the analytics queue. Groups of fewer than `minimum_group`
+    | learners are suppressed: no figure is derived from them or shown.
+    */
+    'analytics' => [
+        'minimum_group' => max(2, (int) env('STUDYLOOP_ANALYTICS_MINIMUM_GROUP', 5)),
+        'rollup_at' => env('STUDYLOOP_ANALYTICS_ROLLUP_AT', '02:30'),
+    ],
+
     'materials' => [
         'disk' => env('STUDYLOOP_MATERIALS_DISK', 'local'),
         'max_upload_kb' => (int) env('STUDYLOOP_MATERIALS_MAX_UPLOAD_KB', 10240),

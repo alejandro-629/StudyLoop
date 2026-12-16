@@ -2,12 +2,59 @@
 
 declare(strict_types=1);
 
+use App\Jobs\RollupCohortAnalytics;
+use App\Models\Cohort;
+use App\Support\Analytics\ItemStatisticsRollup;
 use App\Support\Deployment\DeploymentCheck;
 use App\Support\Reviews\ReviewLogReplayer;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
+
+Schedule::command('analytics:rollup --queue')
+    ->dailyAt((string) config('studyloop.analytics.rollup_at'))
+    ->timezone('UTC')
+    ->onOneServer();
+
+// Rebuilds item statistics (difficulty, discrimination) from review logs
+// answered before the start of the current minute. With --queue one job
+// per cohort goes to the analytics queue; otherwise it runs here.
+Artisan::command('analytics:rollup {--cohort= : Only this cohort id} {--queue : Dispatch jobs instead of running inline}', function (ItemStatisticsRollup $rollup): int {
+    $through = now()->utc()->startOfMinute();
+    $cohort = $this->option('cohort');
+
+    $cohorts = Cohort::query()
+        ->when(is_numeric($cohort), fn ($query) => $query->whereKey((int) $cohort))
+        ->orderBy('id')
+        ->pluck('id');
+
+    if (is_numeric($cohort) && $cohorts->isEmpty()) {
+        $this->error(sprintf('No cohort %d.', (int) $cohort));
+
+        return 1;
+    }
+
+    foreach ($cohorts as $id) {
+        if ($this->option('queue')) {
+            RollupCohortAnalytics::dispatch($id, $through->toIso8601String());
+
+            continue;
+        }
+
+        $written = $rollup->run(Cohort::query()->findOrFail($id), $through);
+        $this->line(sprintf('cohort %d: %d item version(s)', $id, $written));
+    }
+
+    $this->info(sprintf(
+        '%s %d cohort(s) through %s UTC.',
+        $this->option('queue') ? 'Queued' : 'Rolled up',
+        $cohorts->count(),
+        $through->format('Y-m-d H:i'),
+    ));
+
+    return 0;
+})->purpose('Rebuild cohort item statistics from review logs');
 
 // Replays every learner's review logs and compares them with the stored
 // scheduling state. Exits 1 and lists the cards that differ.

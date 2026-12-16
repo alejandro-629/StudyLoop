@@ -11,6 +11,7 @@ use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\ItemController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\OrganizationController;
+use App\Livewire\Analytics\CohortAnalytics;
 use App\Livewire\Auth\Login;
 use App\Livewire\Decks\DeckBuilder;
 use App\Livewire\Disputes\DisputeQueue;
@@ -91,5 +92,8 @@ Route::middleware('auth')->group(function (): void {
 
         Route::get('/cohorts/{cohort}/disputes', DisputeQueue::class)
             ->name('disputes.index');
+
+        Route::get('/cohorts/{cohort}/analytics', CohortAnalytics::class)
+            ->name('analytics.index');
     });
 });

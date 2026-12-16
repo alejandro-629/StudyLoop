@@ -83,6 +83,8 @@ All variables live in `.env` (never committed); `.env.example` has working defau
 | `CACHE_STORE`, `SESSION_DRIVER`, `QUEUE_CONNECTION` | `redis` | Horizon runs one supervisor per queue; see [operations/queues-and-logging.md](operations/queues-and-logging.md). |
 | `REDIS_QUEUE_RETRY_AFTER` | `300` | Seconds before an unfinished job is handed to another worker; keep it above every job and supervisor timeout. |
 | `STUDYLOOP_QUEUE_PARSING` / `STUDYLOOP_QUEUE_AI` / `STUDYLOOP_QUEUE_ANALYTICS` | `parsing` / `ai` / `analytics` | Queue names (Horizon reads the same variables). |
+| `STUDYLOOP_ANALYTICS_MINIMUM_GROUP` | `5` | Item versions answered by fewer learners show no statistics (at least 2). |
+| `STUDYLOOP_ANALYTICS_ROLLUP_AT` | `02:30` | UTC time of the nightly `analytics:rollup --queue`. |
 | `STUDYLOOP_QUEUE_STALE_AFTER_MINUTES` | `10` | Jobs waiting or running longer are flagged on a course's **Background jobs** page. |
 | `TRUSTED_PROXIES` | empty | Set behind a TLS-terminating load balancer (`*` on App Platform) so generated URLs and Secure cookies use https. Leave empty locally. |
 | `LOG_CHANNEL` | `stack` | `json` writes one redacted JSON object per line to stderr (staging, production). Every channel redacts secrets, course content and e-mail addresses. |
