@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support\Deployment;
 
+use App\Support\Reviews\SchedulerRegistry;
 use Illuminate\Contracts\Config\Repository;
 use PDO;
 
@@ -73,6 +74,10 @@ final class DeploymentCheck
 
         if (! in_array($this->config->get('studyloop.ai.provider'), ['mock', 'hosted', 'local'], true)) {
             $issues[] = new DeploymentIssue('unknown_ai_provider', 'studyloop.ai.provider');
+        }
+
+        if (! in_array($this->config->get('studyloop.scheduler.algorithm'), SchedulerRegistry::ALGORITHMS, true)) {
+            $issues[] = new DeploymentIssue('unknown_scheduler', 'studyloop.scheduler.algorithm');
         }
 
         $demoPassword = $this->string('studyloop.demo_password');

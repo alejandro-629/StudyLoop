@@ -1,0 +1,3618 @@
+{
+  "algorithm": "fsrs",
+  "reference": {
+    "package": "fsrs (py-fsrs)",
+    "version": "6.3.4"
+  },
+  "settings": {
+    "parameters": [
+      0.212,
+      1.2931,
+      2.3065,
+      8.2956,
+      6.4133,
+      0.8334,
+      3.0194,
+      0.001,
+      1.8722,
+      0.1666,
+      0.796,
+      1.4835,
+      0.0614,
+      0.2629,
+      1.6483,
+      0.6014,
+      1.8729,
+      0.5425,
+      0.0912,
+      0.0658,
+      0.1542
+    ],
+    "desiredRetention": 0.9,
+    "maximumInterval": 36500,
+    "learningSteps": [],
+    "relearningSteps": [],
+    "fuzzing": false
+  },
+  "cases": [
+    {
+      "name": "good-streak",
+      "description": "Eight Good answers, each on its due day.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10.964332335820698,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 11,
+            "dueOn": "2026-01-18"
+          }
+        },
+        {
+          "studyDay": "2026-01-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 46.28021728755693,
+            "difficulty": 2.1043313908464483,
+            "intervalDays": 46,
+            "dueOn": "2026-03-05"
+          }
+        },
+        {
+          "studyDay": "2026-03-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 162.86220163874916,
+            "difficulty": 2.0974554287524403,
+            "intervalDays": 163,
+            "dueOn": "2026-08-15"
+          }
+        },
+        {
+          "studyDay": "2026-08-15",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 497.4471936002745,
+            "difficulty": 2.0905863426205262,
+            "intervalDays": 497,
+            "dueOn": "2027-12-25"
+          }
+        },
+        {
+          "studyDay": "2027-12-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1345.52877754259,
+            "difficulty": 2.083724125574744,
+            "intervalDays": 1346,
+            "dueOn": "2031-09-01"
+          }
+        },
+        {
+          "studyDay": "2031-09-01",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 3292.2795956995105,
+            "difficulty": 2.0768687707460076,
+            "intervalDays": 3292,
+            "dueOn": "2040-09-05"
+          }
+        },
+        {
+          "studyDay": "2040-09-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 7397.830529065618,
+            "difficulty": 2.0700202712721,
+            "intervalDays": 7398,
+            "dueOn": "2060-12-07"
+          }
+        }
+      ]
+    },
+    {
+      "name": "easy-streak",
+      "description": "Easy answers on the due day until the interval reaches the 36,500-day cap.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 65.62422616189994,
+            "difficulty": 1.0,
+            "intervalDays": 66,
+            "dueOn": "2026-03-20"
+          }
+        },
+        {
+          "studyDay": "2026-03-20",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 396.7750233497581,
+            "difficulty": 1.0,
+            "intervalDays": 397,
+            "dueOn": "2027-04-21"
+          }
+        },
+        {
+          "studyDay": "2027-04-21",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1874.9169554074524,
+            "difficulty": 1.0,
+            "intervalDays": 1875,
+            "dueOn": "2032-06-08"
+          }
+        },
+        {
+          "studyDay": "2032-06-08",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 7265.432894791257,
+            "difficulty": 1.0,
+            "intervalDays": 7265,
+            "dueOn": "2052-04-29"
+          }
+        },
+        {
+          "studyDay": "2052-04-29",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 23932.922499822544,
+            "difficulty": 1.0,
+            "intervalDays": 23933,
+            "dueOn": "2117-11-08"
+          }
+        },
+        {
+          "studyDay": "2117-11-08",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 68949.18220077343,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2217-10-15"
+          }
+        },
+        {
+          "studyDay": "2217-10-15",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 135806.9865065576,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2317-09-21"
+          }
+        },
+        {
+          "studyDay": "2317-09-21",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 201827.87661845866,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2417-08-27"
+          }
+        },
+        {
+          "studyDay": "2417-08-27",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 266005.83566347085,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2517-08-03"
+          }
+        },
+        {
+          "studyDay": "2517-08-03",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 328509.618840721,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2617-07-10"
+          }
+        },
+        {
+          "studyDay": "2617-07-10",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 389582.5477718447,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2717-06-16"
+          }
+        },
+        {
+          "studyDay": "2717-06-16",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 449429.93181150936,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2817-05-22"
+          }
+        },
+        {
+          "studyDay": "2817-05-22",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 508214.6884867676,
+            "difficulty": 1.0,
+            "intervalDays": 36500,
+            "dueOn": "2917-04-28"
+          }
+        }
+      ]
+    },
+    {
+      "name": "hard-streak",
+      "description": "Hard answers on the due day: the hard penalty keeps intervals short.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1.2931,
+            "difficulty": 5.112170705601056,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 3.2494117658571677,
+            "difficulty": 6.7404595108297,
+            "intervalDays": 3,
+            "dueOn": "2026-01-09"
+          }
+        },
+        {
+          "studyDay": "2026-01-09",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 6.728346299675288,
+            "difficulty": 7.821393497998797,
+            "intervalDays": 7,
+            "dueOn": "2026-01-16"
+          }
+        },
+        {
+          "studyDay": "2026-01-16",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 11.916432357612775,
+            "difficulty": 8.538967850205447,
+            "intervalDays": 12,
+            "dueOn": "2026-01-28"
+          }
+        },
+        {
+          "studyDay": "2026-01-28",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 18.23628830824098,
+            "difficulty": 9.015327144165033,
+            "intervalDays": 18,
+            "dueOn": "2026-02-15"
+          }
+        },
+        {
+          "studyDay": "2026-02-15",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 25.398733708842258,
+            "difficulty": 9.331556641838505,
+            "intervalDays": 25,
+            "dueOn": "2026-03-12"
+          }
+        },
+        {
+          "studyDay": "2026-03-12",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 33.31870229761995,
+            "difficulty": 9.541484518688746,
+            "intervalDays": 33,
+            "dueOn": "2026-04-14"
+          }
+        },
+        {
+          "studyDay": "2026-04-14",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 42.0382674282107,
+            "difficulty": 9.680844425980998,
+            "intervalDays": 42,
+            "dueOn": "2026-05-26"
+          }
+        }
+      ]
+    },
+    {
+      "name": "first-answer-each-rating-again",
+      "description": "A first Again, then Good answers.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 6.4133,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.8867876195204154,
+            "difficulty": 6.402115069296838,
+            "intervalDays": 2,
+            "dueOn": "2026-01-08"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 6.269161317502347,
+            "difficulty": 6.3909413235243795,
+            "intervalDays": 6,
+            "dueOn": "2026-01-14"
+          }
+        },
+        {
+          "studyDay": "2026-01-14",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 17.379188967947506,
+            "difficulty": 6.379778751497693,
+            "intervalDays": 17,
+            "dueOn": "2026-01-31"
+          }
+        },
+        {
+          "studyDay": "2026-01-31",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 43.84207764076408,
+            "difficulty": 6.368627342043034,
+            "intervalDays": 44,
+            "dueOn": "2026-03-16"
+          }
+        }
+      ]
+    },
+    {
+      "name": "first-answer-hard",
+      "description": "A first Hard, then Good answers.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1.2931,
+            "difficulty": 5.112170705601056,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 4.546029441066125,
+            "difficulty": 5.102286904192293,
+            "intervalDays": 5,
+            "dueOn": "2026-01-11"
+          }
+        },
+        {
+          "studyDay": "2026-01-11",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 16.55126457228478,
+            "difficulty": 5.0924129865849395,
+            "intervalDays": 17,
+            "dueOn": "2026-01-28"
+          }
+        },
+        {
+          "studyDay": "2026-01-28",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 50.1916125863823,
+            "difficulty": 5.082548942895193,
+            "intervalDays": 50,
+            "dueOn": "2026-03-19"
+          }
+        },
+        {
+          "studyDay": "2026-03-19",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 133.30130295302618,
+            "difficulty": 5.072694763249136,
+            "intervalDays": 133,
+            "dueOn": "2026-07-30"
+          }
+        }
+      ]
+    },
+    {
+      "name": "lapse-after-streak",
+      "description": "Five Good answers, a lapse, then recovery.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10.964332335820698,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 11,
+            "dueOn": "2026-01-18"
+          }
+        },
+        {
+          "studyDay": "2026-01-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 46.28021728755693,
+            "difficulty": 2.1043313908464483,
+            "intervalDays": 46,
+            "dueOn": "2026-03-05"
+          }
+        },
+        {
+          "studyDay": "2026-03-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 162.86220163874916,
+            "difficulty": 2.0974554287524403,
+            "intervalDays": 163,
+            "dueOn": "2026-08-15"
+          }
+        },
+        {
+          "studyDay": "2026-08-15",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 497.4471936002745,
+            "difficulty": 2.0905863426205262,
+            "intervalDays": 497,
+            "dueOn": "2027-12-25"
+          }
+        },
+        {
+          "studyDay": "2027-12-25",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 6.886189397445606,
+            "difficulty": 7.385457884129076,
+            "intervalDays": 7,
+            "dueOn": "2028-01-01"
+          }
+        },
+        {
+          "studyDay": "2028-01-01",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 16.72408493163838,
+            "difficulty": 7.373300795541786,
+            "intervalDays": 17,
+            "dueOn": "2028-01-18"
+          }
+        },
+        {
+          "studyDay": "2028-01-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 37.40231669166585,
+            "difficulty": 7.3611558640430825,
+            "intervalDays": 37,
+            "dueOn": "2028-02-24"
+          }
+        },
+        {
+          "studyDay": "2028-02-24",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 77.19972193692254,
+            "difficulty": 7.349023077475878,
+            "intervalDays": 77,
+            "dueOn": "2028-05-11"
+          }
+        },
+        {
+          "studyDay": "2028-05-11",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 150.67521378185464,
+            "difficulty": 7.336902423695241,
+            "intervalDays": 151,
+            "dueOn": "2028-10-09"
+          }
+        }
+      ]
+    },
+    {
+      "name": "same-day-repeats",
+      "description": "Reviews on the same study day use the short-term stability formula.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.7750839828558984,
+            "difficulty": 7.392238132342694,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1.4246937658554968,
+            "difficulty": 6.5060740071714935,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 3.924408672421268,
+            "difficulty": 6.49479630246116,
+            "intervalDays": 4,
+            "dueOn": "2026-01-10"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 3.924408672421268,
+            "difficulty": 7.658310812378251,
+            "intervalDays": 4,
+            "dueOn": "2026-01-10"
+          }
+        },
+        {
+          "studyDay": "2026-01-10",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 9.627694921134136,
+            "difficulty": 7.645880870862711,
+            "intervalDays": 10,
+            "dueOn": "2026-01-20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "overdue-reviews",
+      "description": "Reviews well after the due day raise stability more on success.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-10",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 18.167850235070937,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 18,
+            "dueOn": "2026-01-28"
+          }
+        },
+        {
+          "studyDay": "2026-02-17",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 104.98599944950986,
+            "difficulty": 2.1043313908464483,
+            "intervalDays": 105,
+            "dueOn": "2026-06-02"
+          }
+        },
+        {
+          "studyDay": "2026-08-31",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 454.1308006994416,
+            "difficulty": 2.0974554287524403,
+            "intervalDays": 454,
+            "dueOn": "2027-11-28"
+          }
+        },
+        {
+          "studyDay": "2028-06-15",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 6.986904904115795,
+            "difficulty": 7.387715706030851,
+            "intervalDays": 7,
+            "dueOn": "2028-06-22"
+          }
+        },
+        {
+          "studyDay": "2028-07-02",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 24.342040198489695,
+            "difficulty": 7.375556359621658,
+            "intervalDays": 24,
+            "dueOn": "2028-07-26"
+          }
+        }
+      ]
+    },
+    {
+      "name": "early-reviews",
+      "description": "Reviews before the due day raise stability less.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 7.31530074407728,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 7,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 11.991026183326195,
+            "difficulty": 2.1043313908464483,
+            "intervalDays": 12,
+            "dueOn": "2026-01-19"
+          }
+        },
+        {
+          "studyDay": "2026-01-14",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 37.264991720166314,
+            "difficulty": 2.0974554287524403,
+            "intervalDays": 37,
+            "dueOn": "2026-02-20"
+          }
+        },
+        {
+          "studyDay": "2026-02-10",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 181.57480180208924,
+            "difficulty": 1.0,
+            "intervalDays": 182,
+            "dueOn": "2026-08-11"
+          }
+        },
+        {
+          "studyDay": "2026-02-12",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 185.5093065916858,
+            "difficulty": 4.010608969296839,
+            "intervalDays": 186,
+            "dueOn": "2026-08-17"
+          }
+        }
+      ]
+    },
+    {
+      "name": "difficulty-floor-and-ceiling",
+      "description": "Many Easy answers push difficulty to 1, many Again answers to 10.",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 65.62422616189994,
+            "difficulty": 1.0,
+            "intervalDays": 66,
+            "dueOn": "2026-03-20"
+          }
+        },
+        {
+          "studyDay": "2026-03-20",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 396.7750233497581,
+            "difficulty": 1.0,
+            "intervalDays": 397,
+            "dueOn": "2027-04-21"
+          }
+        },
+        {
+          "studyDay": "2027-04-21",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1874.9169554074524,
+            "difficulty": 1.0,
+            "intervalDays": 1875,
+            "dueOn": "2032-06-08"
+          }
+        },
+        {
+          "studyDay": "2032-06-08",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 7265.432894791257,
+            "difficulty": 1.0,
+            "intervalDays": 7265,
+            "dueOn": "2052-04-29"
+          }
+        },
+        {
+          "studyDay": "2052-04-29",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 23932.922499822544,
+            "difficulty": 1.0,
+            "intervalDays": 23933,
+            "dueOn": "2117-11-08"
+          }
+        },
+        {
+          "studyDay": "2117-11-08",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 23.031461138728403,
+            "difficulty": 7.0269895692968385,
+            "intervalDays": 23,
+            "dueOn": "2117-12-01"
+          }
+        },
+        {
+          "studyDay": "2117-12-01",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 2.0277648536405164,
+            "difficulty": 9.008020057195637,
+            "intervalDays": 2,
+            "dueOn": "2117-12-03"
+          }
+        },
+        {
+          "studyDay": "2117-12-03",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.5159659423618139,
+            "difficulty": 9.659171307560655,
+            "intervalDays": 1,
+            "dueOn": "2117-12-04"
+          }
+        },
+        {
+          "studyDay": "2117-12-04",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.1914723829543825,
+            "difficulty": 9.873200295727134,
+            "intervalDays": 1,
+            "dueOn": "2117-12-05"
+          }
+        },
+        {
+          "studyDay": "2117-12-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.09078905626471391,
+            "difficulty": 9.943550168740336,
+            "intervalDays": 1,
+            "dueOn": "2117-12-06"
+          }
+        },
+        {
+          "studyDay": "2117-12-06",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.050165488640611135,
+            "difficulty": 9.966673693620638,
+            "intervalDays": 1,
+            "dueOn": "2117-12-07"
+          }
+        },
+        {
+          "studyDay": "2117-12-07",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.030830133522483243,
+            "difficulty": 9.974274239008825,
+            "intervalDays": 1,
+            "dueOn": "2117-12-08"
+          }
+        },
+        {
+          "studyDay": "2117-12-08",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.02050172733327193,
+            "difficulty": 9.976772486594212,
+            "intervalDays": 1,
+            "dueOn": "2117-12-09"
+          }
+        },
+        {
+          "studyDay": "2117-12-09",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.0144903311720519,
+            "difficulty": 9.977593643587445,
+            "intervalDays": 1,
+            "dueOn": "2117-12-10"
+          }
+        },
+        {
+          "studyDay": "2117-12-10",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.010750939855954737,
+            "difficulty": 9.977863552307255,
+            "intervalDays": 1,
+            "dueOn": "2117-12-11"
+          }
+        },
+        {
+          "studyDay": "2117-12-11",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.08548066274058606,
+            "difficulty": 9.963114058051785,
+            "intervalDays": 1,
+            "dueOn": "2117-12-12"
+          }
+        },
+        {
+          "studyDay": "2117-12-12",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.33942542902874684,
+            "difficulty": 9.948379313290571,
+            "intervalDays": 1,
+            "dueOn": "2117-12-13"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-01",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.7750839828558984,
+            "difficulty": 7.394502741279718,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-03-02",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.47339353620924696,
+            "difficulty": 9.128819137736839,
+            "intervalDays": 1,
+            "dueOn": "2026-03-03"
+          }
+        },
+        {
+          "studyDay": "2026-03-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.1726032261212485,
+            "difficulty": 9.114918687895939,
+            "intervalDays": 2,
+            "dueOn": "2026-03-08"
+          }
+        },
+        {
+          "studyDay": "2026-03-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.1726032261212485,
+            "difficulty": 9.10103213850488,
+            "intervalDays": 2,
+            "dueOn": "2026-03-08"
+          }
+        },
+        {
+          "studyDay": "2026-04-09",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.8179600169107788,
+            "difficulty": 9.68974374620485,
+            "intervalDays": 1,
+            "dueOn": "2026-04-10"
+          }
+        },
+        {
+          "studyDay": "2026-04-10",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.5049181302979378,
+            "difficulty": 9.675282371755484,
+            "intervalDays": 2,
+            "dueOn": "2026-04-12"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-02",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 6.4133,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.8867876195204154,
+            "difficulty": 6.402115069296838,
+            "intervalDays": 2,
+            "dueOn": "2026-01-08"
+          }
+        },
+        {
+          "studyDay": "2026-02-26",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.8227969522598441,
+            "difficulty": 8.802628058192235,
+            "intervalDays": 1,
+            "dueOn": "2026-02-27"
+          }
+        },
+        {
+          "studyDay": "2026-02-26",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.2958993814405185,
+            "difficulty": 9.591660354153829,
+            "intervalDays": 1,
+            "dueOn": "2026-02-27"
+          }
+        },
+        {
+          "studyDay": "2026-03-02",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.15846977852685576,
+            "difficulty": 9.851009904416793,
+            "intervalDays": 1,
+            "dueOn": "2026-03-03"
+          }
+        },
+        {
+          "studyDay": "2026-04-01",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1.8270785720255471,
+            "difficulty": 9.786452726708177,
+            "intervalDays": 2,
+            "dueOn": "2026-04-03"
+          }
+        },
+        {
+          "studyDay": "2026-04-03",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 2.519771885364564,
+            "difficulty": 9.84346573798279,
+            "intervalDays": 3,
+            "dueOn": "2026-04-06"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-03",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 6.4133,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-19",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 3.979644461933374,
+            "difficulty": 6.402115069296838,
+            "intervalDays": 4,
+            "dueOn": "2026-01-23"
+          }
+        },
+        {
+          "studyDay": "2026-01-23",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 11.84013709304888,
+            "difficulty": 6.3909413235243795,
+            "intervalDays": 12,
+            "dueOn": "2026-02-04"
+          }
+        },
+        {
+          "studyDay": "2026-02-04",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 31.50554380687458,
+            "difficulty": 6.379778751497693,
+            "intervalDays": 32,
+            "dueOn": "2026-03-08"
+          }
+        },
+        {
+          "studyDay": "2026-02-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 35.44949427148532,
+            "difficulty": 6.368627342043034,
+            "intervalDays": 35,
+            "dueOn": "2026-03-13"
+          }
+        },
+        {
+          "studyDay": "2026-03-13",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 83.82067491986908,
+            "difficulty": 6.357487083997829,
+            "intervalDays": 84,
+            "dueOn": "2026-06-05"
+          }
+        },
+        {
+          "studyDay": "2026-06-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 271.8607949158183,
+            "difficulty": 5.125557377868628,
+            "intervalDays": 272,
+            "dueOn": "2027-03-04"
+          }
+        },
+        {
+          "studyDay": "2027-03-04",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 5.331571720592514,
+            "difficulty": 8.383032225612087,
+            "intervalDays": 5,
+            "dueOn": "2027-03-09"
+          }
+        },
+        {
+          "studyDay": "2027-03-07",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.9057391321537651,
+            "difficulty": 9.453742057236397,
+            "intervalDays": 1,
+            "dueOn": "2027-03-08"
+          }
+        },
+        {
+          "studyDay": "2027-03-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.728405193439362,
+            "difficulty": 9.439516684475999,
+            "intervalDays": 2,
+            "dueOn": "2027-03-10"
+          }
+        },
+        {
+          "studyDay": "2027-03-10",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 3.198149739602888,
+            "difficulty": 9.425305537088361,
+            "intervalDays": 3,
+            "dueOn": "2027-03-13"
+          }
+        },
+        {
+          "studyDay": "2027-03-13",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 5.333053480240478,
+            "difficulty": 9.41110860084811,
+            "intervalDays": 5,
+            "dueOn": "2027-03-18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-04",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 4.010608969296839,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-02-22",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 67.61224500588759,
+            "difficulty": 4.00182672962438,
+            "intervalDays": 68,
+            "dueOn": "2026-05-01"
+          }
+        },
+        {
+          "studyDay": "2026-05-01",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 305.19507517904293,
+            "difficulty": 1.9827451068360853,
+            "intervalDays": 305,
+            "dueOn": "2027-03-02"
+          }
+        },
+        {
+          "studyDay": "2027-03-02",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 648.8202426753314,
+            "difficulty": 4.663000967136611,
+            "intervalDays": 649,
+            "dueOn": "2028-12-10"
+          }
+        },
+        {
+          "studyDay": "2027-03-02",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 648.8202426753314,
+            "difficulty": 6.442279707127189,
+            "intervalDays": 649,
+            "dueOn": "2028-12-10"
+          }
+        },
+        {
+          "studyDay": "2029-01-26",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1218.1727815829872,
+            "difficulty": 6.4310657967169,
+            "intervalDays": 1218,
+            "dueOn": "2032-05-28"
+          }
+        },
+        {
+          "studyDay": "2032-05-28",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2136.0813672442105,
+            "difficulty": 6.419863100217022,
+            "intervalDays": 2136,
+            "dueOn": "2038-04-03"
+          }
+        },
+        {
+          "studyDay": "2038-04-14",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 3610.9805331973425,
+            "difficulty": 6.408671606413643,
+            "intervalDays": 3611,
+            "dueOn": "2048-03-03"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-05",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 6.4133,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 7.604209769076838,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.24668918777567272,
+            "difficulty": 7.5918339286046,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.11218699095322335,
+            "difficulty": 9.193680557158455,
+            "intervalDays": 1,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 0.11218699095322335,
+            "difficulty": 9.449955948652583,
+            "intervalDays": 1,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.13612673778289847,
+            "difficulty": 9.435734362000769,
+            "intervalDays": 1,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-02-02",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.11039819645090182,
+            "difficulty": 9.799758091092828,
+            "intervalDays": 1,
+            "dueOn": "2026-02-03"
+          }
+        },
+        {
+          "studyDay": "2026-02-03",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.44282687752086974,
+            "difficulty": 9.785186702298573,
+            "intervalDays": 1,
+            "dueOn": "2026-02-04"
+          }
+        },
+        {
+          "studyDay": "2026-02-04",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.00425121954781,
+            "difficulty": 9.770629884893111,
+            "intervalDays": 1,
+            "dueOn": "2026-02-05"
+          }
+        },
+        {
+          "studyDay": "2026-02-04",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.3564501328606891,
+            "difficulty": 9.909835972177985,
+            "intervalDays": 1,
+            "dueOn": "2026-02-05"
+          }
+        },
+        {
+          "studyDay": "2026-02-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1.2449499702180804,
+            "difficulty": 9.864935725020402,
+            "intervalDays": 1,
+            "dueOn": "2026-02-06"
+          }
+        },
+        {
+          "studyDay": "2026-02-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 2.218108644617445,
+            "difficulty": 9.805031907614273,
+            "intervalDays": 2,
+            "dueOn": "2026-02-07"
+          }
+        },
+        {
+          "studyDay": "2026-02-07",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 4.3913155751734765,
+            "difficulty": 9.725111025948907,
+            "intervalDays": 4,
+            "dueOn": "2026-02-11"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-06",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 18.52175418175859,
+            "difficulty": 1.0,
+            "intervalDays": 19,
+            "dueOn": "2026-01-26"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 5.4268307065146,
+            "difficulty": 7.0269895692968385,
+            "intervalDays": 5,
+            "dueOn": "2026-01-12"
+          }
+        },
+        {
+          "studyDay": "2026-01-11",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.9480374977763655,
+            "difficulty": 9.008020057195637,
+            "intervalDays": 1,
+            "dueOn": "2026-01-12"
+          }
+        },
+        {
+          "studyDay": "2026-02-03",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 9.406046525291911,
+            "difficulty": 8.661774955872591,
+            "intervalDays": 9,
+            "dueOn": "2026-02-12"
+          }
+        },
+        {
+          "studyDay": "2026-02-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 11.374340678759138,
+            "difficulty": 9.096852223718008,
+            "intervalDays": 11,
+            "dueOn": "2026-02-17"
+          }
+        },
+        {
+          "studyDay": "2026-02-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 13.202173952587872,
+            "difficulty": 9.082983740791127,
+            "intervalDays": 13,
+            "dueOn": "2026-02-21"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-07",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 6.4133,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.10088578982099844,
+            "difficulty": 8.806304468856837,
+            "intervalDays": 1,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 0.10088578982099844,
+            "difficulty": 9.192797649512254,
+            "intervalDays": 1,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.5806114204489016,
+            "difficulty": 9.17883322115958,
+            "intervalDays": 1,
+            "dueOn": "2026-01-08"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 2.260721789664215,
+            "difficulty": 8.889665919339844,
+            "intervalDays": 2,
+            "dueOn": "2026-01-10"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.6183747603630841,
+            "difficulty": 9.620269107255593,
+            "intervalDays": 1,
+            "dueOn": "2026-01-14"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.226602674056004,
+            "difficulty": 9.860413407021822,
+            "intervalDays": 1,
+            "dueOn": "2026-01-14"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.2625280696812812,
+            "difficulty": 9.845781362911637,
+            "intervalDays": 1,
+            "dueOn": "2026-01-14"
+          }
+        },
+        {
+          "studyDay": "2026-03-13",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.6610789078558132,
+            "difficulty": 9.831163950845562,
+            "intervalDays": 2,
+            "dueOn": "2026-03-15"
+          }
+        },
+        {
+          "studyDay": "2026-03-13",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1.6610789078558132,
+            "difficulty": 9.873147132108231,
+            "intervalDays": 2,
+            "dueOn": "2026-03-15"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-08",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10.964332335820698,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 11,
+            "dueOn": "2026-01-18"
+          }
+        },
+        {
+          "studyDay": "2026-02-02",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 72.23898839630976,
+            "difficulty": 2.1043313908464483,
+            "intervalDays": 72,
+            "dueOn": "2026-04-15"
+          }
+        },
+        {
+          "studyDay": "2026-04-06",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 360.0117058734081,
+            "difficulty": 1.0,
+            "intervalDays": 360,
+            "dueOn": "2027-04-01"
+          }
+        },
+        {
+          "studyDay": "2027-04-01",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1722.51492617719,
+            "difficulty": 1.0,
+            "intervalDays": 1723,
+            "dueOn": "2031-12-19"
+          }
+        },
+        {
+          "studyDay": "2027-04-03",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1727.0344593995,
+            "difficulty": 1.0,
+            "intervalDays": 1727,
+            "dueOn": "2031-12-25"
+          }
+        },
+        {
+          "studyDay": "2031-12-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 4414.601028788692,
+            "difficulty": 1.0,
+            "intervalDays": 4415,
+            "dueOn": "2044-01-26"
+          }
+        },
+        {
+          "studyDay": "2031-12-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 4414.601028788692,
+            "difficulty": 1.0,
+            "intervalDays": 4415,
+            "dueOn": "2044-01-26"
+          }
+        },
+        {
+          "studyDay": "2031-12-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 4414.601028788692,
+            "difficulty": 1.0,
+            "intervalDays": 4415,
+            "dueOn": "2044-01-26"
+          }
+        },
+        {
+          "studyDay": "2044-01-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10282.954987352374,
+            "difficulty": 1.0,
+            "intervalDays": 10283,
+            "dueOn": "2072-03-14"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-09",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1.2931,
+            "difficulty": 5.112170705601056,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-10",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 17.842674802605778,
+            "difficulty": 3.4641142975548855,
+            "intervalDays": 18,
+            "dueOn": "2026-01-28"
+          }
+        },
+        {
+          "studyDay": "2026-01-26",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 59.265671160885844,
+            "difficulty": 3.455878552554169,
+            "intervalDays": 59,
+            "dueOn": "2026-03-26"
+          }
+        },
+        {
+          "studyDay": "2026-04-27",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 222.50092844081436,
+            "difficulty": 3.4476510432984533,
+            "intervalDays": 223,
+            "dueOn": "2026-12-06"
+          }
+        },
+        {
+          "studyDay": "2026-04-30",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 229.6567000408691,
+            "difficulty": 3.4394317615519934,
+            "intervalDays": 230,
+            "dueOn": "2026-12-16"
+          }
+        },
+        {
+          "studyDay": "2026-12-16",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 5.158163051199507,
+            "difficulty": 7.828814201183,
+            "intervalDays": 5,
+            "dueOn": "2026-12-21"
+          }
+        },
+        {
+          "studyDay": "2026-12-21",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 9.101608931619552,
+            "difficulty": 8.543894058783888,
+            "intervalDays": 9,
+            "dueOn": "2026-12-30"
+          }
+        },
+        {
+          "studyDay": "2026-12-27",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 12.77244080212027,
+            "difficulty": 9.018597390980721,
+            "intervalDays": 13,
+            "dueOn": "2027-01-09"
+          }
+        },
+        {
+          "studyDay": "2027-03-04",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 35.86537515465345,
+            "difficulty": 9.004807162886578,
+            "intervalDays": 36,
+            "dueOn": "2027-04-09"
+          }
+        },
+        {
+          "studyDay": "2027-04-09",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 57.157182931149876,
+            "difficulty": 8.99103072502053,
+            "intervalDays": 57,
+            "dueOn": "2027-06-05"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-10",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 18.014944525024067,
+            "difficulty": 1.0,
+            "intervalDays": 18,
+            "dueOn": "2026-01-24"
+          }
+        },
+        {
+          "studyDay": "2026-01-06",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 26.921806136759958,
+            "difficulty": 1.0,
+            "intervalDays": 27,
+            "dueOn": "2026-02-02"
+          }
+        },
+        {
+          "studyDay": "2026-01-23",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 62.59968513127006,
+            "difficulty": 4.010608969296839,
+            "intervalDays": 63,
+            "dueOn": "2026-03-27"
+          }
+        },
+        {
+          "studyDay": "2026-05-13",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 385.3484866099632,
+            "difficulty": 1.994461961754711,
+            "intervalDays": 385,
+            "dueOn": "2027-06-02"
+          }
+        },
+        {
+          "studyDay": "2027-06-02",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1078.2603679338497,
+            "difficulty": 1.9876958690897946,
+            "intervalDays": 1078,
+            "dueOn": "2030-05-15"
+          }
+        },
+        {
+          "studyDay": "2030-05-15",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2713.6887387021125,
+            "difficulty": 1.980936542517543,
+            "intervalDays": 2714,
+            "dueOn": "2037-10-19"
+          }
+        },
+        {
+          "studyDay": "2037-11-23",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 4857.860132074123,
+            "difficulty": 4.661800357862865,
+            "intervalDays": 4858,
+            "dueOn": "2051-03-13"
+          }
+        },
+        {
+          "studyDay": "2051-03-13",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 8891.126338040422,
+            "difficulty": 4.65236692680184,
+            "intervalDays": 8891,
+            "dueOn": "2075-07-16"
+          }
+        },
+        {
+          "studyDay": "2051-03-17",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 13.391237861417862,
+            "difficulty": 8.2274977420415,
+            "intervalDays": 13,
+            "dueOn": "2051-03-30"
+          }
+        },
+        {
+          "studyDay": "2051-03-23",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 17.577183504090243,
+            "difficulty": 8.808558771858763,
+            "intervalDays": 18,
+            "dueOn": "2051-04-10"
+          }
+        },
+        {
+          "studyDay": "2051-03-23",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 17.577183504090243,
+            "difficulty": 9.194294160895454,
+            "intervalDays": 18,
+            "dueOn": "2051-04-10"
+          }
+        },
+        {
+          "studyDay": "2051-04-10",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 28.36526916813828,
+            "difficulty": 9.180328236031396,
+            "intervalDays": 28,
+            "dueOn": "2051-05-08"
+          }
+        },
+        {
+          "studyDay": "2051-05-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 44.14557216901329,
+            "difficulty": 9.166376277092203,
+            "intervalDays": 44,
+            "dueOn": "2051-06-21"
+          }
+        },
+        {
+          "studyDay": "2051-06-15",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 64.95349212295176,
+            "difficulty": 9.152438270111949,
+            "intervalDays": 65,
+            "dueOn": "2051-08-19"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-11",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-02-15",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 41.00322780568486,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 41,
+            "dueOn": "2026-03-28"
+          }
+        },
+        {
+          "studyDay": "2026-02-20",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 74.08240637175423,
+            "difficulty": 1.0,
+            "intervalDays": 74,
+            "dueOn": "2026-05-05"
+          }
+        },
+        {
+          "studyDay": "2026-02-22",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 81.61829663689609,
+            "difficulty": 1.0,
+            "intervalDays": 82,
+            "dueOn": "2026-05-15"
+          }
+        },
+        {
+          "studyDay": "2026-02-25",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 3.280443110566451,
+            "difficulty": 7.0269895692968385,
+            "intervalDays": 3,
+            "dueOn": "2026-02-28"
+          }
+        },
+        {
+          "studyDay": "2026-02-28",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 6.528591358777478,
+            "difficulty": 8.011605503110008,
+            "intervalDays": 7,
+            "dueOn": "2026-03-07"
+          }
+        },
+        {
+          "studyDay": "2026-03-07",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 21.660271848618315,
+            "difficulty": 7.332405090729766,
+            "intervalDays": 22,
+            "dueOn": "2026-03-29"
+          }
+        },
+        {
+          "studyDay": "2026-03-29",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 70.21806467005923,
+            "difficulty": 6.426247551271264,
+            "intervalDays": 70,
+            "dueOn": "2026-06-07"
+          }
+        },
+        {
+          "studyDay": "2026-07-03",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 268.1500780894831,
+            "difficulty": 5.21729438906707,
+            "intervalDays": 268,
+            "dueOn": "2027-03-28"
+          }
+        },
+        {
+          "studyDay": "2027-03-19",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 589.1612677889572,
+            "difficulty": 5.2073054639748415,
+            "intervalDays": 589,
+            "dueOn": "2028-10-28"
+          }
+        },
+        {
+          "studyDay": "2028-10-28",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1224.3570265865021,
+            "difficulty": 5.197326527807705,
+            "intervalDays": 1224,
+            "dueOn": "2032-03-05"
+          }
+        },
+        {
+          "studyDay": "2032-04-19",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2425.403302962432,
+            "difficulty": 5.1873575705767365,
+            "intervalDays": 2425,
+            "dueOn": "2038-12-09"
+          }
+        },
+        {
+          "studyDay": "2038-12-09",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 6307.928670366227,
+            "difficulty": 3.5644251090975314,
+            "intervalDays": 6308,
+            "dueOn": "2056-03-17"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-12",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1.2931,
+            "difficulty": 5.112170705601056,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.3358997622047517,
+            "difficulty": 5.102286904192293,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-02-11",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 12.417559508992378,
+            "difficulty": 6.733898182869418,
+            "intervalDays": 12,
+            "dueOn": "2026-02-23"
+          }
+        },
+        {
+          "studyDay": "2026-02-23",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 1.5176414743052438,
+            "difficulty": 8.91168291149837,
+            "intervalDays": 2,
+            "dueOn": "2026-02-25"
+          }
+        },
+        {
+          "studyDay": "2026-02-25",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 2.6770390258140746,
+            "difficulty": 9.262752770373133,
+            "intervalDays": 3,
+            "dueOn": "2026-02-28"
+          }
+        },
+        {
+          "studyDay": "2026-02-25",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 2.6770390258140746,
+            "difficulty": 9.495809302549624,
+            "intervalDays": 3,
+            "dueOn": "2026-02-28"
+          }
+        },
+        {
+          "studyDay": "2026-03-02",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 7.890275125390007,
+            "difficulty": 9.312560636045045,
+            "intervalDays": 8,
+            "dueOn": "2026-03-10"
+          }
+        },
+        {
+          "studyDay": "2026-03-09",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 16.62212945027238,
+            "difficulty": 9.068078804582498,
+            "intervalDays": 17,
+            "dueOn": "2026-03-26"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-13",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10.964332335820698,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 11,
+            "dueOn": "2026-01-18"
+          }
+        },
+        {
+          "studyDay": "2026-01-10",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 18.394678573713378,
+            "difficulty": 4.748284761594571,
+            "intervalDays": 18,
+            "dueOn": "2026-01-28"
+          }
+        },
+        {
+          "studyDay": "2026-02-23",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 85.05116710097126,
+            "difficulty": 4.738764846129815,
+            "intervalDays": 85,
+            "dueOn": "2026-05-19"
+          }
+        },
+        {
+          "studyDay": "2026-05-16",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 334.72961558172074,
+            "difficulty": 2.965933600561408,
+            "intervalDays": 335,
+            "dueOn": "2027-04-16"
+          }
+        },
+        {
+          "studyDay": "2026-05-21",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 356.91203484775417,
+            "difficulty": 1.0,
+            "intervalDays": 357,
+            "dueOn": "2027-05-13"
+          }
+        },
+        {
+          "studyDay": "2027-05-13",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 1709.9012813352435,
+            "difficulty": 1.0,
+            "intervalDays": 1710,
+            "dueOn": "2032-01-17"
+          }
+        },
+        {
+          "studyDay": "2032-01-27",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 10.642518396510686,
+            "difficulty": 7.0269895692968385,
+            "intervalDays": 11,
+            "dueOn": "2032-02-07"
+          }
+        },
+        {
+          "studyDay": "2032-02-09",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 21.266168967812852,
+            "difficulty": 8.011605503110008,
+            "intervalDays": 21,
+            "dueOn": "2032-03-01"
+          }
+        },
+        {
+          "studyDay": "2032-03-01",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 59.45464538562209,
+            "difficulty": 7.332405090729766,
+            "intervalDays": 59,
+            "dueOn": "2032-04-29"
+          }
+        },
+        {
+          "studyDay": "2032-04-24",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 92.82417328001245,
+            "difficulty": 8.214354558600485,
+            "intervalDays": 93,
+            "dueOn": "2032-07-26"
+          }
+        },
+        {
+          "studyDay": "2032-07-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 157.8973798365698,
+            "difficulty": 8.201368573338723,
+            "intervalDays": 158,
+            "dueOn": "2032-12-30"
+          }
+        },
+        {
+          "studyDay": "2032-07-25",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 40.17903430077268,
+            "difficulty": 9.394030450046976,
+            "intervalDays": 40,
+            "dueOn": "2032-09-03"
+          }
+        },
+        {
+          "studyDay": "2032-07-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 40.17903430077268,
+            "difficulty": 9.379864788893768,
+            "intervalDays": 40,
+            "dueOn": "2032-09-03"
+          }
+        },
+        {
+          "studyDay": "2032-07-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 40.17903430077268,
+            "difficulty": 9.365713293401711,
+            "intervalDays": 40,
+            "dueOn": "2032-09-03"
+          }
+        },
+        {
+          "studyDay": "2032-07-25",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 11.187523704108948,
+            "difficulty": 9.776742641987585,
+            "intervalDays": 11,
+            "dueOn": "2032-08-05"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-14",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 26.704183359371363,
+            "difficulty": 4.010608969296839,
+            "intervalDays": 27,
+            "dueOn": "2026-02-09"
+          }
+        },
+        {
+          "studyDay": "2026-02-27",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 109.24914506042813,
+            "difficulty": 4.00182672962438,
+            "intervalDays": 109,
+            "dueOn": "2026-06-16"
+          }
+        },
+        {
+          "studyDay": "2026-06-16",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 297.3939333822,
+            "difficulty": 3.993053272191594,
+            "intervalDays": 297,
+            "dueOn": "2027-04-09"
+          }
+        },
+        {
+          "studyDay": "2027-05-08",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 576.3708234125038,
+            "difficulty": 5.997537207660103,
+            "intervalDays": 576,
+            "dueOn": "2028-12-04"
+          }
+        },
+        {
+          "studyDay": "2028-12-04",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1114.8288924193082,
+            "difficulty": 5.986768039749281,
+            "intervalDays": 1115,
+            "dueOn": "2031-12-24"
+          }
+        },
+        {
+          "studyDay": "2031-12-24",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 2867.1840068201004,
+            "difficulty": 4.630961304539676,
+            "intervalDays": 2867,
+            "dueOn": "2039-10-30"
+          }
+        },
+        {
+          "studyDay": "2039-12-19",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 5511.127527425001,
+            "difficulty": 4.621558712531975,
+            "intervalDays": 5511,
+            "dueOn": "2055-01-20"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-15",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 22.347965961563446,
+            "difficulty": 1.0,
+            "intervalDays": 22,
+            "dueOn": "2026-01-30"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 32.92683982003558,
+            "difficulty": 1.0,
+            "intervalDays": 33,
+            "dueOn": "2026-02-10"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 32.92683982003558,
+            "difficulty": 1.0,
+            "intervalDays": 33,
+            "dueOn": "2026-02-10"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 9.289084178652566,
+            "difficulty": 7.0269895692968385,
+            "intervalDays": 9,
+            "dueOn": "2026-01-17"
+          }
+        },
+        {
+          "studyDay": "2026-01-17",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 22.69751298518259,
+            "difficulty": 7.0151909490243805,
+            "intervalDays": 23,
+            "dueOn": "2026-02-09"
+          }
+        },
+        {
+          "studyDay": "2026-02-09",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 51.937797883545784,
+            "difficulty": 7.003404127372194,
+            "intervalDays": 52,
+            "dueOn": "2026-04-02"
+          }
+        },
+        {
+          "studyDay": "2026-04-02",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 109.89994259446689,
+            "difficulty": 6.99162909254166,
+            "intervalDays": 110,
+            "dueOn": "2026-07-21"
+          }
+        },
+        {
+          "studyDay": "2026-07-21",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 218.44658599786,
+            "difficulty": 6.979865832745957,
+            "intervalDays": 218,
+            "dueOn": "2027-02-24"
+          }
+        },
+        {
+          "studyDay": "2027-04-23",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 445.353553179425,
+            "difficulty": 6.968114336210049,
+            "intervalDays": 445,
+            "dueOn": "2028-07-11"
+          }
+        },
+        {
+          "studyDay": "2027-04-27",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 448.0885419065354,
+            "difficulty": 7.972521379801136,
+            "intervalDays": 448,
+            "dueOn": "2028-07-18"
+          }
+        },
+        {
+          "studyDay": "2028-07-08",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 708.1281483170262,
+            "difficulty": 7.959777227718173,
+            "intervalDays": 708,
+            "dueOn": "2030-06-16"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-16",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.2956,
+            "difficulty": 1.0,
+            "intervalDays": 8,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-13",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 26.704183359371363,
+            "difficulty": 4.010608969296839,
+            "intervalDays": 27,
+            "dueOn": "2026-02-09"
+          }
+        },
+        {
+          "studyDay": "2026-03-27",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 2.5645609566214156,
+            "difficulty": 8.016556265363716,
+            "intervalDays": 3,
+            "dueOn": "2026-03-30"
+          }
+        },
+        {
+          "studyDay": "2026-03-27",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 4.357043333575217,
+            "difficulty": 7.339010167023143,
+            "intervalDays": 4,
+            "dueOn": "2026-03-31"
+          }
+        },
+        {
+          "studyDay": "2026-03-27",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 4.357043333575217,
+            "difficulty": 7.326899526152959,
+            "intervalDays": 4,
+            "dueOn": "2026-03-31"
+          }
+        },
+        {
+          "studyDay": "2026-05-12",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 27.350496509893098,
+            "difficulty": 7.314800995923644,
+            "intervalDays": 27,
+            "dueOn": "2026-06-08"
+          }
+        },
+        {
+          "studyDay": "2026-06-08",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 45.99627462927741,
+            "difficulty": 8.202668140117362,
+            "intervalDays": 46,
+            "dueOn": "2026-07-24"
+          }
+        },
+        {
+          "studyDay": "2026-07-23",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 113.53550876105396,
+            "difficulty": 7.587311957506093,
+            "intervalDays": 114,
+            "dueOn": "2026-11-14"
+          }
+        },
+        {
+          "studyDay": "2026-07-23",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 150.31279627641098,
+            "difficulty": 6.766332414264247,
+            "intervalDays": 150,
+            "dueOn": "2026-12-20"
+          }
+        },
+        {
+          "studyDay": "2026-12-20",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 298.83014663054536,
+            "difficulty": 6.754794451146822,
+            "intervalDays": 299,
+            "dueOn": "2027-10-15"
+          }
+        },
+        {
+          "studyDay": "2027-10-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 556.9929593820485,
+            "difficulty": 6.7432680259925135,
+            "intervalDays": 557,
+            "dueOn": "2029-04-14"
+          }
+        },
+        {
+          "studyDay": "2029-04-14",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1002.5159718740715,
+            "difficulty": 6.731753127263359,
+            "intervalDays": 1003,
+            "dueOn": "2032-01-12"
+          }
+        },
+        {
+          "studyDay": "2032-01-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1439.240465519706,
+            "difficulty": 7.8156137948699875,
+            "intervalDays": 1439,
+            "dueOn": "2035-12-15"
+          }
+        },
+        {
+          "studyDay": "2032-01-06",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 1439.240465519706,
+            "difficulty": 8.535131013934377,
+            "intervalDays": 1439,
+            "dueOn": "2035-12-15"
+          }
+        },
+        {
+          "studyDay": "2035-12-15",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 8.84273403712562,
+            "difficulty": 9.503735894686171,
+            "intervalDays": 9,
+            "dueOn": "2035-12-24"
+          }
+        },
+        {
+          "studyDay": "2035-12-24",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 13.863303111071293,
+            "difficulty": 9.489460528088323,
+            "intervalDays": 14,
+            "dueOn": "2036-01-07"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-17",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-08",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.6368506992409603,
+            "difficulty": 7.394502741279718,
+            "intervalDays": 1,
+            "dueOn": "2026-01-09"
+          }
+        },
+        {
+          "studyDay": "2026-01-09",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.4466106054397474,
+            "difficulty": 7.382336607835277,
+            "intervalDays": 2,
+            "dueOn": "2026-01-11"
+          }
+        },
+        {
+          "studyDay": "2026-01-10",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.5483750323387976,
+            "difficulty": 9.12482021240336,
+            "intervalDays": 1,
+            "dueOn": "2026-01-11"
+          }
+        },
+        {
+          "studyDay": "2026-01-11",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 2.257022335621446,
+            "difficulty": 8.817604280063502,
+            "intervalDays": 2,
+            "dueOn": "2026-01-13"
+          }
+        },
+        {
+          "studyDay": "2026-01-11",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 3.8669192911182115,
+            "difficulty": 8.407731099398111,
+            "intervalDays": 4,
+            "dueOn": "2026-01-15"
+          }
+        },
+        {
+          "studyDay": "2026-01-15",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 8.283136317745791,
+            "difficulty": 8.39455173759555,
+            "intervalDays": 8,
+            "dueOn": "2026-01-23"
+          }
+        },
+        {
+          "studyDay": "2026-02-19",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 27.46278104036993,
+            "difficulty": 8.381385555154793,
+            "intervalDays": 27,
+            "dueOn": "2026-03-18"
+          }
+        },
+        {
+          "studyDay": "2026-02-19",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 39.917840220787845,
+            "difficulty": 7.825748404417493,
+            "intervalDays": 40,
+            "dueOn": "2026-03-31"
+          }
+        },
+        {
+          "studyDay": "2026-03-30",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 2.542142634467271,
+            "difficulty": 9.270566654739717,
+            "intervalDays": 3,
+            "dueOn": "2026-04-02"
+          }
+        },
+        {
+          "studyDay": "2026-04-02",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.6136346322833535,
+            "difficulty": 9.74546858885653,
+            "intervalDays": 1,
+            "dueOn": "2026-04-03"
+          }
+        },
+        {
+          "studyDay": "2026-04-02",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.2249795450946618,
+            "difficulty": 9.901565625267574,
+            "intervalDays": 1,
+            "dueOn": "2026-04-03"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-18",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.6075801062519337,
+            "difficulty": 7.394502741279718,
+            "intervalDays": 1,
+            "dueOn": "2026-01-08"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 0.6596743320386499,
+            "difficulty": 7.382336607835277,
+            "intervalDays": 1,
+            "dueOn": "2026-01-08"
+          }
+        },
+        {
+          "studyDay": "2026-02-27",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 5.407541964601824,
+            "difficulty": 8.24750142646382,
+            "intervalDays": 5,
+            "dueOn": "2026-03-04"
+          }
+        },
+        {
+          "studyDay": "2026-04-14",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 41.13657702967492,
+            "difficulty": 7.647126438918395,
+            "intervalDays": 41,
+            "dueOn": "2026-05-25"
+          }
+        },
+        {
+          "studyDay": "2026-05-25",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 65.13841206639148,
+            "difficulty": 8.423281255542921,
+            "intervalDays": 65,
+            "dueOn": "2026-07-29"
+          }
+        },
+        {
+          "studyDay": "2026-05-26",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 66.13610012880878,
+            "difficulty": 8.410086343584215,
+            "intervalDays": 66,
+            "dueOn": "2026-07-31"
+          }
+        },
+        {
+          "studyDay": "2026-07-31",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 111.97118016616035,
+            "difficulty": 8.396904626537468,
+            "intervalDays": 112,
+            "dueOn": "2026-11-20"
+          }
+        },
+        {
+          "studyDay": "2026-11-12",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 3.7532288223762147,
+            "difficulty": 9.458301821088241,
+            "intervalDays": 4,
+            "dueOn": "2026-11-16"
+          }
+        },
+        {
+          "studyDay": "2026-11-16",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.653737717669273,
+            "difficulty": 9.262519902127908,
+            "intervalDays": 9,
+            "dueOn": "2026-11-25"
+          }
+        },
+        {
+          "studyDay": "2026-11-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10.358732574031428,
+            "difficulty": 9.248485751522617,
+            "intervalDays": 10,
+            "dueOn": "2026-11-28"
+          }
+        },
+        {
+          "studyDay": "2026-11-21",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 14.93144196296452,
+            "difficulty": 8.982593079542292,
+            "intervalDays": 15,
+            "dueOn": "2026-12-06"
+          }
+        },
+        {
+          "studyDay": "2027-01-23",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 2.0043337054190182,
+            "difficulty": 9.650813632909449,
+            "intervalDays": 2,
+            "dueOn": "2027-01-25"
+          }
+        },
+        {
+          "studyDay": "2027-01-23",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.0118127471545453,
+            "difficulty": 9.636391188573377,
+            "intervalDays": 2,
+            "dueOn": "2027-01-25"
+          }
+        },
+        {
+          "studyDay": "2027-01-23",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.0188248793820143,
+            "difficulty": 9.621983166681641,
+            "intervalDays": 2,
+            "dueOn": "2027-01-25"
+          }
+        },
+        {
+          "studyDay": "2027-03-10",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 7.785331719857847,
+            "difficulty": 9.607589552811797,
+            "intervalDays": 8,
+            "dueOn": "2027-03-18"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-19",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 0.212,
+            "difficulty": 6.4133,
+            "intervalDays": 1,
+            "dueOn": "2026-01-06"
+          }
+        },
+        {
+          "studyDay": "2026-01-24",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 7.696902258795867,
+            "difficulty": 5.200020369516838,
+            "intervalDays": 8,
+            "dueOn": "2026-02-01"
+          }
+        },
+        {
+          "studyDay": "2026-01-24",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 7.696902258795867,
+            "difficulty": 5.190048718444159,
+            "intervalDays": 8,
+            "dueOn": "2026-02-01"
+          }
+        },
+        {
+          "studyDay": "2026-01-25",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 1.0583846855828125,
+            "difficulty": 8.404230090718148,
+            "intervalDays": 1,
+            "dueOn": "2026-01-26"
+          }
+        },
+        {
+          "studyDay": "2026-01-25",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 1.10792192167341,
+            "difficulty": 8.391054229924267,
+            "intervalDays": 1,
+            "dueOn": "2026-01-26"
+          }
+        },
+        {
+          "studyDay": "2026-01-30",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 8.044690200463883,
+            "difficulty": 7.838647899734681,
+            "intervalDays": 8,
+            "dueOn": "2026-02-07"
+          }
+        },
+        {
+          "studyDay": "2026-02-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 17.68726121266638,
+            "difficulty": 7.8260376211317855,
+            "intervalDays": 18,
+            "dueOn": "2026-02-25"
+          }
+        },
+        {
+          "studyDay": "2026-02-18",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 25.571228290229396,
+            "difficulty": 8.542050835557262,
+            "intervalDays": 26,
+            "dueOn": "2026-03-16"
+          }
+        },
+        {
+          "studyDay": "2026-04-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 59.35823333345357,
+            "difficulty": 8.528737154018543,
+            "intervalDays": 59,
+            "dueOn": "2026-06-16"
+          }
+        },
+        {
+          "studyDay": "2026-04-18",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 59.35823333345357,
+            "difficulty": 8.515436786161363,
+            "intervalDays": 59,
+            "dueOn": "2026-06-16"
+          }
+        },
+        {
+          "studyDay": "2026-04-21",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 61.090677174794216,
+            "difficulty": 8.999706127304986,
+            "intervalDays": 61,
+            "dueOn": "2026-06-21"
+          }
+        },
+        {
+          "studyDay": "2026-06-14",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 79.3401389753856,
+            "difficulty": 9.321186682907419,
+            "intervalDays": 79,
+            "dueOn": "2026-09-01"
+          }
+        },
+        {
+          "studyDay": "2026-09-14",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 117.76364839780895,
+            "difficulty": 9.307093865521349,
+            "intervalDays": 118,
+            "dueOn": "2027-01-10"
+          }
+        },
+        {
+          "studyDay": "2027-02-13",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 152.59864515318162,
+            "difficulty": 9.525244987804042,
+            "intervalDays": 153,
+            "dueOn": "2027-07-16"
+          }
+        },
+        {
+          "studyDay": "2027-07-10",
+          "rating": "again",
+          "grade": 1,
+          "expect": {
+            "stability": 4.181461818801344,
+            "difficulty": 9.829179625122109,
+            "intervalDays": 4,
+            "dueOn": "2027-07-14"
+          }
+        }
+      ]
+    },
+    {
+      "name": "random-20",
+      "description": "Seeded random history (seed 20261216).",
+      "reviews": [
+        {
+          "studyDay": "2026-01-05",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 2.3065,
+            "difficulty": 2.118103970459016,
+            "intervalDays": 2,
+            "dueOn": "2026-01-07"
+          }
+        },
+        {
+          "studyDay": "2026-01-07",
+          "rating": "good",
+          "grade": 4,
+          "expect": {
+            "stability": 10.964332335820698,
+            "difficulty": 2.111214235785395,
+            "intervalDays": 11,
+            "dueOn": "2026-01-18"
+          }
+        },
+        {
+          "studyDay": "2026-01-10",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 18.394678573713378,
+            "difficulty": 4.748284761594571,
+            "intervalDays": 18,
+            "dueOn": "2026-01-28"
+          }
+        },
+        {
+          "studyDay": "2026-01-20",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 63.27519505421573,
+            "difficulty": 2.9786346281464255,
+            "intervalDays": 63,
+            "dueOn": "2026-03-24"
+          }
+        },
+        {
+          "studyDay": "2026-03-24",
+          "rating": "easy",
+          "grade": 5,
+          "expect": {
+            "stability": 319.1078887838195,
+            "difficulty": 1.0,
+            "intervalDays": 319,
+            "dueOn": "2027-02-06"
+          }
+        },
+        {
+          "studyDay": "2027-01-27",
+          "rating": "hard",
+          "grade": 3,
+          "expect": {
+            "stability": 705.7556528670293,
+            "difficulty": 4.010608969296839,
+            "intervalDays": 706,
+            "dueOn": "2029-01-02"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -40,6 +40,7 @@ Settings are in `local.plain_env` / `local.secret_env` of `infra/staging/main.tf
 | `object_storage_incomplete` | the S3 disk lacks a bucket, key or secret |
 | `default_reverb_credentials` | broadcasting is on and a Reverb id/key/secret is empty or a `.env.example` value |
 | `unknown_ai_provider` | `AI_PROVIDER` is not `mock`, `hosted` or `local` |
+| `unknown_scheduler` | `STUDYLOOP_SCHEDULER` is not `sm2` or `fsrs` |
 | `weak_demo_password` | `DEMO_PASSWORD` is set and shorter than 16 characters |
 
 `tests/Feature/Ops/DeploymentCheckTest.php` covers each code and the exit codes.

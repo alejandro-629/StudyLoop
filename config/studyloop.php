@@ -43,6 +43,16 @@ return [
     ],
 
     /*
+    | Spaced-repetition algorithm for cards a learner reviews for the first
+    | time: `sm2` (default) or `fsrs` (FSRS-6, default parameters, desired
+    | retention 0.9). Cards keep the algorithm they started with, so the flag
+    | can be turned on and off without changing anyone's existing schedule.
+    */
+    'scheduler' => [
+        'algorithm' => env('STUDYLOOP_SCHEDULER', 'sm2'),
+    ],
+
+    /*
     | Cohort analytics. Item statistics are rebuilt nightly at `rollup_at`
     | (UTC) on the analytics queue. Groups of fewer than `minimum_group`
     | learners are suppressed: no figure is derived from them or shown.

@@ -11,6 +11,7 @@ use App\Support\Materials\MaterialParser;
 use App\Support\Materials\PdfTextExtractor;
 use App\Support\Materials\Sectionizer;
 use App\Support\Materials\TextNormalizer;
+use App\Support\Reviews\SchedulerRegistry;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Queue\Events\JobFailed;
@@ -21,7 +22,6 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use StudyLoop\Scheduler\Scheduler;
-use StudyLoop\Scheduler\Sm2;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -31,8 +31,12 @@ final class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(CurrentOrganization::class);
 
-        // SM-2 is the only algorithm today; FSRS would be bound here.
-        $this->app->bind(Scheduler::class, Sm2::class);
+        // STUDYLOOP_SCHEDULER picks the algorithm for cards reviewed for the
+        // first time; stored cards keep theirs (see SchedulerRegistry).
+        $this->app->bind(SchedulerRegistry::class, fn (): SchedulerRegistry => new SchedulerRegistry(
+            (string) config('studyloop.scheduler.algorithm'),
+        ));
+        $this->app->bind(Scheduler::class, fn ($app): Scheduler => $app->make(SchedulerRegistry::class)->default());
 
         $this->app->bind(ItemStatisticsCalculator::class, fn (): ItemStatisticsCalculator => new ItemStatisticsCalculator(
             max(2, (int) config('studyloop.analytics.minimum_group')),

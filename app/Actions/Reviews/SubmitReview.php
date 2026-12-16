@@ -12,10 +12,10 @@ use App\Models\User;
 use App\Support\Reviews\AnswerGrader;
 use App\Support\Reviews\CardSnapshot;
 use App\Support\Reviews\InvalidReviewResponse;
+use App\Support\Reviews\SchedulerRegistry;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 use StudyLoop\Scheduler\Review;
-use StudyLoop\Scheduler\Scheduler;
 use StudyLoop\Scheduler\StudyDay;
 
 /**
@@ -33,6 +33,9 @@ use StudyLoop\Scheduler\StudyDay;
  * - The study day comes from the server clock and the learner's timezone
  *   (04:00 boundary). If a timezone change would date the answer before
  *   the previous one, the previous study day is used instead.
+ * - Algorithm: a card's first answer uses the algorithm the feature flag
+ *   selects ({@see SchedulerRegistry}); later answers keep the algorithm
+ *   stored with the card.
  *
  * Callers authorize first (`CohortPolicy::review`).
  */
@@ -41,7 +44,7 @@ final class SubmitReview
     public const KEY_PATTERN = '/^[A-Za-z0-9_-]{16,64}$/';
 
     public function __construct(
-        private readonly Scheduler $scheduler,
+        private readonly SchedulerRegistry $schedulers,
         private readonly AnswerGrader $grader,
     ) {}
 
@@ -92,6 +95,9 @@ final class SubmitReview
                 throw new StaleReviewState($state->version);
             }
 
+            $scheduler = $state->version === 0
+                ? $this->schedulers->default()
+                : $this->schedulers->for($state->algorithm);
             $current = $state->toSchedulerState();
             $answeredAt = now()->utc();
             $timezone = $learner->timezone();
@@ -100,7 +106,7 @@ final class SubmitReview
                 $day = $current->lastReviewedOn;
             }
 
-            $next = $this->scheduler->review($current, new Review($graded->grade, $day));
+            $next = $scheduler->review($current, new Review($graded->grade, $day));
 
             $log = ReviewLog::query()->create([
                 'user_id' => $learner->id,
@@ -115,7 +121,7 @@ final class SubmitReview
                 'correct' => $graded->correct,
                 'grade' => $graded->grade->value,
                 'grading_rules' => AnswerGrader::RULES_VERSION,
-                'algorithm' => $this->scheduler->algorithm(),
+                'algorithm' => $scheduler->algorithm(),
                 'answered_at' => $answeredAt,
                 'timezone' => $timezone->getName(),
                 'study_day' => $day->toString(),
@@ -125,7 +131,7 @@ final class SubmitReview
 
             $state->fill([
                 ...ItemReviewState::columnsFor($next),
-                'algorithm' => $this->scheduler->algorithm(),
+                'algorithm' => $scheduler->algorithm(),
                 'version' => $state->version + 1,
             ])->save();
 
@@ -152,10 +158,12 @@ final class SubmitReview
     {
         $key = ['user_id' => $learner->id, 'cohort_id' => $cohort->id, 'item_id' => $itemId];
 
+        $scheduler = $this->schedulers->default();
+
         ItemReviewState::query()->insertOrIgnore([
             ...$key,
-            'algorithm' => $this->scheduler->algorithm(),
-            ...ItemReviewState::columnsFor($this->scheduler->replay([])),
+            'algorithm' => $scheduler->algorithm(),
+            ...ItemReviewState::columnsFor($scheduler->replay([])),
             'version' => 0,
             'created_at' => now(),
             'updated_at' => now(),

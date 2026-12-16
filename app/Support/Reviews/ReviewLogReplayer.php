@@ -7,26 +7,32 @@ namespace App\Support\Reviews;
 use App\Models\ItemReviewState;
 use App\Models\ReviewLog;
 use StudyLoop\Scheduler\ReviewState;
-use StudyLoop\Scheduler\Scheduler;
 
 /**
  * Rebuilds scheduling state from the append-only review logs. Stored
  * state must always equal this fold; {@see self::mismatches()} lists the
- * cards where it does not.
+ * cards where it does not. Each card is replayed with the algorithm stored
+ * with it, and every log of the card must name that algorithm.
  */
 final class ReviewLogReplayer
 {
-    public function __construct(private readonly Scheduler $scheduler) {}
+    public function __construct(private readonly SchedulerRegistry $schedulers) {}
 
-    public function rebuild(int $userId, int $cohortId, int $itemId): ReviewState
+    /**
+     * Replays a card's logs. Without an algorithm the one named by the
+     * card's first log is used (the feature flag's default when it has none).
+     */
+    public function rebuild(int $userId, int $cohortId, int $itemId, ?string $algorithm = null): ReviewState
     {
-        $reviews = ReviewLog::query()
+        $logs = ReviewLog::query()
             ->where(['user_id' => $userId, 'cohort_id' => $cohortId, 'item_id' => $itemId])
             ->orderBy('state_version')
-            ->get()
-            ->map(fn (ReviewLog $log) => $log->toSchedulerReview());
+            ->get();
 
-        return $this->scheduler->replay($reviews);
+        $algorithm ??= $logs->first()?->algorithm;
+        $scheduler = $algorithm === null ? $this->schedulers->default() : $this->schedulers->for($algorithm);
+
+        return $scheduler->replay($logs->map(fn (ReviewLog $log) => $log->toSchedulerReview()));
     }
 
     /**
@@ -45,15 +51,19 @@ final class ReviewLogReplayer
             ->get();
 
         foreach ($states as $state) {
-            $replayed = $this->rebuild($state->user_id, $state->cohort_id, $state->item_id);
+            $replayed = $this->rebuild($state->user_id, $state->cohort_id, $state->item_id, $state->algorithm);
             $stored = $state->toSchedulerState();
+            $otherAlgorithm = ReviewLog::query()
+                ->where(['user_id' => $state->user_id, 'cohort_id' => $state->cohort_id, 'item_id' => $state->item_id])
+                ->where('algorithm', '!=', $state->algorithm)
+                ->exists();
 
-            if (! $stored->equals($replayed) || $state->version !== $replayed->reviewCount) {
+            if ($otherAlgorithm || ! $stored->equals($replayed) || $state->version !== $replayed->reviewCount) {
                 $mismatches[] = [
                     'user_id' => $state->user_id,
                     'cohort_id' => $state->cohort_id,
                     'item_id' => $state->item_id,
-                    'stored' => [...$stored->toArray(), 'version' => $state->version],
+                    'stored' => [...$stored->toArray(), 'version' => $state->version, 'algorithm' => $state->algorithm],
                     'replayed' => $replayed->toArray(),
                 ];
             }

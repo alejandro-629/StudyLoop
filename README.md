@@ -2,7 +2,7 @@
 
 **Instructor-approved practice with spaced repetition.** StudyLoop turns an instructor's own course material into practice items that the instructor reviews and approves, then schedules reviews for each learner with a deterministic spaced-repetition algorithm.
 
-> **Status:** early development, following a 6-week roadmap (see below). The Laravel skeleton, local Docker stack, health check, organizations, courses and cohorts with role policies, invitation-only sign-up and role-aware navigation are in place, as are versioned course material with source sections, an item bank with an item editor, decks published as immutable versions, and learner review sessions with deterministic grading and an SM-2 scheduler ([scheduling math](docs/learning-science/scheduling-math.md)). AI item drafts with an instructor review workbench, "Why?" explanations quoted from the course material and learner disputes with a TA queue ([dispute flow](docs/disputes/dispute-flow.md)) are in place too, as is a staff analytics page with nightly item difficulty and discrimination and small-group suppression ([item statistics](docs/analytics/item-statistics.md)). The project uses only synthetic course material and is intended for adult learners (18+).
+> **Status:** early development, following a 6-week roadmap (see below). The Laravel skeleton, local Docker stack, health check, organizations, courses and cohorts with role policies, invitation-only sign-up and role-aware navigation are in place, as are versioned course material with source sections, an item bank with an item editor, decks published as immutable versions, and learner review sessions with deterministic grading and an SM-2 scheduler, with FSRS behind the `STUDYLOOP_SCHEDULER` flag ([scheduling math](docs/learning-science/scheduling-math.md)). AI item drafts with an instructor review workbench, "Why?" explanations quoted from the course material and learner disputes with a TA queue ([dispute flow](docs/disputes/dispute-flow.md)) are in place too, as is a staff analytics page with nightly item difficulty and discrimination and small-group suppression ([item statistics](docs/analytics/item-statistics.md)). The project uses only synthetic course material and is intended for adult learners (18+).
 
 ## The problem
 
@@ -33,7 +33,7 @@ Learners forget most course material within weeks, and writing good practice que
 - Suggested items anchored to source passages, with accept / edit / reject and reason codes
 - Immutable published deck versions
 - Daily review sessions with deterministic grading
-- SM-2 scheduler (FSRS behind the same interface as a stretch goal)
+- SM-2 scheduler, with FSRS behind a feature flag (cross-checked against the open-source py-fsrs)
 - "Why was I wrong?" explanations using only the linked passage
 - Learner disputes routed to a TA
 - Item analytics with small-group suppression

@@ -83,6 +83,7 @@ it('refuses each unsafe setting by code and key', function (array $settings, str
     'bucket missing' => [['filesystems.disks.s3.bucket' => null], 'object_storage_incomplete filesystems.disks.s3.bucket'],
     'local reverb secret' => [['broadcasting.connections.reverb.secret' => 'studyloop-local-secret'], 'default_reverb_credentials broadcasting.connections.reverb.secret'],
     'unknown ai provider' => [['studyloop.ai.provider' => 'openai'], 'unknown_ai_provider studyloop.ai.provider'],
+    'unknown scheduler' => [['studyloop.scheduler.algorithm' => 'anki'], 'unknown_scheduler studyloop.scheduler.algorithm'],
     'short demo password' => [['studyloop.demo_password' => 'demo-pass-123'], 'weak_demo_password studyloop.demo_password'],
 ]);
 
