@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Support\Analytics\ItemStatisticsCalculator;
+use App\Support\Analytics\ItemStatisticsReconciler;
 use App\Support\CurrentOrganization;
 use App\Support\Materials\MaterialParser;
 use App\Support\Materials\PdfTextExtractor;
@@ -34,6 +35,10 @@ final class AppServiceProvider extends ServiceProvider
         $this->app->bind(Scheduler::class, Sm2::class);
 
         $this->app->bind(ItemStatisticsCalculator::class, fn (): ItemStatisticsCalculator => new ItemStatisticsCalculator(
+            max(2, (int) config('studyloop.analytics.minimum_group')),
+        ));
+
+        $this->app->bind(ItemStatisticsReconciler::class, fn (): ItemStatisticsReconciler => new ItemStatisticsReconciler(
             max(2, (int) config('studyloop.analytics.minimum_group')),
         ));
 

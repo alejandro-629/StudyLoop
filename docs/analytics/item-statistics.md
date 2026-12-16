@@ -57,3 +57,21 @@ Item 1: 3 of 5 correct → difficulty 600 (60.0 %). Rest scores over items 2 and
 `php artisan analytics:rollup --queue` is scheduled daily at `STUDYLOOP_ANALYTICS_ROLLUP_AT` (UTC, default 02:30) and puts one `RollupCohortAnalytics` job per cohort on the `analytics` queue. The cut-off is the start of the minute the command ran, fixed when the job is dispatched, so a retried job computes the same rows. Each run replaces the cohort's rows in one transaction. Without `--queue` the command runs inline (`--cohort=<id>` for one cohort), which is handy after seeding demo reviews.
 
 Logs are read in id order in chunks of 5,000 with only the columns needed; memory grows with the number of learner × item-version pairs, not with the number of logs.
+
+## Reconciliation
+
+`php artisan analytics:verify [--cohort=<id>]` checks the stored rows against the review logs without going through the rollup's code: it recounts the logs answered before each cohort's `computed_through` with grouped SQL (a learner's first answer is their log with the lowest id) and lists every disagreement by code. It writes nothing and exits 1 when anything disagrees; rerun `analytics:rollup` for the cohorts it lists.
+
+| Code | Meaning |
+|---|---|
+| `mixed_cut_off` | rows of one cohort were computed through different times (a rollup replaces all of them at once) |
+| `missing_row` / `extra_row` | an item version answered before the cut-off has no row, or a row has no answers behind it |
+| `count_mismatch` (`learners`, `first_correct`, `reviews`, `reviews_correct`) | a stored counter differs from the recount |
+| `rules_version` | the row was computed under other definitions than the current `RULES_VERSION` |
+| `suppression_mismatch` | the row is hidden although its group reaches the minimum, or shown although it doesn't — also what you see after changing `STUDYLOOP_ANALYTICS_MINIMUM_GROUP` until the next rollup |
+| `figures_on_suppressed` | a hidden row carries a difficulty or discrimination |
+| `difficulty_mismatch` | the stored first-try share is not `first_correct ÷ learners` rounded half up |
+
+Discrimination is not recomputed by the check (it needs every learner's rest score); the calculator's unit tests and the worked example above cover it. Answers given after the cut-off never count as a disagreement — they belong to the next night's rollup.
+
+`tests/Feature/Analytics/AnalyticsReconciliationTest.php` covers each code, rollups with chunk sizes from 1 to 16 giving the same rows as the default, and the suppression boundary: with five learners per card, minimum group sizes 2, 4 and 5 show every card and 6 and 10 hide all of them with no figures. A card answered by enough learners whose rest score exists for fewer than the minimum is shown with its difficulty but no discrimination (`too_few_with_other_items`).

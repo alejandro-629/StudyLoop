@@ -20,9 +20,12 @@ use Illuminate\Support\Facades\DB;
  */
 final class ItemStatisticsRollup
 {
-    private const CHUNK = 5000;
+    public const CHUNK = 5000;
 
-    public function __construct(private readonly ItemStatisticsCalculator $calculator) {}
+    public function __construct(
+        private readonly ItemStatisticsCalculator $calculator,
+        private readonly int $chunk = self::CHUNK,
+    ) {}
 
     /**
      * @return int the number of item versions written
@@ -40,7 +43,7 @@ final class ItemStatisticsRollup
             ->where('cohort_id', $cohort->id)
             ->where('answered_at', '<', $through)
             ->select(['id', 'user_id', 'item_id', 'item_version', 'correct'])
-            ->lazyById(self::CHUNK)
+            ->lazyById($this->chunk)
             ->each(function (ReviewLog $log) use (&$first, &$counts): void {
                 $key = $log->item_id.':'.$log->item_version;
                 $counts[$key] ??= ['reviews' => 0, 'correct' => 0];

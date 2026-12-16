@@ -79,13 +79,19 @@ final class DueQueue
 
     /**
      * Answers the learner gave on the study day in this cohort.
+     *
+     * A half-open range rather than `whereDate`: wrapping the column in
+     * DATE() (MySQL) or strftime() (SQLite) stops the database from using
+     * the (user_id, cohort_id, study_day) index and turned this count into
+     * a scan of every log the learner ever wrote in the cohort.
      */
     public static function reviewedOn(User $learner, Cohort $cohort, StudyDay $day): int
     {
         return ReviewLog::query()
             ->where('user_id', $learner->id)
             ->where('cohort_id', $cohort->id)
-            ->whereDate('study_day', $day->toString())
+            ->where('study_day', '>=', $day->toString())
+            ->where('study_day', '<', $day->addDays(1)->toString())
             ->count();
     }
 }
