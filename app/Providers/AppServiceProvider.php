@@ -12,14 +12,17 @@ use App\Support\Materials\PdfTextExtractor;
 use App\Support\Materials\Sectionizer;
 use App\Support\Materials\TextNormalizer;
 use App\Support\Reviews\SchedulerRegistry;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use StudyLoop\Scheduler\Scheduler;
 
@@ -66,6 +69,25 @@ final class AppServiceProvider extends ServiceProvider
 
         $this->addQueueJobToLogContext();
         $this->trustLoadBalancer();
+        $this->defineRateLimits();
+    }
+
+    /**
+     * `throttle:livewire` on the Livewire update endpoint: a coarse cap per
+     * signed-in user (per address for guests) on every component action.
+     * Costly actions have their own, tighter limits (ActionThrottle).
+     */
+    private function defineRateLimits(): void
+    {
+        RateLimiter::for('livewire', function (Request $request): Limit {
+            $perMinute = (int) config('studyloop.security.rate_limits.livewire_requests_per_minute');
+            if ($perMinute <= 0) {
+                return Limit::none();
+            }
+            $user = $request->user();
+
+            return Limit::perMinute($perMinute)->by($user === null ? 'ip:'.$request->ip() : 'user:'.$user->getAuthIdentifier());
+        });
     }
 
     /**

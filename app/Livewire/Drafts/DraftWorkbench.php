@@ -22,6 +22,7 @@ use App\Models\User;
 use App\Support\Ai\TokenBudget;
 use App\Support\Drafts\DraftChannel;
 use App\Support\Materials\HighlightedText;
+use App\Support\Security\ActionThrottle;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -133,11 +134,18 @@ final class DraftWorkbench extends Component
         }
     }
 
-    public function requestDrafts(RequestItemDrafts $request): void
+    public function requestDrafts(RequestItemDrafts $request, ActionThrottle $throttle): void
     {
         Gate::authorize('manageItems', $this->course);
         $this->resetErrorBag();
         $this->notice = null;
+
+        $wait = $throttle->attempt('drafts', $this->user());
+        if ($wait !== null) {
+            $this->addError('budget', __('Too many drafting requests. Try again in :seconds seconds.', ['seconds' => $wait]));
+
+            return;
+        }
 
         $types = array_values(array_filter(array_map(ItemType::tryFrom(...), $this->types)));
         $sectionId = $this->section_id === null || $this->section_id === '' ? 0 : (int) $this->section_id;

@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * 1'
 
 permissions:
   contents: read
@@ -184,6 +186,55 @@ jobs:
 
       - name: Build
         run: npm run build
+
+  # Severity policy (docs/security/hardening.md): any Composer advisory and
+  # any HIGH/CRITICAL npm advisory or Dockerfile/Terraform misconfiguration
+  # fails the build. Runs on every push and weekly, so new advisories against
+  # unchanged code surface too.
+  dependencies:
+    name: Dependency and configuration scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TRIVY_VERSION: 0.77.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # No composer.lock is committed: resolve what a fresh install gets, then audit that.
+      - name: Resolve Composer packages
+        run: composer update --no-interaction --no-progress --no-install
+
+      - name: Composer audit
+        run: composer audit --locked --abandoned=report
+
+      - name: npm audit (HIGH and CRITICAL fail)
+        run: |
+          npm install --package-lock-only --no-audit --no-fund
+          npm audit --audit-level=high
+
+      - name: Install Trivy (checksum-verified release binary)
+        run: |
+          base="https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}"
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -sSfLO "$base/$archive"
+          curl -sSfLO "$base/trivy_${TRIVY_VERSION}_checksums.txt"
+          grep " ${archive}\$" "trivy_${TRIVY_VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "$archive" trivy
+          sudo mv trivy /usr/local/bin/trivy
+
+      - name: Dockerfile and Terraform misconfiguration (HIGH and CRITICAL fail)
+        run: trivy config --severity HIGH,CRITICAL --exit-code 1 --skip-dirs node_modules --skip-dirs vendor .
 
   staging-config:
     name: Staging infrastructure (Terraform)

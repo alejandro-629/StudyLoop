@@ -20,6 +20,12 @@ use App\Livewire\Items\ItemEditor;
 use App\Livewire\Jobs\CourseJobs;
 use App\Livewire\Reviews\ReviewSession;
 use Illuminate\Support\Facades\Route;
+use Livewire\Livewire;
+
+// Every Livewire action goes through this one endpoint; the `livewire`
+// limiter (AppServiceProvider) caps requests per user or address.
+Livewire::setUpdateRoute(fn (array $handle) => Route::post('/livewire/update', $handle)
+    ->middleware(['web', 'throttle:livewire']));
 
 Route::view('/', 'welcome')->name('home');
 

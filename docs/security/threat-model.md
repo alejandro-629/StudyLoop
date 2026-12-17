@@ -32,6 +32,10 @@ Scope: sign-in, the organization switcher, cohort membership and invitation link
 | T11 | Session fixation | The session id is regenerated on sign-in and invalidated on sign-out | not yet covered by a test |
 | T12 | Hidden links mistaken for protection | Navigation is built from the same policies, and the matrix test asserts both the hidden link and the 403 | `AccessMatrixTest` |
 | T13 | Listening to another course's draft activity over WebSockets (learner, other organization, guessed course id) | `/broadcasting/auth` admits a presence channel only through `CoursePolicy::viewItems`; messages carry ids and statuses, never material or draft text | `LiveDraftUpdatesTest` |
+| T14 | Script injected into a page (stored text, material, a dependency's markup) | Escaped Blade output; nonce-based CSP so only this origin's and nonce-tagged scripts run ([hardening](hardening.md)) | `HardeningTest`, `ContentSecurityPolicyTest` |
+| T15 | One account floods costly actions (AI drafts, explanations, disputes) or the Livewire endpoint | Per-user limits before anything is queued; 120 Livewire requests per minute; monthly token budget | `HardeningTest` |
+| T16 | Framing the app to trick clicks on decisions | `frame-ancestors 'none'` and `X-Frame-Options: DENY` | `HardeningTest` |
+| T17 | Shipping a package or image with a known vulnerability | Composer/npm audit and Trivy config scans in CI, image scan before push, severity policy | CI `dependencies` job, `staging-image.yml` |
 
 ## Accepted risks and open items
 

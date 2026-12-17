@@ -23,6 +23,28 @@ return [
     'trusted_proxies' => env('TRUSTED_PROXIES'),
 
     /*
+    | Browser and abuse protection (docs/security/hardening.md).
+    | `csp.mode` is `enforce` (default), `report-only` or `off`.
+    | `csp.connect_src` lists extra origins the page may open connections
+    | to, separated by spaces: the Reverb WebSocket origin when it is not
+    | this site's own origin (locally `ws://localhost:8080`). Rate limits
+    | are per signed-in user (per address for guests); 0 turns one off.
+    */
+    'security' => [
+        'csp' => [
+            'mode' => env('STUDYLOOP_CSP', 'enforce'),
+            'connect_src' => env('STUDYLOOP_CSP_CONNECT_SRC', ''),
+            'report_uri' => env('STUDYLOOP_CSP_REPORT_URI'),
+        ],
+        'rate_limits' => [
+            'livewire_requests_per_minute' => (int) env('STUDYLOOP_LIMIT_LIVEWIRE_PER_MINUTE', 120),
+            'draft_requests_per_minute' => (int) env('STUDYLOOP_LIMIT_DRAFT_REQUESTS_PER_MINUTE', 5),
+            'explanations_per_minute' => (int) env('STUDYLOOP_LIMIT_EXPLANATIONS_PER_MINUTE', 10),
+            'disputes_per_hour' => (int) env('STUDYLOOP_LIMIT_DISPUTES_PER_HOUR', 20),
+        ],
+    ],
+
+    /*
     | Course material uploads. Files are stored content-addressed on the
     | given disk; parsing runs on the queue. Limits apply before anything is
     | stored (size, extension and detected MIME type) and again after

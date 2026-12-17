@@ -84,6 +84,12 @@ it('refuses each unsafe setting by code and key', function (array $settings, str
     'local reverb secret' => [['broadcasting.connections.reverb.secret' => 'studyloop-local-secret'], 'default_reverb_credentials broadcasting.connections.reverb.secret'],
     'unknown ai provider' => [['studyloop.ai.provider' => 'openai'], 'unknown_ai_provider studyloop.ai.provider'],
     'unknown scheduler' => [['studyloop.scheduler.algorithm' => 'anki'], 'unknown_scheduler studyloop.scheduler.algorithm'],
+    'csp report only' => [['studyloop.security.csp.mode' => 'report-only'], 'csp_not_enforced studyloop.security.csp.mode'],
+    'csp off' => [['studyloop.security.csp.mode' => 'off'], 'csp_not_enforced studyloop.security.csp.mode'],
+    'wildcard connect source' => [['studyloop.security.csp.connect_src' => '*'], 'invalid_csp_source studyloop.security.csp.connect_src'],
+    'directive smuggled into connect source' => [['studyloop.security.csp.connect_src' => "wss://a.example; script-src 'unsafe-inline'"], 'invalid_csp_source studyloop.security.csp.connect_src'],
+    'plain http report uri' => [['studyloop.security.csp.report_uri' => 'http://reports.example.org/csp'], 'invalid_csp_report_uri studyloop.security.csp.report_uri'],
+    'livewire limit off' => [['studyloop.security.rate_limits.livewire_requests_per_minute' => 0], 'rate_limit_disabled studyloop.security.rate_limits.livewire_requests_per_minute'],
     'short demo password' => [['studyloop.demo_password' => 'demo-pass-123'], 'weak_demo_password studyloop.demo_password'],
 ]);
 
