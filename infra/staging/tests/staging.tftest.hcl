@@ -208,3 +208,65 @@ run "alerts_mail_the_given_addresses" {
     error_message = "every app alert must go to alert_emails."
   }
 }
+
+run "staging_is_not_a_public_demo_by_default" {
+  command = plan
+
+  assert {
+    condition     = length(digitalocean_app.studyloop.spec[0].job) == 1
+    error_message = "without public_demo only the pre-deploy job runs."
+  }
+
+  assert {
+    condition = alltrue([
+      for e in digitalocean_app.studyloop.spec[0].env :
+      contains(["STUDYLOOP_PUBLIC_DEMO=false", "STUDYLOOP_RELEASE=${var.image_tag}"], "${e.key}=${e.value}")
+      if contains(["STUDYLOOP_PUBLIC_DEMO", "STUDYLOOP_RELEASE"], e.key)
+    ])
+    error_message = "staging must report its image SHA and stay out of public demo mode."
+  }
+}
+
+run "public_demo_seeds_after_deploy_and_resets_nightly" {
+  command = plan
+
+  variables {
+    public_demo   = true
+    demo_reset_at = "03:15"
+  }
+
+  assert {
+    condition     = [for j in digitalocean_app.studyloop.spec[0].job : "${j.kind}:${j.name}:${j.run_command}"] == ["PRE_DEPLOY:predeploy:studyloop predeploy", "POST_DEPLOY:seed-demo:studyloop seed"]
+    error_message = "the public demo must migrate before and seed after each deploy."
+  }
+
+  assert {
+    condition     = digitalocean_app.studyloop.spec[0].job[1].image[0].tag == var.image_tag
+    error_message = "the seed job must run the deployed image."
+  }
+
+  assert {
+    condition = alltrue([
+      for e in digitalocean_app.studyloop.spec[0].env :
+      contains(["STUDYLOOP_PUBLIC_DEMO=true", "STUDYLOOP_DEMO_RESET_AT=03:15", "AI_PROVIDER=mock"], "${e.key}=${e.value}")
+      if contains(["STUDYLOOP_PUBLIC_DEMO", "STUDYLOOP_DEMO_RESET_AT", "AI_PROVIDER"], e.key)
+    ])
+    error_message = "the public demo must turn demo mode on with the reset time and keep the mock model."
+  }
+
+  assert {
+    condition     = output.demo_smoke_command == "python3 -B scripts/demo_smoke.py https://staging.studyloop.example.org --expect-release ${var.image_tag}"
+    error_message = "the smoke command must check the deployed SHA."
+  }
+}
+
+run "refuses_a_bad_reset_time" {
+  command = plan
+
+  variables {
+    public_demo   = true
+    demo_reset_at = "4:00"
+  }
+
+  expect_failures = [var.demo_reset_at]
+}

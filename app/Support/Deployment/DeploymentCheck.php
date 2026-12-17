@@ -90,6 +90,8 @@ final class DeploymentCheck
             $issues[] = new DeploymentIssue('weak_demo_password', 'studyloop.demo_password');
         }
 
+        array_push($issues, ...$this->publicDemoIssues($demoPassword));
+
         return $issues;
     }
 
@@ -228,6 +230,36 @@ final class DeploymentCheck
 
         if ((int) $this->config->get('studyloop.security.rate_limits.livewire_requests_per_minute') <= 0) {
             $issues[] = new DeploymentIssue('rate_limit_disabled', 'studyloop.security.rate_limits.livewire_requests_per_minute');
+        }
+
+        return $issues;
+    }
+
+    /**
+     * The public demo publishes its demo password and is reset every night,
+     * so it needs a password set (not generated into the log) and the mock
+     * model: anyone may type into it.
+     *
+     * @return list<DeploymentIssue>
+     */
+    private function publicDemoIssues(string $demoPassword): array
+    {
+        if ($this->config->get('studyloop.demo.public') !== true) {
+            return [];
+        }
+
+        $issues = [];
+
+        if ($demoPassword === '') {
+            $issues[] = new DeploymentIssue('missing_demo_password', 'studyloop.demo_password');
+        }
+
+        if ($this->config->get('studyloop.ai.provider') !== 'mock') {
+            $issues[] = new DeploymentIssue('demo_model_not_mock', 'studyloop.ai.provider');
+        }
+
+        if (preg_match('/\A([01]\d|2[0-3]):[0-5]\d\z/', $this->string('studyloop.demo.reset_at')) !== 1) {
+            $issues[] = new DeploymentIssue('invalid_demo_reset_time', 'studyloop.demo.reset_at');
         }
 
         return $issues;

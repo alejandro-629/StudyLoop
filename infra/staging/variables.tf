@@ -126,3 +126,20 @@ variable "alert_emails" {
   type        = list(string)
   default     = []
 }
+
+variable "public_demo" {
+  description = "Run this app as the public demo: the demo password is published, the demo is seeded after each deploy and reset every night. Only with the mock model."
+  type        = bool
+  default     = false
+}
+
+variable "demo_reset_at" {
+  description = "UTC time (HH:MM) of the nightly demo reset when public_demo is on."
+  type        = string
+  default     = "04:00"
+
+  validation {
+    condition     = can(regex("^([01][0-9]|2[0-3]):[0-5][0-9]$", var.demo_reset_at))
+    error_message = "demo_reset_at must be HH:MM in 24-hour UTC."
+  }
+}

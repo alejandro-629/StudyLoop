@@ -16,6 +16,23 @@ return [
     'demo_password' => env('DEMO_PASSWORD'),
 
     /*
+    | Release reported by /health: the version from the VERSION file and the
+    | commit the image was built from (set by the deployment).
+    */
+    'version' => env('STUDYLOOP_VERSION') ?: (is_file(base_path('VERSION')) ? trim((string) file_get_contents(base_path('VERSION'))) : 'dev'),
+    'release' => env('STUDYLOOP_RELEASE', ''),
+
+    /*
+    | Public demo (docs/operations/public-demo.md). When `public` is on, the
+    | demo is reset to its seeded state every day at `reset_at` (UTC) and
+    | deploy:check requires a strong DEMO_PASSWORD and the mock model.
+    */
+    'demo' => [
+        'public' => (bool) env('STUDYLOOP_PUBLIC_DEMO', false),
+        'reset_at' => env('STUDYLOOP_DEMO_RESET_AT', '04:00'),
+    ],
+
+    /*
     | Load balancers whose X-Forwarded-* headers are trusted: a comma-separated
     | list of addresses/CIDR ranges, or `*` when the platform gives no fixed
     | range (App Platform). Empty trusts nobody, which is right locally.

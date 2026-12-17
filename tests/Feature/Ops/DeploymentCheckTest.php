@@ -93,6 +93,27 @@ it('refuses each unsafe setting by code and key', function (array $settings, str
     'short demo password' => [['studyloop.demo_password' => 'demo-pass-123'], 'weak_demo_password studyloop.demo_password'],
 ]);
 
+it('accepts the public demo with a demo password and the mock model', function (): void {
+    stagingConfig();
+    config(['studyloop.demo.public' => true, 'studyloop.demo.reset_at' => '04:00']);
+
+    expect(issueCodes())->toBe([]);
+});
+
+it('refuses public demo settings by code and key', function (array $settings, string $expected): void {
+    stagingConfig();
+    config(['studyloop.demo.public' => true, 'studyloop.demo.reset_at' => '04:00']);
+    config($settings);
+
+    expect(issueCodes())->toBe([$expected]);
+})->with([
+    'no demo password' => [['studyloop.demo_password' => null], 'missing_demo_password studyloop.demo_password'],
+    'hosted model' => [['studyloop.ai.provider' => 'hosted'], 'demo_model_not_mock studyloop.ai.provider'],
+    'local model' => [['studyloop.ai.provider' => 'local'], 'demo_model_not_mock studyloop.ai.provider'],
+    'reset time without minutes' => [['studyloop.demo.reset_at' => '4'], 'invalid_demo_reset_time studyloop.demo.reset_at'],
+    'reset time out of range' => [['studyloop.demo.reset_at' => '24:00'], 'invalid_demo_reset_time studyloop.demo.reset_at'],
+]);
+
 it('accepts encrypted Redis given as a tls host or scheme', function (): void {
     stagingConfig();
     config([

@@ -6,6 +6,7 @@ use App\Jobs\RollupCohortAnalytics;
 use App\Models\Cohort;
 use App\Support\Analytics\ItemStatisticsReconciler;
 use App\Support\Analytics\ItemStatisticsRollup;
+use App\Support\Demo\DemoReset;
 use App\Support\Deployment\DeploymentCheck;
 use App\Support\Reviews\DueQueueLoadTest;
 use App\Support\Reviews\ReviewLogReplayer;
@@ -18,6 +19,14 @@ Schedule::command('analytics:rollup --queue')
     ->dailyAt((string) config('studyloop.analytics.rollup_at'))
     ->timezone('UTC')
     ->onOneServer();
+
+// The public demo goes back to its seeded state every day.
+if (config('studyloop.demo.public') === true) {
+    Schedule::command('demo:reset --yes')
+        ->dailyAt((string) config('studyloop.demo.reset_at'))
+        ->timezone('UTC')
+        ->onOneServer();
+}
 
 // Rebuilds item statistics (difficulty, discrimination) from review logs
 // answered before the start of the current minute. With --queue one job
@@ -169,3 +178,24 @@ Artisan::command('deploy:check {--strict : Fail in any environment}', function (
 
     return 1;
 })->purpose('Refuse unsafe staging/production configuration before migrating');
+
+// Drops every table and seeds the synthetic demo again. Only locally or on
+// the public demo, never in production, and never while the database holds
+// an organization the demo seeders don't create. Refusals are printed by
+// code before anything is deleted; exit 2 when refused.
+Artisan::command('demo:reset {--yes : Confirm that every table is dropped}', function (DemoReset $reset): int {
+    $refusals = $reset->refusals((bool) $this->option('yes'));
+
+    if ($refusals !== []) {
+        foreach ($refusals as $code) {
+            $this->error("refused: {$code}");
+        }
+
+        return 2;
+    }
+
+    $reset->run(fn (string $line) => $this->line($line));
+    $this->info(sprintf('Demo reset to its seeded state (%s).', config('studyloop.version')));
+
+    return 0;
+})->purpose('Reset the synthetic demo to its seeded state');

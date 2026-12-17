@@ -236,6 +236,23 @@ jobs:
       - name: Dockerfile and Terraform misconfiguration (HIGH and CRITICAL fail)
         run: trivy config --severity HIGH,CRITICAL --exit-code 1 --skip-dirs node_modules --skip-dirs vendor .
 
+  release-tools:
+    name: Release scripts (changelog, demo smoke)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ruff
+        run: pipx run ruff==0.17.6 check --isolated --select E,F,W,I,B --line-length 100 scripts
+
+      - name: Unit tests
+        run: python -B -m unittest discover -s scripts/tests
+
   staging-config:
     name: Staging infrastructure (Terraform)
     runs-on: ubuntu-latest

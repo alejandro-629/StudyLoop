@@ -41,6 +41,9 @@ final class HealthController extends Controller
             'status' => $healthy ? 'ok' : 'degraded',
             'checks' => $checks,
             'queue' => config('queue.default'),
+            'version' => config('studyloop.version'),
+            'release' => config('studyloop.release'),
+            'public_demo' => config('studyloop.demo.public') === true,
         ], $healthy ? 200 : 503);
     }
 
