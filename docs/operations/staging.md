@@ -40,7 +40,15 @@ Settings are in `local.plain_env` / `local.secret_env` of `infra/staging/main.tf
 | `object_storage_incomplete` | the S3 disk lacks a bucket, key or secret |
 | `default_reverb_credentials` | broadcasting is on and a Reverb id/key/secret is empty or a `.env.example` value |
 | `unknown_ai_provider` | `AI_PROVIDER` is not `mock`, `hosted` or `local` |
+| `unknown_scheduler` | `STUDYLOOP_SCHEDULER` is not `sm2` or `fsrs` |
+| `csp_not_enforced` | `STUDYLOOP_CSP` is not `enforce` |
+| `invalid_csp_source` | `STUDYLOOP_CSP_CONNECT_SRC` holds something other than http(s)/ws(s) origins |
+| `invalid_csp_report_uri` | `STUDYLOOP_CSP_REPORT_URI` is set and not an `https://` URL |
+| `rate_limit_disabled` | `STUDYLOOP_LIMIT_LIVEWIRE_PER_MINUTE` is 0 |
 | `weak_demo_password` | `DEMO_PASSWORD` is set and shorter than 16 characters |
+| `missing_demo_password` | `STUDYLOOP_PUBLIC_DEMO` is on and `DEMO_PASSWORD` is empty |
+| `demo_model_not_mock` | `STUDYLOOP_PUBLIC_DEMO` is on and `AI_PROVIDER` is not `mock` |
+| `invalid_demo_reset_time` | `STUDYLOOP_PUBLIC_DEMO` is on and `STUDYLOOP_DEMO_RESET_AT` is not `HH:MM` |
 
 `tests/Feature/Ops/DeploymentCheckTest.php` covers each code and the exit codes.
 
@@ -131,6 +139,8 @@ php artisan up
 The demo accounts get `DEMO_PASSWORD` again (`terraform output -raw demo_password`). Uploaded files stay in the bucket under `materials/<course>/<sha256>.<ext>`; they are content-addressed, so the reseeded courses reuse identical files and others are simply unreferenced. To empty the bucket too, delete the `materials/` prefix with any S3 client using the material key — never the whole bucket, which Terraform owns.
 
 The image's `seed` role (`studyloop seed`) refuses to run when `APP_ENV=production`.
+
+On the public demo (`public_demo = true`) the scheduler does this every night with `php artisan demo:reset --yes`; see [public-demo.md](public-demo.md).
 
 ## Tearing down
 

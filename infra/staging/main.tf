@@ -57,6 +57,9 @@ locals {
     AI_PROVIDER                         = var.ai_provider
     AI_MONTHLY_TOKEN_BUDGET             = tostring(var.ai_monthly_token_budget)
     STUDYLOOP_QUEUE_STALE_AFTER_MINUTES = "10"
+    STUDYLOOP_RELEASE                   = var.image_tag
+    STUDYLOOP_PUBLIC_DEMO               = tostring(var.public_demo)
+    STUDYLOOP_DEMO_RESET_AT             = var.demo_reset_at
   }
 
   secret_env = {
@@ -270,6 +273,28 @@ resource "digitalocean_app" "studyloop" {
         repository           = local.image.repository
         tag                  = local.image.tag
         registry_credentials = local.image.registry_credentials
+      }
+    }
+
+    # Public demo only: seed the demo accounts and material after each
+    # deploy (the seeder only adds what is missing). The scheduler resets
+    # the demo every night at var.demo_reset_at (php artisan demo:reset).
+    dynamic "job" {
+      for_each = var.public_demo ? [1] : []
+      content {
+        name               = "seed-demo"
+        kind               = "POST_DEPLOY"
+        run_command        = "studyloop seed"
+        instance_size_slug = var.instance_size
+        instance_count     = 1
+
+        image {
+          registry_type        = local.image.registry_type
+          registry             = local.image.registry
+          repository           = local.image.repository
+          tag                  = local.image.tag
+          registry_credentials = local.image.registry_credentials
+        }
       }
     }
 

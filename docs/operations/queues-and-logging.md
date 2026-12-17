@@ -8,7 +8,7 @@ How background work is split across queues, how failed jobs are retried and show
 |---|---|---|---|---|
 | `parsing` | `ParseMaterialVersion` (upload → normalized text and sections) | `supervisor-parsing` | 1 / 1 / 3 | 150 s |
 | `ai` | `DraftItemsForSection` (one model call per run) | `supervisor-ai` | 1 / 1 / 2 | 270 s |
-| `analytics` (+ `default`) | nothing yet; reserved for the analytics reports | `supervisor-analytics` | 1 / 1 / 1 | 270 s |
+| `analytics` (+ `default`) | `RollupCohortAnalytics` (nightly item statistics, one job per cohort) | `supervisor-analytics` | 1 / 1 / 1 | 270 s |
 
 Each queue has its own supervisor so a slow or unreachable model never delays parsing of a freshly uploaded file. The `ai` supervisor stays small on purpose: every call spends the organization's monthly token budget (`AI_MONTHLY_TOKEN_BUDGET`). Queue names come from `STUDYLOOP_QUEUE_PARSING`, `STUDYLOOP_QUEUE_AI` and `STUDYLOOP_QUEUE_ANALYTICS`; the jobs and Horizon read the same variables. Horizon's `waits` raise a long-wait notification after 120 s (`parsing`), 300 s (`ai`) and 600 s (`analytics`, `default`).
 
@@ -20,6 +20,7 @@ Retries are declared on each job class; the supervisor values only apply to jobs
 |---|---|---|---|---|
 | `ParseMaterialVersion` | 3 | 10 s, 60 s | 120 s | the version is marked `failed` with `parser_error`; expected problems (bad encoding, no text, too many pages, …) fail at once with their own reason and are not retried |
 | `DraftItemsForSection` | 3 | 10 s, 60 s | 240 s | the run fails as `model_unavailable` and instructors write items by hand; invalid model output, a changed section and an exhausted budget fail at once and are not retried |
+| `RollupCohortAnalytics` | 3 | 60 s, 300 s | 240 s | the cohort keeps the previous night's statistics; the next nightly run rebuilds them (the cut-off is fixed at dispatch, so a retry computes the same rows) |
 
 Timeouts are ordered so that a job is never run twice at the same time:
 

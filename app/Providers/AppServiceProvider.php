@@ -4,22 +4,27 @@ declare(strict_types=1);
 
 namespace App\Providers;
 
+use App\Support\Analytics\ItemStatisticsCalculator;
+use App\Support\Analytics\ItemStatisticsReconciler;
 use App\Support\CurrentOrganization;
 use App\Support\Materials\MaterialParser;
 use App\Support\Materials\PdfTextExtractor;
 use App\Support\Materials\Sectionizer;
 use App\Support\Materials\TextNormalizer;
+use App\Support\Reviews\SchedulerRegistry;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Middleware\TrustProxies;
+use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobFailed;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Support\Facades\Context;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use StudyLoop\Scheduler\Scheduler;
-use StudyLoop\Scheduler\Sm2;
 
 final class AppServiceProvider extends ServiceProvider
 {
@@ -29,8 +34,20 @@ final class AppServiceProvider extends ServiceProvider
     {
         $this->app->scoped(CurrentOrganization::class);
 
-        // SM-2 is the only algorithm today; FSRS would be bound here.
-        $this->app->bind(Scheduler::class, Sm2::class);
+        // STUDYLOOP_SCHEDULER picks the algorithm for cards reviewed for the
+        // first time; stored cards keep theirs (see SchedulerRegistry).
+        $this->app->bind(SchedulerRegistry::class, fn (): SchedulerRegistry => new SchedulerRegistry(
+            (string) config('studyloop.scheduler.algorithm'),
+        ));
+        $this->app->bind(Scheduler::class, fn ($app): Scheduler => $app->make(SchedulerRegistry::class)->default());
+
+        $this->app->bind(ItemStatisticsCalculator::class, fn (): ItemStatisticsCalculator => new ItemStatisticsCalculator(
+            max(2, (int) config('studyloop.analytics.minimum_group')),
+        ));
+
+        $this->app->bind(ItemStatisticsReconciler::class, fn (): ItemStatisticsReconciler => new ItemStatisticsReconciler(
+            max(2, (int) config('studyloop.analytics.minimum_group')),
+        ));
 
         $this->app->bind(MaterialParser::class, fn (): MaterialParser => new MaterialParser(
             new TextNormalizer,
@@ -52,6 +69,25 @@ final class AppServiceProvider extends ServiceProvider
 
         $this->addQueueJobToLogContext();
         $this->trustLoadBalancer();
+        $this->defineRateLimits();
+    }
+
+    /**
+     * `throttle:livewire` on the Livewire update endpoint: a coarse cap per
+     * signed-in user (per address for guests) on every component action.
+     * Costly actions have their own, tighter limits (ActionThrottle).
+     */
+    private function defineRateLimits(): void
+    {
+        RateLimiter::for('livewire', function (Request $request): Limit {
+            $perMinute = (int) config('studyloop.security.rate_limits.livewire_requests_per_minute');
+            if ($perMinute <= 0) {
+                return Limit::none();
+            }
+            $user = $request->user();
+
+            return Limit::perMinute($perMinute)->by($user === null ? 'ip:'.$request->ip() : 'user:'.$user->getAuthIdentifier());
+        });
     }
 
     /**

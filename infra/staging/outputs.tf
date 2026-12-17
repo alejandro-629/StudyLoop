@@ -37,3 +37,8 @@ output "demo_password" {
   value       = random_password.demo.result
   sensitive   = true
 }
+
+output "demo_smoke_command" {
+  description = "Outside-in check of the deployed demo (scripts/demo_smoke.py); export DEMO_SMOKE_PASSWORD=$(terraform output -raw demo_password) first."
+  value       = "python3 -B scripts/demo_smoke.py ${local.app_url} --expect-release ${var.image_tag}"
+}

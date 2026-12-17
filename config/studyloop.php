@@ -16,11 +16,50 @@ return [
     'demo_password' => env('DEMO_PASSWORD'),
 
     /*
+    | Release reported by /health: the version from the VERSION file and the
+    | commit the image was built from (set by the deployment).
+    */
+    'version' => env('STUDYLOOP_VERSION') ?: (is_file(base_path('VERSION')) ? trim((string) file_get_contents(base_path('VERSION'))) : 'dev'),
+    'release' => env('STUDYLOOP_RELEASE', ''),
+
+    /*
+    | Public demo (docs/operations/public-demo.md). When `public` is on, the
+    | demo is reset to its seeded state every day at `reset_at` (UTC) and
+    | deploy:check requires a strong DEMO_PASSWORD and the mock model.
+    */
+    'demo' => [
+        'public' => (bool) env('STUDYLOOP_PUBLIC_DEMO', false),
+        'reset_at' => env('STUDYLOOP_DEMO_RESET_AT', '04:00'),
+    ],
+
+    /*
     | Load balancers whose X-Forwarded-* headers are trusted: a comma-separated
     | list of addresses/CIDR ranges, or `*` when the platform gives no fixed
     | range (App Platform). Empty trusts nobody, which is right locally.
     */
     'trusted_proxies' => env('TRUSTED_PROXIES'),
+
+    /*
+    | Browser and abuse protection (docs/security/hardening.md).
+    | `csp.mode` is `enforce` (default), `report-only` or `off`.
+    | `csp.connect_src` lists extra origins the page may open connections
+    | to, separated by spaces: the Reverb WebSocket origin when it is not
+    | this site's own origin (locally `ws://localhost:8080`). Rate limits
+    | are per signed-in user (per address for guests); 0 turns one off.
+    */
+    'security' => [
+        'csp' => [
+            'mode' => env('STUDYLOOP_CSP', 'enforce'),
+            'connect_src' => env('STUDYLOOP_CSP_CONNECT_SRC', ''),
+            'report_uri' => env('STUDYLOOP_CSP_REPORT_URI'),
+        ],
+        'rate_limits' => [
+            'livewire_requests_per_minute' => (int) env('STUDYLOOP_LIMIT_LIVEWIRE_PER_MINUTE', 120),
+            'draft_requests_per_minute' => (int) env('STUDYLOOP_LIMIT_DRAFT_REQUESTS_PER_MINUTE', 5),
+            'explanations_per_minute' => (int) env('STUDYLOOP_LIMIT_EXPLANATIONS_PER_MINUTE', 10),
+            'disputes_per_hour' => (int) env('STUDYLOOP_LIMIT_DISPUTES_PER_HOUR', 20),
+        ],
+    ],
 
     /*
     | Course material uploads. Files are stored content-addressed on the
@@ -40,6 +79,26 @@ return [
         'ai' => env('STUDYLOOP_QUEUE_AI', 'ai'),
         'analytics' => env('STUDYLOOP_QUEUE_ANALYTICS', 'analytics'),
         'stale_after_minutes' => (int) env('STUDYLOOP_QUEUE_STALE_AFTER_MINUTES', 10),
+    ],
+
+    /*
+    | Spaced-repetition algorithm for cards a learner reviews for the first
+    | time: `sm2` (default) or `fsrs` (FSRS-6, default parameters, desired
+    | retention 0.9). Cards keep the algorithm they started with, so the flag
+    | can be turned on and off without changing anyone's existing schedule.
+    */
+    'scheduler' => [
+        'algorithm' => env('STUDYLOOP_SCHEDULER', 'sm2'),
+    ],
+
+    /*
+    | Cohort analytics. Item statistics are rebuilt nightly at `rollup_at`
+    | (UTC) on the analytics queue. Groups of fewer than `minimum_group`
+    | learners are suppressed: no figure is derived from them or shown.
+    */
+    'analytics' => [
+        'minimum_group' => max(2, (int) env('STUDYLOOP_ANALYTICS_MINIMUM_GROUP', 5)),
+        'rollup_at' => env('STUDYLOOP_ANALYTICS_ROLLUP_AT', '02:30'),
     ],
 
     'materials' => [

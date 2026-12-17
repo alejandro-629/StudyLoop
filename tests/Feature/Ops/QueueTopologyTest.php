@@ -6,6 +6,7 @@ use App\Actions\Materials\UploadMaterialVersion;
 use App\Enums\MaterialFormat;
 use App\Jobs\DraftItemsForSection;
 use App\Jobs\ParseMaterialVersion;
+use App\Jobs\RollupCohortAnalytics;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Queue;
@@ -38,7 +39,8 @@ it('sends material parsing to the parsing queue', function (): void {
 
 it('sends AI drafting to the ai queue', function (): void {
     expect((new DraftItemsForSection(1))->queue)->toBe('ai')
-        ->and((new ParseMaterialVersion(1))->queue)->toBe('parsing');
+        ->and((new ParseMaterialVersion(1))->queue)->toBe('parsing')
+        ->and((new RollupCohortAnalytics(1, '2026-12-16T00:00:00+00:00'))->queue)->toBe('analytics');
 });
 
 it('follows renamed queues from the environment config', function (): void {
@@ -67,6 +69,7 @@ it('keeps job timeouts below supervisor timeouts and both below retry_after', fu
     $jobs = [
         'parsing' => new ParseMaterialVersion(1),
         'ai' => new DraftItemsForSection(1),
+        'analytics' => new RollupCohortAnalytics(1, '2026-12-16T00:00:00+00:00'),
     ];
 
     foreach ($jobs as $queue => $job) {

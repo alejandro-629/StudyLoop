@@ -83,7 +83,35 @@ it('refuses each unsafe setting by code and key', function (array $settings, str
     'bucket missing' => [['filesystems.disks.s3.bucket' => null], 'object_storage_incomplete filesystems.disks.s3.bucket'],
     'local reverb secret' => [['broadcasting.connections.reverb.secret' => 'studyloop-local-secret'], 'default_reverb_credentials broadcasting.connections.reverb.secret'],
     'unknown ai provider' => [['studyloop.ai.provider' => 'openai'], 'unknown_ai_provider studyloop.ai.provider'],
+    'unknown scheduler' => [['studyloop.scheduler.algorithm' => 'anki'], 'unknown_scheduler studyloop.scheduler.algorithm'],
+    'csp report only' => [['studyloop.security.csp.mode' => 'report-only'], 'csp_not_enforced studyloop.security.csp.mode'],
+    'csp off' => [['studyloop.security.csp.mode' => 'off'], 'csp_not_enforced studyloop.security.csp.mode'],
+    'wildcard connect source' => [['studyloop.security.csp.connect_src' => '*'], 'invalid_csp_source studyloop.security.csp.connect_src'],
+    'directive smuggled into connect source' => [['studyloop.security.csp.connect_src' => "wss://a.example; script-src 'unsafe-inline'"], 'invalid_csp_source studyloop.security.csp.connect_src'],
+    'plain http report uri' => [['studyloop.security.csp.report_uri' => 'http://reports.example.org/csp'], 'invalid_csp_report_uri studyloop.security.csp.report_uri'],
+    'livewire limit off' => [['studyloop.security.rate_limits.livewire_requests_per_minute' => 0], 'rate_limit_disabled studyloop.security.rate_limits.livewire_requests_per_minute'],
     'short demo password' => [['studyloop.demo_password' => 'demo-pass-123'], 'weak_demo_password studyloop.demo_password'],
+]);
+
+it('accepts the public demo with a demo password and the mock model', function (): void {
+    stagingConfig();
+    config(['studyloop.demo.public' => true, 'studyloop.demo.reset_at' => '04:00']);
+
+    expect(issueCodes())->toBe([]);
+});
+
+it('refuses public demo settings by code and key', function (array $settings, string $expected): void {
+    stagingConfig();
+    config(['studyloop.demo.public' => true, 'studyloop.demo.reset_at' => '04:00']);
+    config($settings);
+
+    expect(issueCodes())->toBe([$expected]);
+})->with([
+    'no demo password' => [['studyloop.demo_password' => null], 'missing_demo_password studyloop.demo_password'],
+    'hosted model' => [['studyloop.ai.provider' => 'hosted'], 'demo_model_not_mock studyloop.ai.provider'],
+    'local model' => [['studyloop.ai.provider' => 'local'], 'demo_model_not_mock studyloop.ai.provider'],
+    'reset time without minutes' => [['studyloop.demo.reset_at' => '4'], 'invalid_demo_reset_time studyloop.demo.reset_at'],
+    'reset time out of range' => [['studyloop.demo.reset_at' => '24:00'], 'invalid_demo_reset_time studyloop.demo.reset_at'],
 ]);
 
 it('accepts encrypted Redis given as a tls host or scheme', function (): void {

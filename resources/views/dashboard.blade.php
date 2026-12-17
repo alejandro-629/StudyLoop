@@ -35,6 +35,9 @@
                             @can('resolveDisputes', $cohort)
                                 <a href="{{ route('disputes.index', $cohort) }}" class="text-sm font-medium hover:underline">{{ __('Disputes') }}</a>
                             @endcan
+                            @can('viewAnalytics', $cohort)
+                                <a href="{{ route('analytics.index', $cohort) }}" class="text-sm font-medium hover:underline">{{ __('Analytics') }}</a>
+                            @endcan
                             @can('manageInvitations', $cohort)
                                 <a href="{{ route('cohorts.invitations.index', $cohort) }}" class="text-sm font-medium hover:underline">{{ __('Invitations') }}</a>
                             @endcan

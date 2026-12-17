@@ -4,7 +4,10 @@ declare(strict_types=1);
 
 namespace App\Support\Deployment;
 
+use App\Support\Reviews\SchedulerRegistry;
+use App\Support\Security\ContentSecurityPolicy;
 use Illuminate\Contracts\Config\Repository;
+use InvalidArgumentException;
 use PDO;
 
 /**
@@ -75,11 +78,19 @@ final class DeploymentCheck
             $issues[] = new DeploymentIssue('unknown_ai_provider', 'studyloop.ai.provider');
         }
 
+        if (! in_array($this->config->get('studyloop.scheduler.algorithm'), SchedulerRegistry::ALGORITHMS, true)) {
+            $issues[] = new DeploymentIssue('unknown_scheduler', 'studyloop.scheduler.algorithm');
+        }
+
+        array_push($issues, ...$this->securityIssues());
+
         $demoPassword = $this->string('studyloop.demo_password');
 
         if ($demoPassword !== '' && mb_strlen($demoPassword) < self::MIN_DEMO_PASSWORD_LENGTH) {
             $issues[] = new DeploymentIssue('weak_demo_password', 'studyloop.demo_password');
         }
+
+        array_push($issues, ...$this->publicDemoIssues($demoPassword));
 
         return $issues;
     }
@@ -186,6 +197,69 @@ final class DeploymentCheck
             if ($value === '' || $this->isPlaceholder($value)) {
                 $issues[] = new DeploymentIssue('default_reverb_credentials', "broadcasting.connections.reverb.{$field}");
             }
+        }
+
+        return $issues;
+    }
+
+    /**
+     * The CSP must be enforced on a shared server (report-only is for
+     * trying a change locally), its extra origins must parse, and the
+     * Livewire request limit must stay on.
+     *
+     * @return list<DeploymentIssue>
+     */
+    private function securityIssues(): array
+    {
+        $issues = [];
+
+        if ($this->config->get('studyloop.security.csp.mode') !== 'enforce') {
+            $issues[] = new DeploymentIssue('csp_not_enforced', 'studyloop.security.csp.mode');
+        }
+
+        try {
+            ContentSecurityPolicy::sources($this->string('studyloop.security.csp.connect_src'));
+        } catch (InvalidArgumentException) {
+            $issues[] = new DeploymentIssue('invalid_csp_source', 'studyloop.security.csp.connect_src');
+        }
+
+        $reportUri = $this->string('studyloop.security.csp.report_uri');
+        if ($reportUri !== '' && preg_match('/\Ahttps:\/\/[^\s;,]+\z/', $reportUri) !== 1) {
+            $issues[] = new DeploymentIssue('invalid_csp_report_uri', 'studyloop.security.csp.report_uri');
+        }
+
+        if ((int) $this->config->get('studyloop.security.rate_limits.livewire_requests_per_minute') <= 0) {
+            $issues[] = new DeploymentIssue('rate_limit_disabled', 'studyloop.security.rate_limits.livewire_requests_per_minute');
+        }
+
+        return $issues;
+    }
+
+    /**
+     * The public demo publishes its demo password and is reset every night,
+     * so it needs a password set (not generated into the log) and the mock
+     * model: anyone may type into it.
+     *
+     * @return list<DeploymentIssue>
+     */
+    private function publicDemoIssues(string $demoPassword): array
+    {
+        if ($this->config->get('studyloop.demo.public') !== true) {
+            return [];
+        }
+
+        $issues = [];
+
+        if ($demoPassword === '') {
+            $issues[] = new DeploymentIssue('missing_demo_password', 'studyloop.demo_password');
+        }
+
+        if ($this->config->get('studyloop.ai.provider') !== 'mock') {
+            $issues[] = new DeploymentIssue('demo_model_not_mock', 'studyloop.ai.provider');
+        }
+
+        if (preg_match('/\A([01]\d|2[0-3]):[0-5]\d\z/', $this->string('studyloop.demo.reset_at')) !== 1) {
+            $issues[] = new DeploymentIssue('invalid_demo_reset_time', 'studyloop.demo.reset_at');
         }
 
         return $issues;

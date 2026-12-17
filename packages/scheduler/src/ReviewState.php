@@ -9,7 +9,9 @@ namespace StudyLoop\Scheduler;
  *
  * The ease factor is kept in exact hundredths (250 = 2.50) so that repeated
  * updates never accumulate floating-point error and replaying the same review
- * history always gives the same state.
+ * history always gives the same state. SM-2 uses the ease; FSRS leaves it at
+ * its initial value and keeps stability and difficulty in `memory` instead
+ * (null for SM-2 states and for new items).
  */
 final readonly class ReviewState
 {
@@ -24,6 +26,7 @@ final readonly class ReviewState
         public ?StudyDay $dueOn,
         public ?StudyDay $lastReviewedOn,
         public int $reviewCount,
+        public ?FsrsMemory $memory = null,
     ) {
         if ($repetitions < 0 || $intervalDays < 0 || $reviewCount < 0) {
             throw new InvalidReviewInput('Repetitions, interval and review count cannot be negative.');
@@ -35,6 +38,10 @@ final readonly class ReviewState
 
         if (($dueOn === null) !== ($lastReviewedOn === null) || ($reviewCount === 0) !== ($lastReviewedOn === null)) {
             throw new InvalidReviewInput('A state has a due date and last review exactly when it has reviews.');
+        }
+
+        if ($memory !== null && $reviewCount === 0) {
+            throw new InvalidReviewInput('A new item has no FSRS stability or difficulty yet.');
         }
     }
 
@@ -73,10 +80,14 @@ final readonly class ReviewState
     }
 
     /**
-     * @return array{repetitions: int, intervalDays: int, ease: string, dueOn: string|null, lastReviewedOn: string|null, reviewCount: int}
+     * FSRS states add `stability` and `difficulty` as decimal strings.
+     *
+     * @return array{repetitions: int, intervalDays: int, ease: string, dueOn: string|null, lastReviewedOn: string|null, reviewCount: int, stability?: string, difficulty?: string}
      */
     public function toArray(): array
     {
+        $memory = $this->memory?->toArray() ?? [];
+
         return [
             'repetitions' => $this->repetitions,
             'intervalDays' => $this->intervalDays,
@@ -84,6 +95,7 @@ final readonly class ReviewState
             'dueOn' => $this->dueOn?->toString(),
             'lastReviewedOn' => $this->lastReviewedOn?->toString(),
             'reviewCount' => $this->reviewCount,
+            ...$memory,
         ];
     }
 

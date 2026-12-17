@@ -12,6 +12,9 @@ it('reports ok when the database and cache answer', function (): void {
             'status' => 'ok',
             'checks' => ['database' => 'ok', 'cache' => 'ok'],
             'queue' => config('queue.default'),
+            'version' => trim((string) file_get_contents(base_path('VERSION'))),
+            'release' => '',
+            'public_demo' => false,
         ]);
 });
 
@@ -35,4 +38,13 @@ it('returns 503 when the cache store fails', function (): void {
         ->assertStatus(503)
         ->assertJsonPath('checks.cache', 'fail')
         ->assertJsonPath('checks.database', 'ok');
+});
+
+it('reports the release and public demo mode', function (): void {
+    config(['studyloop.release' => str_repeat('a', 40), 'studyloop.demo.public' => true]);
+
+    $this->getJson('/health')
+        ->assertOk()
+        ->assertJsonPath('release', str_repeat('a', 40))
+        ->assertJsonPath('public_demo', true);
 });

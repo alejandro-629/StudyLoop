@@ -124,4 +124,56 @@ With "Easy" every time the intervals run 1, 6, 17, 49, 147, 456, 1,459, 4,815, 1
 
 ## 4. Replay
 
-Each review log stores the grade, the study day and the algorithm. Folding a learner's logs for an item through `Sm2::replay` must give exactly the stored state; `php artisan reviews:verify` checks this for every learner. Replays use the stored grades, never re-grade the stored response, so a later change to the grading rules cannot move existing due dates.
+Each review log stores the grade, the study day and the algorithm. Folding a learner's logs for an item through the card's algorithm (`Sm2::replay`, or `Fsrs::replay` for FSRS cards) must give exactly the stored state; `php artisan reviews:verify` checks this for every learner. Replays use the stored grades, never re-grade the stored response, so a later change to the grading rules cannot move existing due dates.
+
+## 5. FSRS (feature flag)
+
+`STUDYLOOP_SCHEDULER=fsrs` schedules cards with FSRS-6 (`StudyLoop\Scheduler\Fsrs`) instead of SM-2. The flag only applies to a card's **first** review: `review_states.algorithm` records the algorithm a card started with, every later answer and every replay uses that one, and `reviews:verify` reports a card whose logs name another algorithm. Turning the flag on or off therefore never moves an existing due date. `php artisan deploy:check` refuses any value other than `sm2` or `fsrs` (`unknown_scheduler`).
+
+### Rules
+
+FSRS keeps two numbers per card instead of an ease: **stability** S (days until the predicted recall probability falls to 90 %) and **difficulty** D (1–10). Settings: the default FSRS-6 parameters w0–w20 (`Fsrs::PARAMETERS`), desired retention 0.9, cap 36,500 days, no learning or relearning steps, no fuzzing.
+
+| Step | Formula |
+|---|---|
+| Rating | grades 0–2 → Again (1), 3 → Hard (2), 4 → Good (3), 5 → Easy (4) |
+| First review | S = w[rating − 1]; D = w4 − e^(w5·(rating − 1)) + 1, clamped to 1–10 |
+| Retrievability after t whole study days | R = (1 + F·t / S)^(−w20), F = 0.9^(−1/w20) − 1 |
+| Later review, same study day | S′ = S · e^(w17·(rating − 3 + w18)) · S^(−w19), never lower for Hard/Good/Easy |
+| Later review, correct | S′ = S · (1 + e^w8 · (11 − D) · S^(−w9) · (e^((1 − R)·w10) − 1) · (w15 if Hard) · (w16 if Easy)) |
+| Later review, Again | S′ = min(w11 · D^(−w12) · ((S + 1)^w13 − 1) · e^((1 − R)·w14), S / e^(w17·w18)) |
+| Difficulty | D′ = w7 · D₀(Easy) + (1 − w7) · (D − w6·(rating − 3) · (10 − D) / 9), clamped to 1–10 |
+| Interval | S′ / F · (0.9^(−1/w20) − 1), rounded half to even, 1 to 36,500 days |
+
+S and D are stored as whole millionths (`stability_microdays`, `difficulty_millionths`) and rounded half away from zero after every review, so replays are exact. The ease column stays at 2.50 for FSRS cards and `repetitions` counts consecutive correct answers, as for SM-2.
+
+Unlike SM-2, **when** a review happens matters: R is lower the longer the learner waited, so a late correct answer raises S more and an early one less. Same-day repeats use the short-term formula, so cramming a card several times in one day barely moves it.
+
+### Cross-check against the reference
+
+`packages/scheduler/tests/fixtures/fsrs-reference.json` is written by `packages/scheduler/tools/fsrs_reference.py` from **py-fsrs 6.3.4**, the open-source reference implementation by the Open Spaced Repetition project, run with the settings above and reviews at 12:00 UTC on whole days (so its elapsed days equal our study-day differences). It holds 30 histories and 309 reviews: Good/Easy/Hard streaks, first answers of each rating, a lapse, same-day repeats, early and overdue reviews, the difficulty floor and ceiling, the 36,500-day cap and 20 seeded random histories. `FsrsReferenceTest` checks after every review that the interval and due day are identical and that stability and difficulty are within 1e-5 (relative for stability) of the reference — the only difference is our rounding to millionths, which builds up over a history but stays below 2e-6 on these 309 reviews.
+
+### Comparison: always "Good" on the due day
+
+| Review | SM-2 interval | FSRS interval | FSRS stability | FSRS difficulty |
+|---|---|---|---|---|
+| 1 | 1 | 2 | 2.3065 | 2.1181 |
+| 2 | 6 | 11 | 10.9643 | 2.1112 |
+| 3 | 15 | 46 | 46.2802 | 2.1043 |
+| 4 | 38 | 163 | 162.8622 | 2.0975 |
+| 5 | 95 | 497 | 497.4472 | 2.0906 |
+| 6 | 238 | 1,346 | 1,345.5288 | 2.0837 |
+
+With default parameters FSRS spaces an easily remembered card out much faster than SM-2. After a lapse it recovers more slowly: in `lapse-after-streak` an Again after five Goods drops S from 497.4 to 6.9 days and raises D from 2.09 to 7.39, and the next Goods give 17, 37, 77 and 151 days, where SM-2 restarts at 1, 6 and then grows by the (lowered) ease.
+
+### Which one to use
+
+| | SM-2 | FSRS |
+|---|---|---|
+| State | repetitions, interval, ease (exact hundredths) | stability, difficulty (millionths) |
+| Uses review timing | no | yes (elapsed study days) |
+| Reviews per card for the same retention | more | fewer, according to the FSRS authors' benchmarks |
+| Tuning | none | default parameters; per-cohort fitting is not implemented |
+| Explaining a due date | one multiplication | needs the formulas above |
+
+SM-2 stays the default: its due dates are easy to explain to learners and instructors. FSRS is available behind the flag for pilots; `review_logs` keeps everything needed to compare the two later (grade, study day, algorithm and the due date each answer produced).

@@ -24,6 +24,7 @@ use App\Support\Reviews\AnswerGrader;
 use App\Support\Reviews\CardSnapshot;
 use App\Support\Reviews\DueQueue;
 use App\Support\Reviews\InvalidReviewResponse;
+use App\Support\Security\ActionThrottle;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -140,11 +141,18 @@ final class ReviewSession extends Component
         $this->store($submit, $recall);
     }
 
-    public function why(RequestExplanation $request): void
+    public function why(RequestExplanation $request, ActionThrottle $throttle): void
     {
         $this->authorizeReview();
 
         if ($this->card === null || $this->phase !== 'feedback') {
+            return;
+        }
+
+        $wait = $throttle->attempt('explanations', $this->user());
+        if ($wait !== null) {
+            $this->addError('why', __('Too many explanation requests. Try again in :seconds seconds.', ['seconds' => $wait]));
+
             return;
         }
 
@@ -175,7 +183,7 @@ final class ReviewSession extends Component
         $this->resetErrorBag();
     }
 
-    public function dispute(OpenDispute $open): void
+    public function dispute(OpenDispute $open, ActionThrottle $throttle): void
     {
         $this->authorizeReview();
         $this->resetErrorBag();
@@ -187,6 +195,13 @@ final class ReviewSession extends Component
         $reason = DisputeReason::tryFrom($this->disputeReason);
         if ($reason === null) {
             $this->addError('disputeReason', __('Choose what is wrong with the card.'));
+
+            return;
+        }
+
+        $wait = $throttle->attempt('disputes', $this->user());
+        if ($wait !== null) {
+            $this->addError('dispute', __('Too many disputes in the last hour. Try again in :minutes minutes.', ['minutes' => (int) ceil($wait / 60)]));
 
             return;
         }
